@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>ETF 분할매수 퀀트 · DCA PWA</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon-192.svg" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.svg" />
+  <link rel="stylesheet" href="./assets/css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <!-- Mobile Sticky Top Header -->
+  <header class="mobile-header">
+    <div class="brand-title" style="font-size:0.95rem;">
+      <img src="./assets/icon-192.svg" alt="logo" class="brand-icon" />
+      <span>ETF 분할매수 퀀트</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <button class="btn btn-primary btn-sm" id="mobile-auth-btn">Google 로그인</button>
+      <button class="btn btn-emerald btn-sm" id="mobile-add-tx-btn" title="빠른 매수 기록">+ 기록</button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <!-- Desktop Fixed Left Sidebar -->
+    <aside class="sidebar">
+      <div>
+        <div class="brand-box">
+          <div class="brand-title">
+            <img src="./assets/icon-192.svg" alt="logo" class="brand-icon" />
+            <span>ETF 분할매수 퀀트</span>
+          </div>
+          <div class="brand-sub">코어 5종 · 선행지표 4종 · 절세 라우팅</div>
+        </div>
+
+        <nav class="nav-list">
+          <button class="nav-btn active" data-tab="home">🏠 메인홈</button>
+          <button class="nav-btn" data-tab="radar">🎯 기회포착 레이더</button>
+          <button class="nav-btn" data-tab="timeseries">📈 장기 시계열 분석</button>
+          <button class="nav-btn" data-tab="settings">⚙️ 내 계좌 &amp; 설정</button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-emerald" id="open-tx-modal-btn">+ 빠른 매수 기록</button>
+        <div class="account-card">
+          <div class="account-row">
+            <div class="avatar" id="sidebar-avatar">G</div>
+            <div class="account-meta">
+              <div class="account-name" id="sidebar-account-name">게스트 미리보기</div>
+              <div class="sync-status guest" id="sidebar-sync-status">로컬 저장 모드</div>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-sm" id="auth-action-btn">Google 로그인</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- 1. Home View -->
+      <section class="view-section active" id="view-home">
+        <div class="meta-bar">
+          <span style="font-weight:700;color:var(--text);">포트폴리오 &amp; 정량 리밸런싱 대시보드</span>
+          <span id="market-updated-at">시세 기준: 불러오는 중...</span>
+        </div>
+
+        <div id="home-banners" style="display:flex;flex-direction:column;gap:8px;"></div>
+
+        <!-- Top KPI Bar -->
+        <div class="summary-grid" id="home-kpi-grid"></div>
+
+        <!-- Leading Indicators 4 Mini Strip -->
+        <div class="leading-strip" id="leading-strip"></div>
+
+        <!-- Top Switchable Chart Card -->
+        <div class="panel">
+          <div class="chart-header">
+            <div class="chart-title-group">
+              <button class="btn btn-outline btn-sm" id="chart-back-portfolio-btn" style="visibility:hidden;">← 내 총자산</button>
+              <div class="panel-title" id="chart-title">내 재산 변동 그래프 (1년)</div>
+            </div>
+          </div>
+          <div class="chart-metrics-row" id="chart-metrics-row"></div>
+          <div class="chart-wrap">
+            <canvas id="main-chart-canvas"></canvas>
+          </div>
+        </div>
+
+        <!-- Bottom 2-Column Split -->
+        <div class="home-bottom-grid">
+          <!-- Bottom-Left: Core 5 & Macro Selector -->
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-title">종목 · 지수 · 선행지표</div>
+              <div class="subtab-bar">
+                <button class="subtab-btn active" data-selector-tab="core">코어 5종</button>
+                <button class="subtab-btn" data-selector-tab="macro">지수·환율·선행지표</button>
+              </div>
+            </div>
+            <div class="selector-list" id="selector-list"></div>
+          </div>
+
+          <!-- Bottom-Right: Rebalancing A/B/C & Tax Routing Calculator -->
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <div class="panel-title">신규 자금 리밸런싱 계산기</div>
+                <div class="panel-sub">절세 계좌(연금저축 → IRP → ISA → 일반) 자동 분배 &amp; 정수 주수</div>
+              </div>
+            </div>
+
+            <div class="calc-controls">
+              <div class="input-row">
+                <input
+                  type="number"
+                  class="input-field tabular-nums"
+                  id="calc-amount-input"
+                  min="10000"
+                  step="10000"
+                  value="500000"
+                  placeholder="투입 금액 (원)"
+                />
+                <button class="btn btn-primary" id="calc-run-btn" style="flex-shrink:0;">계산</button>
+              </div>
+              <div class="quick-chips">
+                <button class="chip-btn" data-preset-amount="500000">50만 원</button>
+                <button class="chip-btn" data-preset-amount="1000000">100만 원</button>
+                <button class="chip-btn" data-preset-amount="3000000">300만 원</button>
+                <button class="chip-btn" data-preset-amount="5000000">500만 원</button>
+              </div>
+            </div>
+
+            <div class="plan-tabs">
+              <button class="plan-tab" data-plan-type="A">A안 · 정석</button>
+              <button class="plan-tab active" data-plan-type="B">B안 · 정량 틸팅</button>
+              <button class="plan-tab" data-plan-type="C">C안 · 레이더</button>
+            </div>
+
+            <div id="rebalancing-output"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Radar View (Phase 2) -->
+      <section class="view-section" id="view-radar">
+        <div id="radar-content"></div>
+      </section>
+
+      <!-- 3. Long-Term Timeseries View (Phase 3) -->
+      <section class="view-section" id="view-timeseries">
+        <div id="timeseries-content"></div>
+      </section>
+
+      <!-- 4. Account & Settings View -->
+      <section class="view-section" id="view-settings">
+        <div class="two-col-grid">
+          <!-- Tax & Budget Settings -->
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <div class="panel-title">절세 계좌 &amp; 정기 적립 설정</div>
+                <div class="panel-sub">세법 한도는 tax_rules.json 기준으로 계산됩니다</div>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="set-income-bracket">총급여 소득 구간</label>
+                <select class="select-field" id="set-income-bracket">
+                  <option value="LOW">5,500만 원 이하 (세액공제 16.5%)</option>
+                  <option value="HIGH">5,500만 원 초과 (세액공제 13.2%)</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="set-isa-type">중개형 ISA 유형</label>
+                <select class="select-field" id="set-isa-type">
+                  <option value="GENERAL">일반형 (비과세 200만 원)</option>
+                  <option value="SEOMIN">서민형 (비과세 400만 원)</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="set-isa-opened">ISA 개설일</label>
+                <input type="date" class="input-field" id="set-isa-opened" />
+                <div style="font-size:0.74rem;color:var(--accent);" id="isa-dday-info"></div>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="set-monthly-budget">월 기본 적립금 (원)</label>
+                <input type="number" class="input-field tabular-nums" id="set-monthly-budget" step="50000" min="10000" />
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="set-buy-day">정기 매수일 (매월)</label>
+                <input type="number" class="input-field tabular-nums" id="set-buy-day" min="1" max="28" />
+              </div>
+
+              <div class="form-field" style="justify-content:center;">
+                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:0.86rem;font-weight:600;">
+                  <input type="checkbox" id="set-irp-enabled" style="width:16px;height:16px;accent-color:var(--accent);" />
+                  IRP 계좌 활성화 (안전자산 30% 의무 적용)
+                </label>
+              </div>
+            </div>
+
+            <div class="form-field" style="margin-top:14px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <label class="form-label" for="set-guardrail">유동성 가드레일 (연금저축+IRP 최대 배정 비율)</label>
+                <span class="tabular-nums" id="set-guardrail-val" style="font-weight:700;color:var(--accent);">40%</span>
+              </div>
+              <input type="range" id="set-guardrail" min="0" max="100" step="5" />
+            </div>
+
+            <div class="form-grid" style="margin-top:14px;">
+              <div class="form-field">
+                <label class="form-label" for="set-manual-pension">올해 타사/수동 연금저축 납입액 (원)</label>
+                <input type="number" class="input-field tabular-nums" id="set-manual-pension" step="100000" min="0" />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="set-manual-irp">올해 타사/수동 IRP 납입액 (원)</label>
+                <input type="number" class="input-field tabular-nums" id="set-manual-irp" step="100000" min="0" />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="set-manual-isa">올해 타사/수동 ISA 납입액 (원)</label>
+                <input type="number" class="input-field tabular-nums" id="set-manual-isa" step="100000" min="0" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Core 5 Target Weights & Backup -->
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <div class="panel-title">코어 5종 목표 비중</div>
+                <div class="panel-sub">0%로 설정한 종목은 리밸런싱 계산에서 자동 제외됩니다</div>
+              </div>
+              <span class="status-dot-badge badge-normal" id="target-weights-sum">합계 100%</span>
+            </div>
+
+            <div id="target-weights-container"></div>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;">
+              <button class="btn btn-primary" id="save-settings-btn">설정 저장</button>
+              <button class="btn btn-outline" id="export-backup-btn">JSON 백업 내보내기</button>
+              <label class="btn btn-outline" style="cursor:pointer;">
+                JSON 복원
+                <input type="file" id="import-backup-input" accept=".json" style="display:none;" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Transaction Ledger CRUD -->
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">거래 이력 (Ledger)</div>
+              <div class="panel-sub">기존 보유분은 구분을 '초기잔고(INIT)'로 1회 등록하면 올해 납입 한도를 차감하지 않고 자산에 반영됩니다</div>
+            </div>
+            <button class="btn btn-emerald btn-sm" id="settings-add-tx-btn">+ 거래 추가</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>날짜</th>
+                  <th>계좌</th>
+                  <th>구분</th>
+                  <th>종목</th>
+                  <th>수량</th>
+                  <th>체결 단가</th>
+                  <th>관리</th>
+                </tr>
+              </thead>
+              <tbody id="tx-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom 4-Tab Bar -->
+  <nav class="mobile-tabbar">
+    <button class="mobile-tab-btn active" data-tab="home">
+      <span>🏠</span><span>메인홈</span>
+    </button>
+    <button class="mobile-tab-btn" data-tab="radar">
+      <span>🎯</span><span>레이더</span>
+    </button>
+    <button class="mobile-tab-btn" data-tab="timeseries">
+      <span>📈</span><span>시계열</span>
+    </button>
+    <button class="mobile-tab-btn" data-tab="settings">
+      <span>⚙️</span><span>내 계좌</span>
+    </button>
+  </nav>
+
+  <!-- Quick Trade Modal -->
+  <div class="modal-backdrop" id="tx-modal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="panel-title" id="tx-modal-title">빠른 매수 / 거래 기록</div>
+        <button class="btn btn-outline btn-sm" id="close-tx-modal-btn">닫기</button>
+      </div>
+
+      <form id="tx-form" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="form-grid">
+          <div class="form-field">
+            <label class="form-label" for="tx-date">거래일</label>
+            <input type="date" class="input-field" id="tx-date" required />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="tx-account">계좌</label>
+            <select class="select-field" id="tx-account">
+              <option value="ISA">중개형 ISA</option>
+              <option value="PENSION">연금저축</option>
+              <option value="IRP">IRP</option>
+              <option value="GENERAL">일반계좌</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="tx-type">구분</label>
+            <select class="select-field" id="tx-type">
+              <option value="BUY">매수 (BUY)</option>
+              <option value="INIT">초기잔고 (INIT)</option>
+              <option value="SELL">매도 (SELL)</option>
+              <option value="DIVIDEND">분배금 (DIVIDEND)</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="tx-ticker">종목</label>
+            <select class="select-field" id="tx-ticker"></select>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="tx-qty">수량 (주)</label>
+            <input type="number" class="input-field tabular-nums" id="tx-qty" step="any" min="0.0001" required />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="tx-price">체결 단가 (원)</label>
+            <input type="number" class="input-field tabular-nums" id="tx-price" step="any" min="0" required />
+          </div>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="tx-note">메모 (선택)</label>
+          <input type="text" class="input-field" id="tx-note" placeholder="예: 12월 정기 매수" />
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;">
+          <button type="submit" class="btn btn-emerald">저장하기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <script type="module" src="./assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "ETF 분할매수 퀀트",
+  "short_name": "ETF DCA",
+  "description": "코어 5종·선행지표 4종 및 한국 절세 계좌(ISA·연금저축·IRP) 정량 리밸런싱 PWA",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "./assets/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
