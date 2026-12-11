@@ -15,7 +15,7 @@ export const DEFAULT_PROFILE = {
   liquidityGuardrailPct: 40, // Max % of new DCA routed into Pension+IRP
   monthlyBudgetKrw: 500000,
   regularBuyDay: 9,
-  radarBudgetPct: 25,
+  radarBudgetPct: 25, // 10~35% allocated to Plan C radar picks when allowed
   targetWeights: {
     "379800": 35,
     "379810": 25,
@@ -63,10 +63,6 @@ export function getKstDateString(now = new Date()) {
   return `${y}-${m}-${d}`;
 }
 
-/**
- * Checks whether today (KST) matches the regular monthly buy day (default 9th,
- * shifted to Friday if Sat, or Monday if Sun).
- */
 export function getRegularDcaInfo(profile, now = new Date()) {
   const kst = getKstNow(now);
   const year = kst.getFullYear();
@@ -74,7 +70,7 @@ export function getRegularDcaInfo(profile, now = new Date()) {
   const configuredDay = Math.min(28, Math.max(1, Number(profile?.regularBuyDay || 9)));
 
   const target = new Date(year, month, configuredDay);
-  const dow = target.getDay(); // 0=Sun, 6=Sat
+  const dow = target.getDay();
   let effectiveDay = configuredDay;
   if (dow === 6) effectiveDay = Math.max(1, configuredDay - 1);
   if (dow === 0) effectiveDay = Math.min(28, configuredDay + 1);
@@ -91,9 +87,17 @@ export function getRegularDcaInfo(profile, now = new Date()) {
 /**
  * Computes live portfolio holdings, valuation, today's P&L, and remaining tax limits.
  */
-export function computePortfolioState(transactions, profile, coreMarket, taxRules, now = new Date()) {
+export function computePortfolioState(
+  transactions,
+  profile,
+  coreMarket,
+  taxRules,
+  now = new Date(),
+  radarSignals = null
+) {
   const mergedProfile = mergeProfile(profile);
   const currentYear = String(getKstNow(now).getFullYear());
+  const krwRate = Number(coreMarket?.macro?.["KRW=X"]?.value || 1350);
 
   const coreEtfs = coreMarket?.core_etfs || [];
   const priceMap = {};
@@ -113,6 +117,28 @@ export function computePortfolioState(transactions, profile, coreMarket, taxRule
     metaMap[p.ticker] = p;
   }
 
+  // Register radar tickers so Plan C purchases are valued in KRW
+  const radarBuckets = [
+    ...(radarSignals?.strong_opportunities || []),
+    ...(radarSignals?.watchlist_candidates || []),
+    ...(radarSignals?.earnings_watch || [])
+  ];
+  for (const item of radarBuckets) {
+    if (!item?.ticker || priceMap[item.ticker]) continue;
+    const rawClose = Number(item.close || 0);
+    const krwClose = item.currency === "USD" ? Math.round(rawClose * krwRate) : rawClose;
+    const chg = Number(item.change_1d_pct || 0);
+    const prevClose = chg !== -100 ? krwClose / (1 + chg / 100) : krwClose;
+    priceMap[item.ticker] = krwClose;
+    prevPriceMap[item.ticker] = prevClose;
+    metaMap[item.ticker] = {
+      ticker: item.ticker,
+      name: item.name,
+      short_name: item.name,
+      irp_asset_class: "RISKY"
+    };
+  }
+
   const holdingsByTicker = {};
   const holdingsByAccount = {
     PENSION: { valueKrw: 0, investedKrw: 0, annualContribKrw: Number(mergedProfile.manualAnnualContrib.PENSION || 0) },
@@ -121,7 +147,6 @@ export function computePortfolioState(transactions, profile, coreMarket, taxRule
     GENERAL: { valueKrw: 0, investedKrw: 0, annualContribKrw: Number(mergedProfile.manualAnnualContrib.GENERAL || 0) }
   };
 
-  // Track position lots per (account, ticker)
   const lots = {};
   let totalDividendsKrw = 0;
 
@@ -144,9 +169,10 @@ export function computePortfolioState(transactions, profile, coreMarket, taxRule
 
     const lotKey = `${account}::${ticker}`;
     if (!lots[lotKey]) {
-      lots[lotKey] = { account, ticker, qty: 0, costBasisKrw: 0 };
+      lots[lotKey] = { account, ticker, qty: 0, costBasisKrw: 0, lastTxPrice: price };
     }
     const lot = lots[lotKey];
+    if (price > 0) lot.lastTxPrice = price;
 
     if (type === "INIT" || type === "BUY") {
       lot.qty += qty;
@@ -170,7 +196,7 @@ export function computePortfolioState(transactions, profile, coreMarket, taxRule
 
   for (const lot of Object.values(lots)) {
     if (lot.qty <= 0) continue;
-    const latestPrice = priceMap[lot.ticker] || 0;
+    const latestPrice = priceMap[lot.ticker] || lot.lastTxPrice || 0;
     const prevPrice = prevPriceMap[lot.ticker] || latestPrice;
     const val = lot.qty * latestPrice;
     const dayDiff = lot.qty * (latestPrice - prevPrice);
@@ -222,7 +248,6 @@ export function computePortfolioState(transactions, profile, coreMarket, taxRule
   const prevTotalValue = totalValueKrw - todayPnlKrw;
   const todayReturnPct = prevTotalValue > 0 ? (todayPnlKrw / prevTotalValue) * 100 : 0;
 
-  // Tax limits from tax_rules.json
   const pensionCreditCap = Number(taxRules?.pension_savings?.annual_tax_credit_limit_krw ?? 6000000);
   const irpCombinedCreditCap = Number(taxRules?.irp?.combined_pension_tax_credit_limit_krw ?? 9000000);
   const combinedPensionCap = Number(taxRules?.pension_savings?.combined_contribution_limit_krw ?? 18000000);
@@ -283,14 +308,11 @@ function routeAllocationsToAccounts(
   const irpRiskyMax = Number(taxRules?.irp?.risky_asset_max_ratio ?? 0.7);
   const irpSafeMin = Number(taxRules?.irp?.safe_asset_min_ratio ?? 0.3);
 
-  // Stage 1: Compute per-account cash budgets
   const accountBudgets = { PENSION: 0, IRP: 0, ISA: 0, GENERAL: 0 };
   let pensionPool = Math.min(maxPensionTotal, limits.combinedPensionRemainingKrw);
-
   const safeTickerBudget = Number(targetBudgetsByTicker["0085N0"] || 0);
 
   if (irpEnabled && pensionPool > 0) {
-    // Route IRP safe-slot demand first, up to combined credit limit or pensionPool
     const irpDesired = Math.min(
       pensionPool,
       Math.max(safeTickerBudget, Math.round(pensionPool * irpSafeMin)),
@@ -306,12 +328,11 @@ function routeAllocationsToAccounts(
     accountBudgets.PENSION = pensionPool;
   }
 
-  let nonPensionPool = Math.max(0, amountKrw - (accountBudgets.PENSION + accountBudgets.IRP));
+  const nonPensionPool = Math.max(0, amountKrw - (accountBudgets.PENSION + accountBudgets.IRP));
   const isaCap = Math.min(nonPensionPool, limits.isaAnnualRemainingKrw);
   accountBudgets.ISA = isaCap;
   accountBudgets.GENERAL = Math.max(0, nonPensionPool - isaCap);
 
-  // Track IRP 70% risky / 30% safe rule including existing IRP holdings
   const existingIrpRisky = portfolioState.holdingsByAccount?.IRP?.riskyValueKrw || 0;
   const existingIrpSafe = portfolioState.holdingsByAccount?.IRP?.safeValueKrw || 0;
   let irpRiskyNew = 0;
@@ -319,9 +340,6 @@ function routeAllocationsToAccounts(
 
   const accountRemaining = { ...accountBudgets };
   const orders = [];
-
-  // Stage 2: Route safe-slot asset (0085N0) first so IRP safe cushion is established,
-  // then income/dividend (458730), then gold (411060), then growth equities (379800, 379810).
   const routingOrder = ["0085N0", "458730", "411060", "379800", "379810"];
 
   for (const ticker of routingOrder) {
@@ -354,7 +372,6 @@ function routeAllocationsToAccounts(
       if (avail < price) continue;
 
       if (acc === "IRP" && !isIrpSafeAsset) {
-        // Enforce IRP 70% risky asset limit (411060 gold counts as RISKY!)
         const projectedTotalIrp =
           existingIrpRisky + existingIrpSafe + accountBudgets.IRP;
         const maxTotalRiskyIrp = projectedTotalIrp * irpRiskyMax;
@@ -387,11 +404,11 @@ function routeAllocationsToAccounts(
         shortName: etf.short_name || etf.name,
         shares,
         price,
-        amountKrw: spend
+        amountKrw: spend,
+        isRadarPick: false
       });
     }
 
-    // Fallback pass if residual need can afford >= 1 share in any account with cash left
     if (remainingTickerNeed >= price) {
       for (const acc of ["ISA", "PENSION", "GENERAL", ...(irpEnabled ? ["IRP"] : [])]) {
         if (remainingTickerNeed < price) break;
@@ -423,31 +440,37 @@ function routeAllocationsToAccounts(
             shortName: etf.short_name || etf.name,
             shares,
             price,
-            amountKrw: spend
+            amountKrw: spend,
+            isRadarPick: false
           });
         }
       }
     }
   }
 
-  // Group orders by account for clean display
+  return finalizeRouting(orders, accountBudgets, amountKrw);
+}
+
+function finalizeRouting(orders, accountBudgets, totalBudgetKrw) {
   const groupedByAccount = {};
   for (const acc of ACCOUNT_ORDER) {
     const accOrders = orders.filter((o) => o.account === acc);
     if (accOrders.length > 0) {
+      const spent = accOrders.reduce((s, o) => s + o.amountKrw, 0);
+      const planned = Math.max(spent, accountBudgets[acc] || 0);
       groupedByAccount[acc] = {
         account: acc,
         accountLabel: ACCOUNT_LABELS[acc],
-        plannedBudgetKrw: accountBudgets[acc],
-        spentKrw: accOrders.reduce((s, o) => s + o.amountKrw, 0),
-        leftoverKrw: Math.max(0, accountRemaining[acc]),
+        plannedBudgetKrw: planned,
+        spentKrw: spent,
+        leftoverKrw: Math.max(0, planned - spent),
         items: accOrders
       };
     }
   }
 
   const totalSpentKrw = orders.reduce((s, o) => s + o.amountKrw, 0);
-  const leftoverKrw = Math.max(0, amountKrw - totalSpentKrw);
+  const leftoverKrw = Math.max(0, totalBudgetKrw - totalSpentKrw);
 
   return {
     accountBudgets,
@@ -458,88 +481,12 @@ function routeAllocationsToAccounts(
   };
 }
 
-/**
- * Calculates Plan A (Target Deficit), Plan B (Quantitative Tilting), or Plan C (Phase 2 Radar).
- */
-export function calculateRebalancing(
-  amountKrw,
-  planType,
-  portfolioState,
-  profile,
-  coreMarket,
-  taxRules
+function computePlanBWeightsAndBudgets(
+  budget,
+  activeEtfs,
+  planABudgets,
+  coreMarket
 ) {
-  const mergedProfile = mergeProfile(profile);
-  const budget = Math.max(0, Math.round(Number(amountKrw || 0)));
-  const coreEtfs = coreMarket?.core_etfs || [];
-
-  const activeEtfs = coreEtfs.filter(
-    (e) => Number(mergedProfile.targetWeights[e.ticker] ?? 0) > 0
-  );
-
-  if (activeEtfs.length === 0 || budget <= 0) {
-    return {
-      planType,
-      title: "매수 계산 불가",
-      targetBudgetsByTicker: {},
-      reasons: ["활성화된 코어 ETF 비중(0% 초과)과 투입 금액을 확인해 주세요."],
-      routing: { accountBudgets: {}, orders: [], groupedByAccount: {}, totalSpentKrw: 0, leftoverKrw: budget },
-      cWarning: null
-    };
-  }
-
-  const totalTargetWeight = activeEtfs.reduce(
-    (sum, e) => sum + Number(mergedProfile.targetWeights[e.ticker]),
-    0
-  );
-  const normWeights = {};
-  for (const e of activeEtfs) {
-    normWeights[e.ticker] = Number(mergedProfile.targetWeights[e.ticker]) / totalTargetWeight;
-  }
-
-  // Step 1: Plan A base allocation (sell-free target deficit)
-  const postTotalValue = portfolioState.totalValueKrw + budget;
-  const deficits = {};
-  let sumDeficits = 0;
-
-  for (const e of activeEtfs) {
-    const curVal = portfolioState.holdingsByTicker[e.ticker]?.valueKrw || 0;
-    const idealVal = postTotalValue * normWeights[e.ticker];
-    const deficit = Math.max(0, idealVal - curVal);
-    deficits[e.ticker] = deficit;
-    sumDeficits += deficit;
-  }
-
-  const planABudgets = {};
-  for (const e of activeEtfs) {
-    const share = sumDeficits > 0 ? deficits[e.ticker] / sumDeficits : normWeights[e.ticker];
-    planABudgets[e.ticker] = budget * share;
-  }
-
-  const reasonsA = [
-    "매도 없이 현재 평가액 대비 목표 비중에 가장 부족한 코어 종목을 기계적으로 채웁니다."
-  ];
-
-  if (planType === "A") {
-    const routing = routeAllocationsToAccounts(
-      planABudgets,
-      budget,
-      portfolioState,
-      mergedProfile,
-      coreMarket,
-      taxRules
-    );
-    return {
-      planType: "A",
-      title: "A안 · 목표 비중 정석 (안전빵)",
-      targetBudgetsByTicker: planABudgets,
-      reasons: reasonsA,
-      routing,
-      cWarning: null
-    };
-  }
-
-  // Step 2: Plan B quantitative tilting
   const flags = coreMarket?.regime_flags || {};
   const scores = {};
   const reasonsB = [];
@@ -571,7 +518,6 @@ export function calculateRebalancing(
       mult *= 1.04;
     }
 
-    // Defensive core reinforcement on credit crunch or copper/gold risk-off
     if (
       flags.defensive_core_boost &&
       ["458730", "0085N0", "411060"].includes(e.ticker)
@@ -580,7 +526,6 @@ export function calculateRebalancing(
       appliedDefensiveBoost = true;
     }
 
-    // KRX gold kimchi premium overheat cut
     if (
       e.ticker === "411060" &&
       (flags.krx_gold_overheated || e.krx_gold_premium_overheated)
@@ -616,36 +561,253 @@ export function calculateRebalancing(
     reasonsB.push("본토 MDD 4단계 신호·Meb Faber 200일 추세 필터·13612W 모멘텀을 반영해 100% 분할 틸팅합니다.");
   }
 
-  const routingB = routeAllocationsToAccounts(
-    planBBudgets,
+  return { planBBudgets, reasonsB };
+}
+
+/**
+ * Calculates Plan A (Target Deficit), Plan B (Quantitative Tilting), or Plan C (Opportunity Radar).
+ */
+export function calculateRebalancing(
+  amountKrw,
+  planType,
+  portfolioState,
+  profile,
+  coreMarket,
+  taxRules,
+  radarSignals = null
+) {
+  const mergedProfile = mergeProfile(profile);
+  const budget = Math.max(0, Math.round(Number(amountKrw || 0)));
+  const coreEtfs = coreMarket?.core_etfs || [];
+
+  const activeEtfs = coreEtfs.filter(
+    (e) => Number(mergedProfile.targetWeights[e.ticker] ?? 0) > 0
+  );
+
+  if (activeEtfs.length === 0 || budget <= 0) {
+    return {
+      planType,
+      title: "매수 계산 불가",
+      targetBudgetsByTicker: {},
+      reasons: ["활성화된 코어 ETF 비중(0% 초과)과 투입 금액을 확인해 주세요."],
+      routing: { accountBudgets: {}, orders: [], groupedByAccount: {}, totalSpentKrw: 0, leftoverKrw: budget },
+      cWarning: null,
+      radarPicks: []
+    };
+  }
+
+  const totalTargetWeight = activeEtfs.reduce(
+    (sum, e) => sum + Number(mergedProfile.targetWeights[e.ticker]),
+    0
+  );
+  const normWeights = {};
+  for (const e of activeEtfs) {
+    normWeights[e.ticker] = Number(mergedProfile.targetWeights[e.ticker]) / totalTargetWeight;
+  }
+
+  // Step 1: Plan A base allocation
+  const postTotalValue = portfolioState.totalValueKrw + budget;
+  const deficits = {};
+  let sumDeficits = 0;
+
+  for (const e of activeEtfs) {
+    const curVal = portfolioState.holdingsByTicker[e.ticker]?.valueKrw || 0;
+    const idealVal = postTotalValue * normWeights[e.ticker];
+    const deficit = Math.max(0, idealVal - curVal);
+    deficits[e.ticker] = deficit;
+    sumDeficits += deficit;
+  }
+
+  const planABudgets = {};
+  for (const e of activeEtfs) {
+    const share = sumDeficits > 0 ? deficits[e.ticker] / sumDeficits : normWeights[e.ticker];
+    planABudgets[e.ticker] = budget * share;
+  }
+
+  if (planType === "A") {
+    const routing = routeAllocationsToAccounts(
+      planABudgets,
+      budget,
+      portfolioState,
+      mergedProfile,
+      coreMarket,
+      taxRules
+    );
+    return {
+      planType: "A",
+      title: "A안 · 목표 비중 정석 (안전빵)",
+      targetBudgetsByTicker: planABudgets,
+      reasons: [
+        "매도 없이 현재 평가액 대비 목표 비중에 가장 부족한 코어 종목을 기계적으로 채웁니다."
+      ],
+      routing,
+      cWarning: null,
+      radarPicks: []
+    };
+  }
+
+  // Step 2: Plan B quantitative tilting
+  const { planBBudgets, reasonsB } = computePlanBWeightsAndBudgets(
     budget,
+    activeEtfs,
+    planABudgets,
+    coreMarket
+  );
+
+  if (planType === "B") {
+    const routingB = routeAllocationsToAccounts(
+      planBBudgets,
+      budget,
+      portfolioState,
+      mergedProfile,
+      coreMarket,
+      taxRules
+    );
+    return {
+      planType: "B",
+      title: "B안 · 정량 틸팅 (거시·선행지표 연동)",
+      targetBudgetsByTicker: planBBudgets,
+      reasons: reasonsB,
+      routing: routingB,
+      cWarning: null,
+      radarPicks: []
+    };
+  }
+
+  // Step 3: Plan C (Opportunity Radar + Core Plan B hybrid)
+  const creditAlert = Boolean(
+    coreMarket?.regime_flags?.credit_crunch_alert ||
+      radarSignals?.macro_context?.credit_crunch_alert
+  );
+  const strongOps = (radarSignals?.strong_opportunities || []).filter(
+    (item) => item?.passed_fundamental !== false && Number(item?.total_score || 0) >= 75
+  );
+
+  if (!radarSignals || creditAlert || strongOps.length === 0) {
+    let cWarning;
+    if (!radarSignals) {
+      cWarning = "기회포착 레이더(radar_signals.json) 데이터를 불러오지 못해 B안으로 표시합니다.";
+    } else if (creditAlert) {
+      cWarning =
+        "HYG/IEF 신용경색 경보 발동 중 — 거시 리스크 확대로 개별주·섹터 공격 진입(C안)을 차단하고 B안을 권장합니다.";
+    } else {
+      cWarning =
+        "현재 F-Score 통과 및 75점 이상 강력 기회 종목이 없어 억지 추천을 차단했습니다 → B안 권장";
+    }
+
+    const routingFallback = routeAllocationsToAccounts(
+      planBBudgets,
+      budget,
+      portfolioState,
+      mergedProfile,
+      coreMarket,
+      taxRules
+    );
+    return {
+      planType: "C",
+      title: "C안 · 기회포착 레이더 (B안 안전 전환)",
+      targetBudgetsByTicker: planBBudgets,
+      reasons: [cWarning, ...reasonsB],
+      routing: routingFallback,
+      cWarning,
+      radarPicks: []
+    };
+  }
+
+  // Allocate 10~35% (default 25%) to top 1-2 strong radar picks, remainder to Plan B core
+  const radarPct = Math.min(35, Math.max(10, Number(mergedProfile.radarBudgetPct ?? 25)));
+  const targetRadarBudget = Math.round((budget * radarPct) / 100);
+  const topPicks = strongOps.slice(0, 2);
+  const pickWeights = topPicks.length === 2 ? [0.6, 0.4] : [1.0];
+  const krwRate = Number(coreMarket?.macro?.["KRW=X"]?.value || 1350);
+
+  const radarOrders = [];
+  const radarPicksSummary = [];
+  let radarSpentKrw = 0;
+
+  topPicks.forEach((pick, idx) => {
+    const allocKrw = Math.round(targetRadarBudget * pickWeights[idx]);
+    const isUsd = pick.currency === "USD" || pick.asset_type === "US_STOCK";
+    const priceKrw = isUsd
+      ? Math.round(Number(pick.close || 0) * krwRate)
+      : Math.round(Number(pick.close || 0));
+
+    if (priceKrw <= 0) return;
+    const shares = Math.floor(allocKrw / priceKrw);
+    if (shares <= 0) return;
+
+    const spend = shares * priceKrw;
+    radarSpentKrw += spend;
+
+    const targetAccount = isUsd
+      ? "GENERAL"
+      : portfolioState.limits.isaAnnualRemainingKrw >= spend
+        ? "ISA"
+        : "GENERAL";
+
+    radarOrders.push({
+      account: targetAccount,
+      accountLabel: ACCOUNT_LABELS[targetAccount],
+      ticker: pick.ticker,
+      name: pick.name,
+      shortName: pick.name,
+      shares,
+      price: priceKrw,
+      priceUsd: isUsd ? Number(pick.close) : null,
+      amountKrw: spend,
+      isRadarPick: true,
+      radarScore: pick.total_score
+    });
+    radarPicksSummary.push({
+      ticker: pick.ticker,
+      name: pick.name,
+      score: pick.total_score,
+      shares,
+      amountKrw: spend,
+      account: targetAccount
+    });
+  });
+
+  const coreBudget = Math.max(0, budget - radarSpentKrw);
+  const coreScaledBudgets = {};
+  for (const e of activeEtfs) {
+    coreScaledBudgets[e.ticker] = (planBBudgets[e.ticker] / budget) * coreBudget;
+  }
+
+  const coreRouting = routeAllocationsToAccounts(
+    coreScaledBudgets,
+    coreBudget,
     portfolioState,
     mergedProfile,
     coreMarket,
     taxRules
   );
 
-  if (planType === "C") {
-    const cWarning = flags.credit_crunch_alert
-      ? "HYG/IEF 신용경색 경보 발동 + Phase 2 기회포착 레이더 미연동 상태 → 거시 리스크 방어를 위해 B안 권장"
-      : "Phase 2 기회포착 레이더(radar_signals.json) 연동 전이므로 현재는 B안(정량 틸팅) 배분안을 표시합니다.";
-
-    return {
-      planType: "C",
-      title: "C안 · 기회포착 레이더 공격안 (Phase 2 연동 예정)",
-      targetBudgetsByTicker: planBBudgets,
-      reasons: [cWarning, ...reasonsB],
-      routing: routingB,
-      cWarning
-    };
+  const mergedBudgets = { ...coreRouting.accountBudgets };
+  for (const ro of radarOrders) {
+    mergedBudgets[ro.account] = (mergedBudgets[ro.account] || 0) + ro.amountKrw;
   }
 
+  const mergedOrders = [...radarOrders, ...coreRouting.orders];
+  const combinedRouting = finalizeRouting(mergedOrders, mergedBudgets, budget);
+
+  const pickDesc =
+    radarPicksSummary.length > 0
+      ? radarPicksSummary
+          .map((p) => `${p.name}(${p.ticker}, ${p.score}점) ${p.shares}주`)
+          .join(" · ")
+      : "투입 금액 내 매수 가능 단주 미달로 코어 B안으로 전액 이관";
+
   return {
-    planType: "B",
-    title: "B안 · 정량 틸팅 (거시·선행지표 연동)",
-    targetBudgetsByTicker: planBBudgets,
-    reasons: reasonsB,
-    routing: routingB,
-    cWarning: null
+    planType: "C",
+    title: `C안 · 기회포착 레이더 ${radarPct}% + 코어 B안 ${100 - radarPct}%`,
+    targetBudgetsByTicker: coreScaledBudgets,
+    reasons: [
+      `기회포착 레이더 75점 이상 최상위 종목(${pickDesc})에 우선 배정하고 잔여 자금은 B안으로 배분합니다.`,
+      ...reasonsB
+    ],
+    routing: combinedRouting,
+    cWarning: null,
+    radarPicks: radarPicksSummary
   };
 }
