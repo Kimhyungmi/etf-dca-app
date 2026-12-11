@@ -1,0 +1,87 @@
+{
+  "version": "1.0",
+  "tax_year": 2026,
+  "currency": "KRW",
+  "updated_at": "2026-12-11",
+  "pension_savings": {
+    "name": "연금저축펀드",
+    "annual_tax_credit_limit_krw": 6000000,
+    "combined_contribution_limit_krw": 18000000,
+    "low_income_threshold_krw": 55000000,
+    "comprehensive_income_threshold_krw": 45000000,
+    "credit_rate_low_income": 0.165,
+    "credit_rate_high_income": 0.132,
+    "risky_asset_max_ratio": 1.0,
+    "notes": "연금저축 단독 세액공제 한도 연 600만 원 (IRP 합산 세액공제 900만 원, 연금계좌 총 납입한도 연 1,800만 원)"
+  },
+  "irp": {
+    "name": "개인형 퇴직연금(IRP)",
+    "combined_pension_tax_credit_limit_krw": 9000000,
+    "combined_contribution_limit_krw": 18000000,
+    "credit_rate_low_income": 0.165,
+    "credit_rate_high_income": 0.132,
+    "risky_asset_max_ratio": 0.70,
+    "safe_asset_min_ratio": 0.30,
+    "gold_spot_counts_as_risky": true,
+    "notes": "IRP 내 위험자산 70% 상한 · 안전자산 30% 의무. KRX 금현물 ETF(411060)는 위험자산에 포함되므로 안전자산 30% 구간에 자동 배정 불가"
+  },
+  "isa": {
+    "name": "중개형 ISA",
+    "annual_contribution_limit_krw": 20000000,
+    "total_contribution_limit_krw": 100000000,
+    "carryover_unused_limit": true,
+    "mandatory_holding_years": 3,
+    "tax_free_limit_general_krw": 2000000,
+    "tax_free_limit_seomin_krw": 4000000,
+    "excess_separate_tax_rate": 0.099,
+    "notes": "연 2,000만 원 납입 한도(미사용분 이월, 총 1억 원), 일반형 200만 원 / 서민형 400만 원 비과세, 초과분 9.9% 분리과세, 의무가입 3년"
+  },
+  "general_overseas": {
+    "name": "일반계좌 (해외직투/일반위탁)",
+    "annual_capital_gains_deduction_krw": 2500000,
+    "capital_gains_tax_rate": 0.22,
+    "dividend_tax_rate": 0.154,
+    "notes": "해외주식 직투 연 250만 원 양도소득세 기본공제(초과분 22%), 국내상장 해외ETF 일반계좌 매매차익·분배금 배당소득세 15.4%"
+  },
+  "routing_priority": {
+    "account_order": ["PENSION", "IRP", "ISA", "GENERAL"],
+    "ticker_preferences": {
+      "379800": {
+        "name": "KODEX 미국S&P500",
+        "preferred_accounts": ["PENSION", "ISA", "IRP", "GENERAL"],
+        "irp_asset_class": "RISKY",
+        "irp_allow_safe_slot": false,
+        "reason": "과세이연 복리 극대화를 위해 연금저축 1순위 → ISA 2순위 배치"
+      },
+      "379810": {
+        "name": "KODEX 미국나스닥100",
+        "preferred_accounts": ["PENSION", "ISA", "IRP", "GENERAL"],
+        "irp_asset_class": "RISKY",
+        "irp_allow_safe_slot": false,
+        "reason": "장기 성장 자산의 과세이연 복리 극대화를 위해 연금저축 1순위 → ISA 2순위 배치"
+      },
+      "458730": {
+        "name": "TIGER 미국배당다우존스",
+        "preferred_accounts": ["ISA", "PENSION", "IRP", "GENERAL"],
+        "irp_asset_class": "RISKY",
+        "irp_allow_safe_slot": false,
+        "reason": "분배금 비과세 및 9.9% 분리과세 활용을 위해 중개형 ISA 1순위 → 연금저축 2순위 배치"
+      },
+      "411060": {
+        "name": "ACE KRX금현물",
+        "preferred_accounts": ["ISA", "PENSION", "GENERAL", "IRP"],
+        "irp_asset_class": "RISKY",
+        "irp_allow_safe_slot": false,
+        "reason": "중개형 ISA 또는 연금저축 배치 (IRP에서는 위험자산 70% 한도에 포함되므로 안전자산 30% 슬롯 배정 제외)"
+      },
+      "0085N0": {
+        "name": "ACE 미국10년국채액티브(H)",
+        "preferred_accounts": ["IRP", "ISA", "PENSION", "GENERAL"],
+        "irp_asset_class": "SAFE",
+        "irp_allow_safe_slot": true,
+        "irp_priority_safe_slot": true,
+        "reason": "IRP 활성 시 안전자산 30% 의무 구간 최우선 배치 → 미사용 시 ISA·연금저축 배치"
+      }
+    }
+  }
+}
