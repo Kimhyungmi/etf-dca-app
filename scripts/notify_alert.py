@@ -216,6 +216,7 @@ def build_plain_text(
     trigger_info: Dict[str, Any],
     site_url: str,
     now_kst: datetime,
+    market_news: Optional[Dict[str, Any]] = None,
 ) -> str:
     li = core_market.get("leading_indicators") or {}
     macro = core_market.get("macro") or {}
@@ -282,6 +283,21 @@ def build_plain_text(
     else:
         lines.append("- 현재 75점 이상 강력 기회 종목 없음 (B안 권장)")
 
+    if isinstance(market_news, dict):
+        big_list = (market_news.get("big_news") or [])[:2]
+        m_lines = ((market_news.get("daily_briefing") or {}).get("market_lines") or [])[:3]
+        if big_list or m_lines:
+            lines.append("")
+            lines.append("[오늘의 빅 뉴스 & 시황 요약]")
+            for bn in big_list:
+                lines.append(
+                    f"- [BIG/{bn.get('direction', 'MIXED')}] {bn.get('title_ko') or bn.get('title', '')}"
+                )
+                if bn.get("why_it_matters"):
+                    lines.append(f"  영향: {bn['why_it_matters']}")
+            for ml in m_lines:
+                lines.append(f"- 요약: {ml}")
+
     lines.append("")
     lines.append(f"대시보드 바로가기: {site_url}")
     lines.append("※ 본 메일은 개인 정량 규칙 모니터링용이며 투자 권유가 아닙니다.")
@@ -295,6 +311,7 @@ def build_html_email(
     trigger_info: Dict[str, Any],
     site_url: str,
     now_kst: datetime,
+    market_news: Optional[Dict[str, Any]] = None,
 ) -> str:
     li = core_market.get("leading_indicators") or {}
     macro = core_market.get("macro") or {}
@@ -554,6 +571,51 @@ def build_html_email(
             "</td></tr></table>"
         )
 
+    news_box_html = ""
+    if isinstance(market_news, dict):
+        big_list = (market_news.get("big_news") or [])[:2]
+        m_lines = ((market_news.get("daily_briefing") or {}).get("market_lines") or [])[:3]
+        if big_list or m_lines:
+            dir_meta = {
+                "BULLISH": ("호재", "#15803d", "#dcfce7", "#bbf7d0"),
+                "BEARISH": ("악재", "#b91c1c", "#fee2e2", "#fecaca"),
+                "MIXED": ("양면·주의", "#b45309", "#fef3c7", "#fde68a"),
+            }
+            big_items_html = ""
+            for bn in big_list:
+                dl, dfg, dbg, dbd = dir_meta.get(str(bn.get("direction") or "MIXED"), dir_meta["MIXED"])
+                t_disp = bn.get("title_ko") or bn.get("title") or ""
+                link = str(bn.get("link") or site_url)
+                why_html = (
+                    f'<div style="font-size:12.5px;color:#334155;margin-top:4px;line-height:1.55;">{_esc(bn["why_it_matters"])}</div>'
+                    if bn.get("why_it_matters")
+                    else ""
+                )
+                big_items_html += (
+                    '<div style="padding:10px 12px;margin-bottom:8px;background:#ffffff;'
+                    'border:1px solid #fecaca;border-left:4px solid #dc2626;border-radius:8px;">'
+                    f'<span style="display:inline-block;padding:2px 7px;border-radius:4px;background:#dc2626;'
+                    f'color:#ffffff;font-size:10.5px;font-weight:800;margin-right:6px;">BIG NEWS</span>'
+                    f'<span style="display:inline-block;padding:2px 7px;border-radius:4px;background:{dbg};'
+                    f'color:{dfg};border:1px solid {dbd};font-size:10.5px;font-weight:700;">{dl}</span>'
+                    f'<div style="font-size:13.5px;font-weight:700;color:#0f172a;margin-top:5px;line-height:1.45;">'
+                    f'<a href="{_esc(link)}" style="color:#0f172a;text-decoration:none;">{_esc(t_disp)} ↗</a></div>'
+                    f'{why_html}</div>'
+                )
+            summary_bullets_html = "".join(
+                f'<div style="font-size:12.5px;color:#334155;line-height:1.6;margin-top:3px;">• {_esc(ml)}</div>'
+                for ml in m_lines
+            )
+            news_box_html = (
+                '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" '
+                'style="background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;margin-bottom:22px;">'
+                '<tr><td style="padding:14px 16px;">'
+                '<div style="font-size:13.5px;font-weight:800;color:#9a3412;margin-bottom:8px;">오늘의 빅 뉴스 &amp; 시황 3줄 요약</div>'
+                f'{big_items_html}'
+                f'{summary_bullets_html}'
+                '</td></tr></table>'
+            )
+
     return f"""<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -576,6 +638,7 @@ def build_html_email(
           <tr>
             <td style="padding:22px 24px;">
               {hero_box_html}
+              {news_box_html}
 
               <div style="font-size:16px;font-weight:800;color:#0f172a;margin:0 0 10px 0;">1. 거시 선행지표 &amp; HMM 레짐</div>
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;margin-bottom:24px;">
@@ -759,6 +822,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     core_market = _load_json(config.CORE_MARKET_JSON)
     radar_signals = _load_json(config.RADAR_SIGNALS_JSON)
     longterm_ts = _load_json(config.LONGTERM_TS_JSON)
+    market_news = _load_json(config.MARKET_NEWS_JSON)
     prev_state = _load_json(ALERT_STATE_JSON)
 
     if not core_market:
@@ -776,10 +840,10 @@ def main(argv: Optional[List[str]] = None) -> int:
     )
     subject = build_subject(trigger_info, today_str)
     plain_text = build_plain_text(
-        core_market, radar_signals, longterm_ts, trigger_info, site_url, now_kst
+        core_market, radar_signals, longterm_ts, trigger_info, site_url, now_kst, market_news
     )
     html_body = build_html_email(
-        core_market, radar_signals, longterm_ts, trigger_info, site_url, now_kst
+        core_market, radar_signals, longterm_ts, trigger_info, site_url, now_kst, market_news
     )
 
     if args.preview_html:

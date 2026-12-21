@@ -14,6 +14,7 @@ DOCS_DATA_DIR: Path = DOCS_DIR / "data"
 CORE_MARKET_JSON: Path = DOCS_DATA_DIR / "core_market.json"
 RADAR_SIGNALS_JSON: Path = DOCS_DATA_DIR / "radar_signals.json"
 LONGTERM_TS_JSON: Path = DOCS_DATA_DIR / "longterm_ts.json"
+MARKET_NEWS_JSON: Path = DOCS_DATA_DIR / "market_news.json"
 TAX_RULES_JSON: Path = DOCS_DATA_DIR / "tax_rules.json"
 
 # ---------------------------------------------------------------------------

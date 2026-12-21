@@ -573,9 +573,13 @@ GEMINI_API_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
 
 
 def fetch_recent_news_headlines(
-    ticker: str, asset_type: str, max_items: int = 5
+    ticker: str,
+    asset_type: str,
+    max_items: int = 5,
+    asset_name: str = "",
+    category: str = "",
 ) -> List[str]:
-    """Fetch up to `max_items` recent news titles via yfinance; returns [] on error."""
+    """Fetch up to `max_items` recent news titles via yfinance; KR ETF falls back to Google News RSS."""
     yf_symbol = ticker if asset_type == "US_STOCK" else f"{ticker}.KS"
     headlines: List[str] = []
     seen = set()
@@ -597,6 +601,25 @@ def fetch_recent_news_headlines(
                 break
     except Exception as exc:
         print(f"[WARN] News fetch skipped for {yf_symbol}: {exc}", file=sys.stderr)
+
+    # Fallback: Google News Korean RSS for domestic ETFs when Yahoo Finance has no headlines
+    if asset_type != "US_STOCK" and len(headlines) == 0:
+        try:
+            import engine_news  # noqa: E402
+
+            kw = engine_news._clean_kr_etf_keyword(asset_name or ticker, category)
+            rss_items = engine_news.fetch_google_news_rss(
+                f"{kw} when:7d", max_items=max_items
+            )
+            for r in rss_items:
+                clean = " ".join(str(r.get("title") or "").split()).strip()
+                if clean and clean not in seen:
+                    seen.add(clean)
+                    headlines.append(clean)
+                if len(headlines) >= max_items:
+                    break
+        except Exception as exc:
+            print(f"[WARN] KR RSS fallback skipped for {ticker}: {exc}", file=sys.stderr)
     return headlines
 
 
@@ -645,7 +668,13 @@ def generate_gemini_briefing(
     """Call Gemini REST API once for a top radar pick. Never puts API key in URL or logs."""
     ticker = entry.get("ticker", "")
     asset_type = entry.get("asset_type", "US_STOCK")
-    headlines = fetch_recent_news_headlines(ticker, asset_type, max_items=5)
+    headlines = fetch_recent_news_headlines(
+        ticker,
+        asset_type,
+        max_items=5,
+        asset_name=str(entry.get("name", "")),
+        category=str(entry.get("category", "")),
+    )
     headline_block = (
         "\n".join(f"- {h}" for h in headlines)
         if headlines
