@@ -659,7 +659,7 @@ def enrich_news_with_gemini(
     )
 
     candidates_models = [model]
-    for fb in ("gemini-flash-lite-latest", "gemini-3.5-flash-lite", "gemini-flash-latest"):
+    for fb in ("gemini-helium", "gemini-4-hydrogen", "gemini-flash-lite-latest", "gemini-3.5-flash-lite"):
         if fb not in candidates_models:
             candidates_models.append(fb)
 
@@ -676,7 +676,7 @@ def enrich_news_with_gemini(
     for active_model in candidates_models:
         url = f"{GEMINI_API_BASE}/{active_model}:generateContent"
         try:
-            resp = requests.post(url, headers=headers, json=body, timeout=30)
+            resp = requests.post(url, headers=headers, json=body, timeout=45)
             if resp.status_code in (404, 429, 500, 502, 503, 504):
                 print(f"[WARN] News Gemini {active_model} HTTP {resp.status_code}; trying fallback", file=sys.stderr)
                 continue
@@ -688,7 +688,11 @@ def enrich_news_with_gemini(
             if not candidates:
                 continue
             parts = candidates[0].get("content", {}).get("parts") or []
-            raw_text = "".join(str(p.get("text", "")) for p in parts if isinstance(p, dict))
+            raw_text = "".join(
+                str(p.get("text", ""))
+                for p in parts
+                if isinstance(p, dict) and not p.get("thought")
+            )
             parsed = _parse_gemini_news_json(raw_text)
             if parsed and isinstance(parsed.get("market_lines"), list):
                 return parsed, active_model
@@ -797,7 +801,7 @@ def build_market_news() -> Dict[str, Any]:
 
     # 6. Optional single-call Gemini body-grounded synthesis
     gemini_api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    gemini_model = os.environ.get("GEMINI_MODEL", "gemini-flash-lite-latest").strip() or "gemini-flash-lite-latest"
+    gemini_model = os.environ.get("GEMINI_MODEL", "gemini-helium").strip() or "gemini-helium"
     ai_data: Optional[Dict[str, Any]] = None
     active_model = gemini_model
     if gemini_api_key and selected:

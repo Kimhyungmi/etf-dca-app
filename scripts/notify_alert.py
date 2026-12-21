@@ -526,7 +526,7 @@ def build_html_email(
                     'style="margin-top:12px;background:#f5f3ff;border:1px solid #ddd6fe;border-radius:10px;">'
                     '<tr><td style="padding:12px 14px;">'
                     f'<div style="font-size:12.5px;font-weight:800;color:#4c1d95;margin-bottom:6px;">'
-                    f'Gemini AI 브리핑 <span style="font-weight:500;color:#6d28d9;">({_esc(ab.get("model", "gemini-flash-lite-latest"))})</span></div>'
+                    f'Gemini AI 브리핑 <span style="font-weight:500;color:#6d28d9;">({_esc(ab.get("model", "gemini-helium"))})</span></div>'
                     f'<div style="font-size:13px;color:#1e293b;line-height:1.65;margin-bottom:10px;">'
                     f'{_esc(ab.get("news_summary"))}</div>'
                     '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" '

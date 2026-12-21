@@ -54,12 +54,13 @@ const state = {
   selectedTsAsset: "^GSPC",
   bootstrapTarget: "ASSET", // ASSET | HRP5 | HRP3
   chartSelection: { kind: "PORTFOLIO" }, // PORTFOLIO | ETF | PROXY | MACRO | GOLD_PREMIUM | LEADING | FRED
-  planType: "B", // A | B | C
+  planType: "A", // A | B | C
   calcAmountKrw: 500000,
   coreMarket: null,
   radarSignals: null,
   longtermTs: null,
   marketNews: null,
+  aiAllocation: null,
   taxRules: null,
   user: null,
   dataStore: null,
@@ -198,6 +199,13 @@ function evaluatePipelineHealth() {
       4,
       (d) => `기사 ${d.category_counts?.ALL ?? 0}건 · 빅 뉴스 ${d.category_counts?.BIG ?? 0}건`,
       () => 0
+    ),
+    checkEngine(
+      "엔진 ⑤ Gemini AI 배분안",
+      state.aiAllocation,
+      4,
+      (d) => `${d.model || "-"} · ${d.market_stance || "-"} (${d.ai_generated ? "AI" : "폴백"})`,
+      () => 0
     )
   ];
   const allOk = engines.every((e) => e.ok);
@@ -264,12 +272,13 @@ async function registerServiceWorker() {
 }
 
 async function fetchStaticJson() {
-  const [coreRes, taxRes, radarRes, tsRes, newsRes] = await Promise.all([
+  const [coreRes, taxRes, radarRes, tsRes, newsRes, aiRes] = await Promise.all([
     fetch("./data/core_market.json"),
     fetch("./data/tax_rules.json"),
     fetch("./data/radar_signals.json").catch(() => null),
     fetch("./data/longterm_ts.json").catch(() => null),
-    fetch("./data/market_news.json").catch(() => null)
+    fetch("./data/market_news.json").catch(() => null),
+    fetch("./data/ai_allocation.json").catch(() => null)
   ]);
   if (!coreRes.ok) throw new Error("core_market.json 로드 실패");
   if (!taxRes.ok) throw new Error("tax_rules.json 로드 실패");
@@ -278,6 +287,7 @@ async function fetchStaticJson() {
   state.radarSignals = radarRes && radarRes.ok ? await radarRes.json() : null;
   state.longtermTs = tsRes && tsRes.ok ? await tsRes.json() : null;
   state.marketNews = newsRes && newsRes.ok ? await newsRes.json() : null;
+  state.aiAllocation = aiRes && aiRes.ok ? await aiRes.json() : null;
   if (!state.selectedRadarTicker && state.radarSignals?.strong_opportunities?.[0]?.ticker) {
     state.selectedRadarTicker = state.radarSignals.strong_opportunities[0].ticker;
   }
@@ -425,7 +435,7 @@ function renderHomeView() {
   if (core.regime_flags?.credit_crunch_alert) {
     banners.push(`
       <div class="alert-banner danger">
-        <span>🚨 <strong>신용경색 경보 (HYG/IEF)</strong> — 하이일드 채권 스프레드 악화로 B안 방어 코어 자동 보강 중</span>
+        <span>🚨 <strong>신용경색 경보 (HYG/IEF)</strong> — 하이일드 채권 스프레드 악화로 A안 방어 코어 자동 보강 중</span>
         <button class="btn btn-outline btn-sm" data-leading-jump="credit_risk">지표 보기</button>
       </div>
     `);
@@ -979,20 +989,50 @@ function renderRebalancingResult() {
     state.coreMarket,
     state.taxRules,
     state.radarSignals,
-    state.longtermTs
+    state.longtermTs,
+    state.aiAllocation
   );
   state.lastPlanResult = result;
 
   const container = document.getElementById("rebalancing-output");
-  const isDangerWarn = Boolean(
-    state.coreMarket?.regime_flags?.credit_crunch_alert ||
-      state.longtermTs?.hmm_regime?.crisis_alert
-  );
-  const warningHtml = result.cWarning
-    ? `<div class="alert-banner ${isDangerWarn ? "danger" : ""}" style="margin-bottom:10px;">
-         <span>⚠️ ${escapeHtml(result.cWarning)}</span>
-       </div>`
-    : "";
+  const warningBlocks = [];
+  if (result.riskWarning) {
+    warningBlocks.push(`
+      <div class="alert-banner danger" style="margin-bottom:10px;">
+        <span>⚠️ ${escapeHtml(result.riskWarning)}</span>
+      </div>
+    `);
+  }
+  if (result.cWarning) {
+    warningBlocks.push(`
+      <div class="alert-banner" style="margin-bottom:10px;">
+        <span>ℹ️ ${escapeHtml(result.cWarning)}</span>
+      </div>
+    `);
+  }
+  const warningHtml = warningBlocks.join("");
+
+  let aiHeaderHtml = "";
+  if (result.planType === "C" && result.aiMeta) {
+    const stanceMap = {
+      DEFENSIVE: { label: "방어적", cls: "badge-watch" },
+      BALANCED: { label: "균형", cls: "badge-accent" },
+      OPPORTUNISTIC: { label: "적극적", cls: "badge-normal" }
+    };
+    const st = stanceMap[result.aiMeta.market_stance] || stanceMap.BALANCED;
+    const srcLabel = result.aiMeta.ai_generated ? result.aiMeta.model : "정량 폴백";
+    aiHeaderHtml = `
+      <div class="ai-briefing-card" style="margin-bottom:10px;padding:10px 12px;">
+        <div class="ai-briefing-head" style="margin-bottom:4px;">
+          <div class="ai-briefing-title" style="font-size:0.86rem;">✨ Gemini AI 추천 · ${escapeHtml(srcLabel)}</div>
+          <span class="status-dot-badge ${st.cls}">${escapeHtml(st.label)}</span>
+        </div>
+        <div style="font-size:0.84rem;font-weight:700;color:var(--text);">${escapeHtml(result.aiMeta.headline)}</div>
+        <div class="ai-briefing-note" style="margin-top:4px;">※ ${escapeHtml(result.aiMeta.disclaimer)}</div>
+      </div>
+    `;
+  }
+
   const reasonsHtml = result.reasons
     .map((r) => `<div>• ${escapeHtml(r)}</div>`)
     .join("");
@@ -1043,6 +1083,7 @@ function renderRebalancingResult() {
 
   container.innerHTML = `
     ${warningHtml}
+    ${aiHeaderHtml}
     <div class="reason-list">${reasonsHtml}</div>
     ${ordersHtml}
     <div class="order-summary-footer">
@@ -1063,6 +1104,11 @@ function renderRebalancingResult() {
       saveBtn.disabled = true;
       try {
         const today = getKstDateString();
+        const planNameMap = {
+          A: "A안(정량 틸팅)",
+          B: "B안(레이더)",
+          C: "C안(Gemini AI)"
+        };
         const batch = result.routing.orders.map((o) => ({
           date: today,
           account: o.account,
@@ -1070,7 +1116,7 @@ function renderRebalancingResult() {
           ticker: o.ticker,
           qty: o.shares,
           price: o.price,
-          note: `${state.planType}안 리밸런싱 자동 기록`
+          note: `${planNameMap[state.planType] || `${state.planType}안`} 리밸런싱 자동 기록`
         }));
         await state.dataStore.addTransactionsBatch(batch);
         await loadUserWorkspace(state.user);
@@ -1161,7 +1207,7 @@ function renderRadarView() {
     if (hmmAlert) triggers.push(`HMM 고변동 위기 확률 ${hmm.crisis_prob_pct}% (≥60%)`);
     safetyBannerHtml = `
       <div class="alert-banner danger">
-        <span>🚨 <strong>${escapeHtml(triggers.join(" + "))}</strong> — 공격 진입(C안)을 차단하고 B안(정량 틸팅)을 권장합니다.</span>
+        <span>🚨 <strong>${escapeHtml(triggers.join(" + "))}</strong> — 공격 진입(B안)을 강력 비추천하며 A안(정량 틸팅)을 권장합니다.</span>
         <span class="status-dot-badge badge-alert">${escapeHtml(mc.credit_badge || "리스크 경계")}</span>
       </div>
     `;
@@ -1244,7 +1290,7 @@ function renderRadarView() {
               <div class="ai-briefing-card">
                 <div class="ai-briefing-head">
                   <div class="ai-briefing-title">✨ Gemini AI 뉴스 &amp; Bull/Bear 브리핑</div>
-                  <span class="status-dot-badge badge-ai">${escapeHtml(ab.model || "gemini-flash-latest")} · ${escapeHtml(ab.generated_date || "")}</span>
+                  <span class="status-dot-badge badge-ai">${escapeHtml(ab.model || "gemini-helium")} · ${escapeHtml(ab.generated_date || "")}</span>
                 </div>
                 <div class="ai-briefing-summary">${escapeHtml(ab.news_summary)}</div>
                 <div class="ai-bull-bear-grid">
@@ -1419,7 +1465,7 @@ function renderRadarView() {
       <div class="summary-card">
         <div class="summary-label">강력 기회 (75점 이상)</div>
         <div class="summary-value tabular-nums positive">${s.strong_count ?? 0}종</div>
-        <div class="summary-sub">C안 리밸런싱 후보군</div>
+        <div class="summary-sub">B안 리밸런싱 후보군</div>
       </div>
       <div class="summary-card">
         <div class="summary-label">관찰 후보 (F-Score 통과)</div>
@@ -1674,7 +1720,7 @@ function renderTimeseriesView() {
         cross.verdict
           ? `<div class="alert-banner ${crossSeverityClass}" style="margin-bottom:10px;">
                <span>${cross.severity === "ALERT" ? "🚨" : cross.severity === "CAUTION" ? "⚠️" : "✅"} ${escapeHtml(cross.verdict)}</span>
-               <span class="status-dot-badge ${cross.block_c_plan ? "badge-alert" : "badge-normal"}">${cross.block_c_plan ? "C안 자동 차단" : "C안 허용 가능"}</span>
+               <span class="status-dot-badge ${cross.block_c_plan ? "badge-alert" : "badge-normal"}">${cross.block_c_plan ? "B·C안 비추천" : "위험 신호 없음"}</span>
              </div>`
           : ""
       }
@@ -1768,7 +1814,7 @@ function renderTimeseriesView() {
         <div class="panel-header">
           <div>
             <div class="panel-title">HRP 위험 균형 비중 비교</div>
-            <div class="panel-sub">공통 구간 ${hrp.overlap_start_date} ~ ${hrp.overlap_end_date} (${hrp.overlap_trading_days}거래일) · B안은 목표 비중 75% + HRP 25% 블렌딩</div>
+            <div class="panel-sub">공통 구간 ${hrp.overlap_start_date} ~ ${hrp.overlap_end_date} (${hrp.overlap_trading_days}거래일) · A안은 목표 비중 75% + HRP 25% 블렌딩</div>
           </div>
         </div>
         <div class="ts-chart-wrap compact">
@@ -1968,7 +2014,7 @@ function renderNewsView() {
         <div class="daily-briefing-card">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
             <div style="font-size:0.95rem;font-weight:800;color:#e0f2fe;">✨ 오늘의 AI 시황 3줄 요약</div>
-            <span class="status-dot-badge badge-ai">${escapeHtml(news.ai_context?.model || "gemini-flash-lite-latest")}</span>
+            <span class="status-dot-badge badge-ai">${escapeHtml(news.ai_context?.model || "gemini-helium")}</span>
           </div>
           <div class="daily-briefing-lines">
             ${briefing.market_lines.map((line) => `<div>• ${escapeHtml(line)}</div>`).join("")}

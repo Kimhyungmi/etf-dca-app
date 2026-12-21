@@ -709,7 +709,7 @@ def generate_gemini_briefing(
     )
 
     candidates_models = [model]
-    for fb in ("gemini-flash-lite-latest", "gemini-3.5-flash-lite", "gemini-flash-latest"):
+    for fb in ("gemini-helium", "gemini-4-hydrogen", "gemini-flash-lite-latest", "gemini-3.5-flash-lite"):
         if fb not in candidates_models:
             candidates_models.append(fb)
 
@@ -722,14 +722,14 @@ def generate_gemini_briefing(
         "generationConfig": {
             "responseMimeType": "application/json",
             "temperature": 0.3,
-            "maxOutputTokens": 1024,
+            "maxOutputTokens": 2048,
         },
     }
 
     for active_model in candidates_models:
         url = f"{GEMINI_API_BASE}/{active_model}:generateContent"
         try:
-            resp = requests.post(url, headers=headers, json=body, timeout=20)
+            resp = requests.post(url, headers=headers, json=body, timeout=40)
             if resp.status_code in (404, 429, 500, 502, 503, 504):
                 print(
                     f"[WARN] Gemini model {active_model} returned HTTP {resp.status_code} for {ticker}; trying fallback",
@@ -748,7 +748,9 @@ def generate_gemini_briefing(
                 continue
             parts = candidates[0].get("content", {}).get("parts") or []
             raw_text = "".join(
-                str(p.get("text", "")) for p in parts if isinstance(p, dict)
+                str(p.get("text", ""))
+                for p in parts
+                if isinstance(p, dict) and not p.get("thought")
             )
             parsed = _parse_gemini_json(raw_text)
             if not parsed:
@@ -956,7 +958,7 @@ def build_radar_signals() -> Dict[str, Any]:
     # Optional Stage 3: Ultra-lightweight Gemini AI Briefing (top 2 strong picks only)
     today_kst_str = now_kst.strftime("%Y-%m-%d")
     gemini_api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    gemini_model = os.environ.get("GEMINI_MODEL", "gemini-flash-lite-latest").strip() or "gemini-flash-lite-latest"
+    gemini_model = os.environ.get("GEMINI_MODEL", "gemini-helium").strip() or "gemini-helium"
     briefings_generated = 0
 
     for idx, entry in enumerate(strong_opportunities):
@@ -965,11 +967,13 @@ def build_radar_signals() -> Dict[str, Any]:
             continue
         prev_item = cached_by_ticker.get(entry["ticker"]) or {}
         prev_brief = prev_item.get("ai_briefing")
-        if (
+        same_model_ok = (
             isinstance(prev_brief, dict)
             and prev_brief.get("generated_date") == today_kst_str
             and prev_brief.get("news_summary")
-        ):
+            and prev_brief.get("model") in (gemini_model, "gemini-4-hydrogen")
+        )
+        if same_model_ok:
             entry["ai_briefing"] = prev_brief
             briefings_generated += 1
         elif gemini_api_key:

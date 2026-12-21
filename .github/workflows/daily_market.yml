@@ -53,6 +53,11 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python scripts/engine_news.py
 
+      - name: Run Engine 5 (ai_allocation.json)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/engine_ai_plan.py
+
       - name: Send Gmail / Discord Alert
         env:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
@@ -70,6 +75,9 @@ jobs:
           git add docs/data/core_market.json docs/data/radar_signals.json
           if [ -f docs/data/market_news.json ]; then
             git add docs/data/market_news.json
+          fi
+          if [ -f docs/data/ai_allocation.json ]; then
+            git add docs/data/ai_allocation.json
           fi
           if [ -f docs/data/alert_state.json ]; then
             git add docs/data/alert_state.json
