@@ -75,6 +75,8 @@ const state = {
 let chartManager = null;
 let accountDonutChart = null;
 let simulatorChart = null;
+let isSavingPlanOrders = false;
+let lastSavedPlanKey = "";
 
 // ---------------------------------------------------------------------------
 // Formatting & UI Utilities
@@ -368,7 +370,7 @@ function renderHeaderAndAuth() {
   const user = state.user;
   const isCloud = Boolean(user);
   const nameText = user ? user.displayName || user.email || "Google 사용자" : "게스트 미리보기";
-  const statusText = isCloud ? "Firestore 실시간 동기화" : "로컬 저장 모드";
+  const statusText = isCloud ? "Firestore 클라우드 동기화" : "로컬 저장 모드";
   const initials = (nameText[0] || "G").toUpperCase();
 
   const avatarEl = document.getElementById("sidebar-avatar");
@@ -485,6 +487,11 @@ function renderHomeView() {
     : `연금저축 ${Math.round(p.limits.pensionTaxCreditRemainingKrw / 10000).toLocaleString()}만`;
   const isaRemLabel = `ISA ${Math.round(p.limits.isaAnnualRemainingKrw / 10000).toLocaleString()}만`;
 
+  const hasExtraPnl = Number(p.realizedPnlKrw || 0) !== 0 || Number(p.totalDividendsKrw || 0) !== 0;
+  const pnlBreakdownLine = hasExtraPnl
+    ? `<div class="summary-sub tabular-nums" style="font-size:0.72rem;margin-top:2px;">평가 ${fmtSignedKrw(p.unrealizedPnlKrw)} · 실현 ${fmtSignedKrw(p.realizedPnlKrw)} · 분배 ${fmtKrw(p.totalDividendsKrw)}</div>`
+    : "";
+
   kpiEl.innerHTML = `
     <div class="summary-card">
       <div class="summary-label">총 평가자산</div>
@@ -492,9 +499,10 @@ function renderHomeView() {
       <div class="summary-sub tabular-nums">원금 ${fmtKrw(p.totalInvestedKrw)}</div>
     </div>
     <div class="summary-card">
-      <div class="summary-label">누적 수익률 / 손익</div>
+      <div class="summary-label">${hasExtraPnl ? "총 누적 수익률 / 손익 (실현·분배 포함)" : "누적 수익률 / 손익"}</div>
       <div class="summary-value tabular-nums ${totalCls}">${fmtPct(p.totalReturnPct)}</div>
       <div class="summary-sub tabular-nums ${totalCls}">${fmtSignedKrw(p.totalPnlKrw)}</div>
+      ${pnlBreakdownLine}
     </div>
     <div class="summary-card">
       <div class="summary-label">오늘 손익</div>
@@ -623,7 +631,7 @@ function renderMainChart() {
 
   if (sel.kind === "PORTFOLIO") {
     backBtn.style.visibility = "hidden";
-    const res = chartManager.renderPortfolio(state.transactions, state.coreMarket);
+    const res = chartManager.renderPortfolio(state.transactions, state.coreMarket, state.radarSignals);
     titleEl.textContent = res.emptyPortfolio
       ? "내 재산 변동 그래프 (1년 참고 시세)"
       : `내 재산 변동 그래프 (${res.startDate} ~ ${res.endDate})`;
@@ -1100,15 +1108,27 @@ function renderRebalancingResult() {
   const saveBtn = document.getElementById("save-plan-orders-btn");
   if (saveBtn) {
     saveBtn.addEventListener("click", async () => {
-      if (!state.dataStore || result.routing.orders.length === 0) return;
+      if (!state.dataStore || result.routing.orders.length === 0 || isSavingPlanOrders) return;
+      const today = getKstDateString();
+      const planNameMap = {
+        A: "A안(정량 틸팅)",
+        B: "B안(레이더)",
+        C: "C안(Gemini AI)"
+      };
+      const planLabel = planNameMap[state.planType] || `${state.planType}안`;
+      const planKey = `${today}|${state.planType}|${result.routing.orders
+        .map((o) => `${o.account}:${o.ticker}:${o.shares}:${o.price}`)
+        .join(",")}`;
+
+      const confirmMsg =
+        planKey === lastSavedPlanKey
+          ? `방금 저장한 ${planLabel} 주문과 동일한 내역입니다.\n정말 한 번 더 중복 기록할까요?`
+          : `${planLabel} 매수 주문 ${result.routing.orders.length}건 (합계 ${fmtKrw(result.routing.totalSpentKrw)})을 거래 이력에 저장할까요?`;
+      if (!confirm(confirmMsg)) return;
+
+      isSavingPlanOrders = true;
       saveBtn.disabled = true;
       try {
-        const today = getKstDateString();
-        const planNameMap = {
-          A: "A안(정량 틸팅)",
-          B: "B안(레이더)",
-          C: "C안(Gemini AI)"
-        };
         const batch = result.routing.orders.map((o) => ({
           date: today,
           account: o.account,
@@ -1116,15 +1136,17 @@ function renderRebalancingResult() {
           ticker: o.ticker,
           qty: o.shares,
           price: o.price,
-          note: `${planNameMap[state.planType] || `${state.planType}안`} 리밸런싱 자동 기록`
+          note: `${planLabel} 리밸런싱 자동 기록`
         }));
         await state.dataStore.addTransactionsBatch(batch);
+        lastSavedPlanKey = planKey;
         await loadUserWorkspace(state.user);
         showToast(`${batch.length}건의 매수 이력이 저장되었습니다.`);
       } catch (err) {
         console.error(err);
         showToast("매수 기록 저장 중 오류가 발생했습니다.", true);
       } finally {
+        isSavingPlanOrders = false;
         saveBtn.disabled = false;
       }
     });
@@ -1718,10 +1740,16 @@ function renderTimeseriesView() {
 
       ${
         cross.verdict
-          ? `<div class="alert-banner ${crossSeverityClass}" style="margin-bottom:10px;">
-               <span>${cross.severity === "ALERT" ? "🚨" : cross.severity === "CAUTION" ? "⚠️" : "✅"} ${escapeHtml(cross.verdict)}</span>
-               <span class="status-dot-badge ${cross.block_c_plan ? "badge-alert" : "badge-normal"}">${cross.block_c_plan ? "B·C안 비추천" : "위험 신호 없음"}</span>
-             </div>`
+          ? (() => {
+              const normalizedVerdict = String(cross.verdict)
+                .replaceAll("방어 코어 비중 보강 및 C안 차단", "방어 코어 비중 보강 · B·C안 공격 진입 비추천 · A안(정량 틸팅) 권장")
+                .replaceAll("C안 공격 진입 차단 권장", "B·C안 공격 진입 비추천 · A안(정량 틸팅) 권장")
+                .replaceAll("방어적 B안 운용 및 C안 제한 권장", "B·C안 공격 진입 비추천 · A안(정량 틸팅) 권장");
+              return `<div class="alert-banner ${crossSeverityClass}" style="margin-bottom:10px;">
+                <span>${cross.severity === "ALERT" ? "🚨" : cross.severity === "CAUTION" ? "⚠️" : "✅"} ${escapeHtml(normalizedVerdict)}</span>
+                <span class="status-dot-badge ${cross.block_c_plan ? "badge-alert" : "badge-normal"}">${cross.block_c_plan ? "B·C안 비추천" : "위험 신호 없음"}</span>
+              </div>`;
+            })()
           : ""
       }
 
@@ -1814,7 +1842,7 @@ function renderTimeseriesView() {
         <div class="panel-header">
           <div>
             <div class="panel-title">HRP 위험 균형 비중 비교</div>
-            <div class="panel-sub">공통 구간 ${hrp.overlap_start_date} ~ ${hrp.overlap_end_date} (${hrp.overlap_trading_days}거래일) · A안은 목표 비중 75% + HRP 25% 블렌딩</div>
+            <div class="panel-sub">공통 구간 ${hrp.overlap_start_date} ~ ${hrp.overlap_end_date} (${hrp.overlap_trading_days}거래일) · A안은 목표 비중 90% + HRP 10% 블렌딩(±8%p 이탈 제한)</div>
           </div>
         </div>
         <div class="ts-chart-wrap compact">
@@ -2293,22 +2321,11 @@ function renderSettingsView() {
   });
   updateWeightSumBadge();
 
-  // Populate modal ticker options (Core 5 + Parking + Radar Universe)
+  // Populate modal ticker options (Core 5 + Parking + ALL Radar incl. earnings_watch + existing tx tickers)
   const tickerSelect = document.getElementById("tx-ticker");
-  const radarItems = [
-    ...(state.radarSignals?.strong_opportunities || []),
-    ...(state.radarSignals?.watchlist_candidates || [])
-  ];
-  const allOptions = [...coreEtfs, ...(parking ? [parking] : []), ...radarItems];
-  const uniqueOptions = [];
-  const seenOpt = new Set();
-  for (const item of allOptions) {
-    if (!item?.ticker || seenOpt.has(item.ticker)) continue;
-    seenOpt.add(item.ticker);
-    uniqueOptions.push(item);
-  }
+  const uniqueOptions = getAllTickerOptions();
   tickerSelect.innerHTML = uniqueOptions
-    .map((e) => `<option value="${e.ticker}">${escapeHtml(e.name)} (${e.ticker})</option>`)
+    .map((e) => `<option value="${escapeHtml(e.ticker)}">${escapeHtml(e.name)} (${escapeHtml(e.ticker)})</option>`)
     .join("");
 
   // Transaction Ledger Table (with Account / Type / Search filters)
@@ -2468,7 +2485,8 @@ function getAllTickerOptions() {
   const parking = state.coreMarket?.parking_etf;
   const radarItems = [
     ...(state.radarSignals?.strong_opportunities || []),
-    ...(state.radarSignals?.watchlist_candidates || [])
+    ...(state.radarSignals?.watchlist_candidates || []),
+    ...(state.radarSignals?.earnings_watch || [])
   ];
   const allOptions = [...coreEtfs, ...(parking ? [parking] : []), ...radarItems];
   const uniqueOptions = [];
@@ -2477,6 +2495,13 @@ function getAllTickerOptions() {
     if (!item?.ticker || seenOpt.has(item.ticker)) continue;
     seenOpt.add(item.ticker);
     uniqueOptions.push(item);
+  }
+  // Ensure any previously recorded custom/delisted ticker remains editable
+  for (const tx of state.transactions || []) {
+    const tkr = String(tx?.ticker || "").trim();
+    if (!tkr || seenOpt.has(tkr)) continue;
+    seenOpt.add(tkr);
+    uniqueOptions.push({ ticker: tkr, name: tkr, short_name: tkr });
   }
   return uniqueOptions;
 }
@@ -2564,6 +2589,53 @@ function renderLedgerTable(providedOptions = null) {
 // ---------------------------------------------------------------------------
 // Transaction Modal
 // ---------------------------------------------------------------------------
+function findRadarItem(ticker) {
+  const radarAll = [
+    ...(state.radarSignals?.strong_opportunities || []),
+    ...(state.radarSignals?.watchlist_candidates || []),
+    ...(state.radarSignals?.earnings_watch || [])
+  ];
+  return radarAll.find((item) => item.ticker === ticker) || null;
+}
+
+function updateTxPriceGuidance(ticker) {
+  const labelEl = document.getElementById("tx-price-label");
+  const helperEl = document.getElementById("tx-price-helper");
+  if (!labelEl || !helperEl) return;
+
+  const radarItem = findRadarItem(ticker);
+  const isUsd = radarItem && (radarItem.currency === "USD" || radarItem.asset_type === "US_STOCK");
+  if (!isUsd) {
+    labelEl.textContent = "체결 단가 (원)";
+    helperEl.innerHTML = "";
+    return;
+  }
+
+  const krwRate = Number(state.coreMarket?.macro?.["KRW=X"]?.value || 1350);
+  const usdPrice = Number(radarItem.close || 0);
+  const approxKrw = Math.round(usdPrice * krwRate);
+  labelEl.textContent = "체결 단가 (원화 환산)";
+  helperEl.innerHTML =
+    `미국 개별주 참고: <strong>$${usdPrice.toFixed(2)}</strong> × ₩${krwRate.toLocaleString("ko-KR", { maximumFractionDigits: 1 })} ≈ <strong>${fmtKrw(approxKrw)}</strong> ` +
+    `<button type="button" class="btn btn-outline btn-sm" id="tx-usd-convert-btn" style="margin-left:6px;padding:1px 7px;font-size:0.7rem;">달러 입력 → 원화 변환</button>`;
+
+  document.getElementById("tx-usd-convert-btn")?.addEventListener("click", () => {
+    const raw = prompt(
+      `${radarItem.name} (${radarItem.ticker}) 1주당 체결 달러($) 단가를 입력하세요.\n적용 환율: ₩${krwRate.toLocaleString("ko-KR", { maximumFractionDigits: 1 })}`,
+      usdPrice > 0 ? usdPrice.toFixed(2) : ""
+    );
+    if (raw === null) return;
+    const usdVal = Number(String(raw).replaceAll(",", "").trim());
+    if (!Number.isFinite(usdVal) || usdVal <= 0) {
+      showToast("유효한 달러 단가를 입력해 주세요.", true);
+      return;
+    }
+    const krwVal = Math.round(usdVal * krwRate);
+    document.getElementById("tx-price").value = String(krwVal);
+    showToast(`$${usdVal.toFixed(2)} → ${fmtKrw(krwVal)}로 환산 입력했습니다.`);
+  });
+}
+
 function openTxModal(tx = null) {
   const modal = document.getElementById("tx-modal");
   state.editingTxId = tx?.id || null;
@@ -2573,7 +2645,14 @@ function openTxModal(tx = null) {
   document.getElementById("tx-type").value = tx?.type || "BUY";
 
   const tickerEl = document.getElementById("tx-ticker");
-  tickerEl.value = tx?.ticker || state.coreMarket?.core_etfs?.[0]?.ticker || "379800";
+  const targetTicker = tx?.ticker || state.coreMarket?.core_etfs?.[0]?.ticker || "379800";
+  if (targetTicker && !Array.from(tickerEl.options).some((opt) => opt.value === targetTicker)) {
+    const opt = document.createElement("option");
+    opt.value = targetTicker;
+    opt.textContent = `${targetTicker} (${targetTicker})`;
+    tickerEl.appendChild(opt);
+  }
+  tickerEl.value = targetTicker;
 
   const selectedEtf = state.coreMarket?.core_etfs?.find((e) => e.ticker === tickerEl.value);
   document.getElementById("tx-qty").value = tx ? String(tx.qty) : "1";
@@ -2581,6 +2660,7 @@ function openTxModal(tx = null) {
     ? String(tx.price)
     : String(selectedEtf?.domestic?.close || "");
   document.getElementById("tx-note").value = tx?.note || "";
+  updateTxPriceGuidance(tickerEl.value);
 
   modal.classList.add("open");
 }
@@ -2675,7 +2755,7 @@ const DEFAULT_ASSET_ASSUMPTIONS = {
   "379800": { cagr: 0.095, vol: 0.15, proxy: "^GSPC" },
   "379810": { cagr: 0.125, vol: 0.21, proxy: "^NDX" },
   "458730": { cagr: 0.085, vol: 0.14, proxy: "SCHD" },
-  "411060": { cagr: 0.070, vol: 0.15, proxy: "GC=F" },
+  "411060": { cagr: 0.070, vol: 0.15, proxy: "GLD" },
   "0085N0": { cagr: 0.038, vol: 0.065, proxy: "IEF" }
 };
 
@@ -2704,7 +2784,7 @@ function computeVirtualSimulation(lumpKrw, monthlyKrw, years, mode) {
     const w = Math.max(0, Number(weights[ticker] || 0)) / totalW;
     if (w <= 0) continue;
     const tsAsset = state.longtermTs?.assets?.[meta.proxy];
-    const histCagr = Number(tsAsset?.log_trend?.annual_slope_pct);
+    const histCagr = Number(tsAsset?.log_trend?.annual_trend_cagr_pct);
     const cagr = Number.isFinite(histCagr) && histCagr > -5 && histCagr < 20
       ? Math.min(0.14, Math.max(0.02, histCagr / 100))
       : meta.cagr;
@@ -2729,12 +2809,15 @@ function computeVirtualSimulation(lumpKrw, monthlyKrw, years, mode) {
       bal = bal * (1 + monthlyRate) + monthlyKrw;
       prin += monthlyKrw;
     }
-    const band = Math.min(0.65, 0.67 * portVol * Math.sqrt(y) * 0.55);
+    const z25 = 0.6745;
+    const tEff =
+      prin > 0 ? (lumpKrw * y + monthlyKrw * 12 * y * (y / 2)) / prin : y;
+    const spread = z25 * portVol * Math.sqrt(Math.max(0.25, tEff));
     labels.push(`${y}년`);
     principals.push(Math.round(prin));
     base.push(Math.round(bal));
-    conservative.push(Math.round(prin + (bal - prin) * (1 - band)));
-    optimistic.push(Math.round(bal * (1 + band * 0.7)));
+    conservative.push(Math.round(bal * Math.exp(-spread)));
+    optimistic.push(Math.round(bal * Math.exp(spread)));
   }
 
   // Tax savings rough estimate
@@ -2929,6 +3012,8 @@ function bindEvents() {
   const handleAuthClick = async () => {
     try {
       if (state.user) {
+        const who = state.user.email || state.user.displayName || "Google 계정";
+        if (!confirm(`${who}에서 로그아웃하고 로컬 모드로 전환할까요?`)) return;
         await signOutUser();
         showToast("로그아웃했습니다. 로컬 미리보기 모드로 전환됩니다.");
       } else {
@@ -2995,18 +3080,15 @@ function bindEvents() {
   document.getElementById("close-tx-modal-btn")?.addEventListener("click", closeTxModal);
 
   document.getElementById("tx-ticker")?.addEventListener("change", (e) => {
-    if (state.editingTxId) return;
     const sym = e.target.value;
+    updateTxPriceGuidance(sym);
+    if (state.editingTxId) return;
     const etf = state.coreMarket?.core_etfs?.find((item) => item.ticker === sym);
     const park = state.coreMarket?.parking_etf;
-    const radarAll = [
-      ...(state.radarSignals?.strong_opportunities || []),
-      ...(state.radarSignals?.watchlist_candidates || [])
-    ];
-    const radarItem = radarAll.find((item) => item.ticker === sym);
+    const radarItem = findRadarItem(sym);
     const krwRate = Number(state.coreMarket?.macro?.["KRW=X"]?.value || 1350);
     const radarPrice = radarItem
-      ? radarItem.currency === "USD"
+      ? radarItem.currency === "USD" || radarItem.asset_type === "US_STOCK"
         ? Math.round(Number(radarItem.close || 0) * krwRate)
         : Math.round(Number(radarItem.close || 0))
       : "";
@@ -3128,14 +3210,30 @@ function bindEvents() {
     try {
       const text = await file.text();
       const parsed = JSON.parse(text);
-      if (parsed.profile) {
+      const hasProfile = Boolean(parsed && parsed.profile && typeof parsed.profile === "object");
+      const hasTx = Boolean(parsed && Array.isArray(parsed.transactions));
+      if (!hasProfile && !hasTx) {
+        showToast("복원할 profile 또는 transactions 항목이 없습니다.", true);
+        return;
+      }
+      const txCount = hasTx ? parsed.transactions.length : 0;
+      const curCount = state.transactions.length;
+      const ok = confirm(
+        `백업 파일(${txCount}건)로 복원할까요?\n` +
+        (hasTx
+          ? `중복 방지를 위해 기존 거래 이력(${curCount}건)을 삭제하고 백업 내역(${txCount}건)으로 교체합니다.`
+          : "설정(profile) 정보만 업데이트합니다.")
+      );
+      if (!ok) return;
+
+      if (hasProfile) {
         await state.dataStore.saveProfile(mergeProfile(parsed.profile));
       }
-      if (Array.isArray(parsed.transactions) && parsed.transactions.length > 0) {
-        await state.dataStore.addTransactionsBatch(parsed.transactions);
+      if (hasTx) {
+        await state.dataStore.replaceAllTransactions(parsed.transactions);
       }
       await loadUserWorkspace(state.user);
-      showToast("백업 JSON을 복원했습니다.");
+      showToast(`백업 JSON을 안전하게 복원했습니다. (거래 ${txCount}건)`);
     } catch (err) {
       console.error(err);
       showToast("백업 파일 형식이 올바르지 않습니다.", true);

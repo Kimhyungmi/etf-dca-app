@@ -9,36 +9,106 @@ function rollingSma(values, windowSize) {
   });
 }
 
-function buildDailyPortfolioTimeline(transactions, coreMarket) {
+export function buildDailyPortfolioTimeline(transactions, coreMarket, radarSignals = null) {
   const coreEtfs = coreMarket?.core_etfs || [];
   const priceLookup = {};
+  const fallbackLatest = {};
   const dateSet = new Set();
+
+  const latestKrwRate = Number(coreMarket?.macro?.["KRW=X"]?.value || 1350);
+  const fxHist = coreMarket?.macro?.["KRW=X"]?.history_1y || [];
+  const fxMap = new Map();
+  for (const pt of fxHist) {
+    if (pt?.date && Number(pt.close) > 0) fxMap.set(pt.date, Number(pt.close));
+  }
+  const fxDates = Array.from(fxMap.keys()).sort();
+  const getNearestFx = (dateStr) => {
+    if (fxMap.has(dateStr)) return fxMap.get(dateStr);
+    let chosen = latestKrwRate;
+    for (const fd of fxDates) {
+      if (fd <= dateStr) chosen = fxMap.get(fd);
+      else break;
+    }
+    return chosen > 0 ? chosen : latestKrwRate;
+  };
 
   for (const etf of coreEtfs) {
     const hist = etf.domestic?.history_1y || [];
     const map = new Map();
     for (const pt of hist) {
-      map.set(pt.date, Number(pt.close));
-      dateSet.add(pt.date);
+      if (pt?.date && Number(pt.close) > 0) {
+        map.set(pt.date, Number(pt.close));
+        dateSet.add(pt.date);
+      }
+    }
+    if (etf.domestic?.as_of_date && Number(etf.domestic?.close) > 0) {
+      map.set(etf.domestic.as_of_date, Number(etf.domestic.close));
+      dateSet.add(etf.domestic.as_of_date);
     }
     priceLookup[etf.ticker] = map;
+    fallbackLatest[etf.ticker] = Number(etf.domestic?.close || 0);
+  }
+
+  if (coreMarket?.parking_etf?.ticker && Number(coreMarket.parking_etf.close) > 0) {
+    const pk = coreMarket.parking_etf;
+    const map = new Map();
+    if (pk.as_of_date) map.set(pk.as_of_date, Number(pk.close));
+    priceLookup[pk.ticker] = map;
+    fallbackLatest[pk.ticker] = Number(pk.close);
+  }
+
+  // Register ALL Radar buckets (strong, watchlist, earnings_watch) in KRW
+  const radarBuckets = [
+    ...(radarSignals?.strong_opportunities || []),
+    ...(radarSignals?.watchlist_candidates || []),
+    ...(radarSignals?.earnings_watch || [])
+  ];
+  for (const item of radarBuckets) {
+    if (!item?.ticker || priceLookup[item.ticker]) continue;
+    const isUsd = item.currency === "USD" || item.asset_type === "US_STOCK";
+    const map = new Map();
+    for (const pt of item.chart_1y || []) {
+      const rawClose = Number(pt?.close || 0);
+      if (pt?.date && rawClose > 0) {
+        const krwPx = isUsd ? Math.round(rawClose * getNearestFx(pt.date)) : Math.round(rawClose);
+        map.set(pt.date, krwPx);
+      }
+    }
+    const latestRaw = Number(item.close || 0);
+    if (latestRaw > 0) {
+      const latestKrw = isUsd
+        ? Math.round(latestRaw * (item.as_of_date ? getNearestFx(item.as_of_date) : latestKrwRate))
+        : Math.round(latestRaw);
+      if (item.as_of_date) map.set(item.as_of_date, latestKrw);
+      fallbackLatest[item.ticker] = latestKrw;
+    } else {
+      fallbackLatest[item.ticker] = 0;
+    }
+    priceLookup[item.ticker] = map;
+  }
+
+  const baseDates = Array.from(dateSet).sort();
+  if (baseDates.length === 0) {
+    return { dates: [], valuations: [], principals: [] };
+  }
+  const earliestBaseDate = baseDates[0];
+
+  // Include transaction dates occurring on or after the earliest core bar (e.g., today after latest close)
+  for (const tx of transactions || []) {
+    const d = String(tx?.date || "");
+    if (d && d >= earliestBaseDate) dateSet.add(d);
   }
 
   const dates = Array.from(dateSet).sort();
-  if (dates.length === 0) {
-    return { dates: [], valuations: [], principals: [] };
-  }
 
   const sortedTx = [...(transactions || [])].sort((a, b) =>
     String(a.date || "").localeCompare(String(b.date || ""))
   );
 
-  // Forward-fill missing holiday prices for smooth daily valuation
+  // Forward-fill (and backfill before first available point) prices for smooth daily valuation
   const filledPrices = {};
-  for (const etf of coreEtfs) {
-    const map = priceLookup[etf.ticker];
-    let lastValid = Number(etf.domestic?.close || 0);
-    // Find earliest valid if available
+  for (const [ticker, map] of Object.entries(priceLookup)) {
+    let lastValid = Number(fallbackLatest[ticker] || 0);
     for (const d of dates) {
       if (map.has(d)) {
         lastValid = map.get(d);
@@ -50,7 +120,7 @@ function buildDailyPortfolioTimeline(transactions, coreMarket) {
       if (map.has(d)) lastValid = map.get(d);
       arr.push(lastValid);
     }
-    filledPrices[etf.ticker] = arr;
+    filledPrices[ticker] = arr;
   }
 
   const lots = {};
@@ -65,9 +135,10 @@ function buildDailyPortfolioTimeline(transactions, coreMarket) {
       const type = String(tx.type || "BUY").toUpperCase();
       if (type === "DIVIDEND") continue;
       const key = `${tx.account || "ISA"}::${tx.ticker}`;
-      if (!lots[key]) lots[key] = { ticker: tx.ticker, qty: 0, cost: 0 };
       const qty = Number(tx.qty || 0);
       const price = Number(tx.price || 0);
+      if (!lots[key]) lots[key] = { ticker: tx.ticker, qty: 0, cost: 0, lastTxPrice: price };
+      if (price > 0) lots[key].lastTxPrice = price;
       if (type === "INIT" || type === "BUY") {
         lots[key].qty += qty;
         lots[key].cost += qty * price;
@@ -84,7 +155,7 @@ function buildDailyPortfolioTimeline(transactions, coreMarket) {
     for (const lot of Object.values(lots)) {
       if (lot.qty <= 0) continue;
       const pxArr = filledPrices[lot.ticker];
-      const px = pxArr ? pxArr[i] : 0;
+      const px = pxArr && pxArr[i] > 0 ? pxArr[i] : lot.lastTxPrice || 0;
       dayVal += lot.qty * px;
       dayCost += lot.cost;
     }
@@ -146,10 +217,11 @@ export class ChartManager {
     };
   }
 
-  renderPortfolio(transactions, coreMarket) {
+  renderPortfolio(transactions, coreMarket, radarSignals = null) {
     const { dates, valuations, principals } = buildDailyPortfolioTimeline(
       transactions,
-      coreMarket
+      coreMarket,
+      radarSignals
     );
     const hasHoldings = valuations.some((v) => v > 0);
     const fmtKrw = (v) => `₩${Math.round(Number(v || 0)).toLocaleString("ko-KR")}`;

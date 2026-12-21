@@ -149,6 +149,9 @@ export function computePortfolioState(
 
   const lots = {};
   let totalDividendsKrw = 0;
+  let realizedPnlKrw = 0;
+  let totalSoldCostKrw = 0;
+  const todayKstDate = getKstDateString(now);
 
   const sortedTx = [...(transactions || [])].sort((a, b) =>
     String(a.date || "").localeCompare(String(b.date || ""))
@@ -169,7 +172,15 @@ export function computePortfolioState(
 
     const lotKey = `${account}::${ticker}`;
     if (!lots[lotKey]) {
-      lots[lotKey] = { account, ticker, qty: 0, costBasisKrw: 0, lastTxPrice: price };
+      lots[lotKey] = {
+        account,
+        ticker,
+        qty: 0,
+        costBasisKrw: 0,
+        lastTxPrice: price,
+        todayBuyQty: 0,
+        todayBuyCostKrw: 0
+      };
     }
     const lot = lots[lotKey];
     if (price > 0) lot.lastTxPrice = price;
@@ -177,6 +188,10 @@ export function computePortfolioState(
     if (type === "INIT" || type === "BUY") {
       lot.qty += qty;
       lot.costBasisKrw += qty * price;
+      if (type === "BUY" && dateStr === todayKstDate) {
+        lot.todayBuyQty += qty;
+        lot.todayBuyCostKrw += qty * price;
+      }
       if (type === "BUY" && dateStr.startsWith(currentYear)) {
         holdingsByAccount[account].annualContribKrw += qty * price;
       }
@@ -184,8 +199,16 @@ export function computePortfolioState(
       if (lot.qty > 0) {
         const sellQty = Math.min(qty, lot.qty);
         const avgCost = lot.costBasisKrw / lot.qty;
+        realizedPnlKrw += (price - avgCost) * sellQty;
+        totalSoldCostKrw += avgCost * sellQty;
         lot.qty -= sellQty;
         lot.costBasisKrw = Math.max(0, lot.costBasisKrw - avgCost * sellQty);
+        if (dateStr === todayKstDate && lot.todayBuyQty > 0) {
+          const reducedToday = Math.min(sellQty, lot.todayBuyQty);
+          const todayAvg = lot.todayBuyCostKrw / lot.todayBuyQty;
+          lot.todayBuyQty -= reducedToday;
+          lot.todayBuyCostKrw = Math.max(0, lot.todayBuyCostKrw - todayAvg * reducedToday);
+        }
       }
     }
   }
@@ -199,7 +222,13 @@ export function computePortfolioState(
     const latestPrice = priceMap[lot.ticker] || lot.lastTxPrice || 0;
     const prevPrice = prevPriceMap[lot.ticker] || latestPrice;
     const val = lot.qty * latestPrice;
-    const dayDiff = lot.qty * (latestPrice - prevPrice);
+    const todayBoughtQty = Math.min(lot.qty, lot.todayBuyQty || 0);
+    const carriedQty = Math.max(0, lot.qty - todayBoughtQty);
+    const todayBoughtAvg =
+      lot.todayBuyQty > 0 ? lot.todayBuyCostKrw / lot.todayBuyQty : latestPrice;
+    const dayDiff =
+      carriedQty * (latestPrice - prevPrice) +
+      todayBoughtQty * (latestPrice - todayBoughtAvg);
 
     totalValueKrw += val;
     totalInvestedKrw += lot.costBasisKrw;
@@ -251,8 +280,11 @@ export function computePortfolioState(
         : 0;
   }
 
-  const totalPnlKrw = totalValueKrw - totalInvestedKrw;
-  const totalReturnPct = totalInvestedKrw > 0 ? (totalPnlKrw / totalInvestedKrw) * 100 : 0;
+  const unrealizedPnlKrw = totalValueKrw - totalInvestedKrw;
+  const totalNetPnlKrw = unrealizedPnlKrw + realizedPnlKrw + totalDividendsKrw;
+  const totalPnlKrw = totalNetPnlKrw;
+  const returnDenom = totalInvestedKrw + totalSoldCostKrw;
+  const totalReturnPct = returnDenom > 0 ? (totalNetPnlKrw / returnDenom) * 100 : 0;
   const prevTotalValue = totalValueKrw - todayPnlKrw;
   const todayReturnPct = prevTotalValue > 0 ? (todayPnlKrw / prevTotalValue) * 100 : 0;
 
@@ -281,6 +313,9 @@ export function computePortfolioState(
   return {
     totalValueKrw,
     totalInvestedKrw,
+    unrealizedPnlKrw,
+    realizedPnlKrw,
+    totalNetPnlKrw,
     totalPnlKrw,
     totalReturnPct,
     todayPnlKrw,
@@ -501,7 +536,7 @@ function computePlanBWeightsAndBudgets(
   const scores = {};
   const reasonsB = [];
 
-  // Optional 25% HRP + 75% user target gentle blend (avoids overriding user risk budget with ~69% bond HRP)
+  // Option A: Gentle 10% HRP + 90% user target blend, capped strictly within ±8%p of user target
   const equityOnlySet = new Set(["379800", "379810", "458730"]);
   const isEquityOnly = activeEtfs.every((e) => equityOnlySet.has(e.ticker));
   const hrpSource = longtermTs?.hrp
@@ -518,7 +553,7 @@ function computePlanBWeightsAndBudgets(
       hrpActiveSum += Number(hrpSource[e.ticker] || 0);
     }
     if (hrpActiveSum > 0) {
-      const hrpBlendRatio = 0.25;
+      const hrpBlendRatio = 0.10;
       for (const e of activeEtfs) {
         const normHrp = Number(hrpSource[e.ticker] || 0) / hrpActiveSum;
         baseTargetWeights[e.ticker] =
@@ -531,61 +566,46 @@ function computePlanBWeightsAndBudgets(
     for (const e of activeEtfs) baseTargetWeights[e.ticker] = normWeights[e.ticker];
   }
 
-  // Recompute sell-free deficit shares against blended target weights
-  const postTotalValue = portfolioState.totalValueKrw + budget;
-  const deficits = {};
-  let sumDeficits = 0;
-  for (const e of activeEtfs) {
-    const curVal = portfolioState.holdingsByTicker[e.ticker]?.valueKrw || 0;
-    const deficit = Math.max(0, postTotalValue * baseTargetWeights[e.ticker] - curVal);
-    deficits[e.ticker] = deficit;
-    sumDeficits += deficit;
-  }
-  const baseBudgets = {};
-  for (const e of activeEtfs) {
-    const share = sumDeficits > 0 ? deficits[e.ticker] / sumDeficits : baseTargetWeights[e.ticker];
-    baseBudgets[e.ticker] = budget * share;
-  }
-
-  const signalBoostMap = { 0: 1.0, 1: 1.12, 2: 1.28, 3: 1.45 };
+  // Apply gentle tactical multipliers to target weights BEFORE clamping to ±8%p band
+  const signalBoostMap = { 0: 1.0, 1: 1.05, 2: 1.12, 3: 1.18 };
   let appliedGoldCut = false;
   let appliedFxBonus = false;
   let appliedDefensiveBoost = false;
   const zTiltedNotes = [];
+  const rawTilted = {};
 
   for (const e of activeEtfs) {
-    const baseRatio = baseBudgets[e.ticker] / budget;
     let mult = 1.0;
 
     const sigLevel = Number(e.signal_level || 0);
     const regime = e.proxy?.signal?.trend_regime || "ABOVE_200D";
     if (regime === "BELOW_200D_FALLING_KNIFE") {
-      mult *= Math.min(signalBoostMap[sigLevel] || 1.0, 1.15);
+      mult *= Math.min(signalBoostMap[sigLevel] || 1.0, 1.08);
     } else {
       mult *= signalBoostMap[sigLevel] || 1.0;
     }
 
     if (e.fx_double_discount) {
-      mult *= 1.12;
+      mult *= 1.06;
       appliedFxBonus = true;
     }
 
     const momScore = e.proxy?.momentum_13612w?.score;
     if (typeof momScore === "number" && momScore > 0) {
-      mult *= 1.04;
+      mult *= 1.02;
     }
 
     // Long-term log-trend Z-score tilt (Phase 3)
     const zScore = longtermTs?.assets?.[e.proxy_ticker]?.log_trend?.latest_z_score;
     if (typeof zScore === "number") {
       if (zScore <= -1.0) {
-        mult *= 1.15;
+        mult *= 1.08;
         zTiltedNotes.push(`${e.short_name}(Z=${zScore.toFixed(2)} 저평가 가점)`);
       } else if (zScore <= -0.5) {
-        mult *= 1.07;
+        mult *= 1.04;
         zTiltedNotes.push(`${e.short_name}(Z=${zScore.toFixed(2)} 소폭 저평가)`);
       } else if (zScore >= 1.5) {
-        mult *= 0.88;
+        mult *= 0.93;
         zTiltedNotes.push(`${e.short_name}(Z=${zScore.toFixed(2)} 과열 감점)`);
       }
     }
@@ -594,7 +614,7 @@ function computePlanBWeightsAndBudgets(
       flags.defensive_core_boost &&
       ["458730", "0085N0", "411060"].includes(e.ticker)
     ) {
-      mult *= 1.25;
+      mult *= 1.10;
       appliedDefensiveBoost = true;
     }
 
@@ -602,23 +622,86 @@ function computePlanBWeightsAndBudgets(
       e.ticker === "411060" &&
       (flags.krx_gold_overheated || e.krx_gold_premium_overheated)
     ) {
-      mult *= 0.35;
+      mult *= 0.45;
       appliedGoldCut = true;
     }
 
-    scores[e.ticker] = Math.max(0.01, baseRatio * mult);
+    rawTilted[e.ticker] = Math.max(0.001, baseTargetWeights[e.ticker] * mult);
   }
 
-  const sumScores = Object.values(scores).reduce((s, v) => s + v, 0);
+  // Normalize raw tilted targets, then clamp every ticker within ±8%p of user target
+  const maxDrift = 0.08;
+  const rawSum = Object.values(rawTilted).reduce((s, v) => s + v, 0) || 1;
+  const tiltedTargetWeights = {};
+  const minBounds = {};
+  const maxBounds = {};
+  for (const e of activeEtfs) {
+    const t = e.ticker;
+    const base = normWeights[t];
+    const isGoldOverheated =
+      t === "411060" && (flags.krx_gold_overheated || e.krx_gold_premium_overheated);
+    minBounds[t] = Math.max(0, isGoldOverheated ? base * 0.4 : base - maxDrift);
+    maxBounds[t] = Math.min(1, base + maxDrift);
+    tiltedTargetWeights[t] = Math.min(
+      maxBounds[t],
+      Math.max(minBounds[t], rawTilted[t] / rawSum)
+    );
+  }
+
+  // Water-filling normalization so tiltedTargetWeights sum strictly to 1.0 within bounds
+  for (let iter = 0; iter < 12; iter++) {
+    const sumNow = Object.values(tiltedTargetWeights).reduce((s, v) => s + v, 0);
+    const diff = 1.0 - sumNow;
+    if (Math.abs(diff) < 1e-5) break;
+    if (diff > 0) {
+      let totalRoom = 0;
+      for (const e of activeEtfs) {
+        totalRoom += Math.max(0, maxBounds[e.ticker] - tiltedTargetWeights[e.ticker]);
+      }
+      if (totalRoom <= 1e-7) break;
+      for (const e of activeEtfs) {
+        const t = e.ticker;
+        const room = Math.max(0, maxBounds[t] - tiltedTargetWeights[t]);
+        tiltedTargetWeights[t] += diff * (room / totalRoom);
+      }
+    } else {
+      const excess = -diff;
+      let totalSlack = 0;
+      for (const e of activeEtfs) {
+        totalSlack += Math.max(0, tiltedTargetWeights[e.ticker] - minBounds[e.ticker]);
+      }
+      if (totalSlack <= 1e-7) break;
+      for (const e of activeEtfs) {
+        const t = e.ticker;
+        const slack = Math.max(0, tiltedTargetWeights[t] - minBounds[t]);
+        tiltedTargetWeights[t] -= excess * (slack / totalSlack);
+      }
+    }
+  }
+
+  // Recompute sell-free deficit shares against bounded tiltedTargetWeights
+  const postTotalValue = portfolioState.totalValueKrw + budget;
+  const deficits = {};
+  let sumDeficits = 0;
+  for (const e of activeEtfs) {
+    const curVal = portfolioState.holdingsByTicker[e.ticker]?.valueKrw || 0;
+    const deficit = Math.max(0, postTotalValue * tiltedTargetWeights[e.ticker] - curVal);
+    deficits[e.ticker] = deficit;
+    sumDeficits += deficit;
+  }
   const planBBudgets = {};
   for (const e of activeEtfs) {
-    planBBudgets[e.ticker] = budget * (scores[e.ticker] / sumScores);
+    const share =
+      sumDeficits > 0 ? deficits[e.ticker] / sumDeficits : tiltedTargetWeights[e.ticker];
+    planBBudgets[e.ticker] = budget * share;
   }
 
   if (usedHrpBlend) {
     reasonsB.push(
-      `내 목표 비중 75% + ${isEquityOnly ? "주식 3종 HRP" : "코어 5종 HRP"} 위험균형 25%를 완만하게 블렌딩했습니다.`
+      `내 목표 비중 90% + ${isEquityOnly ? "주식 3종 HRP" : "코어 5종 HRP"} 10% 완만 블렌딩(종목별 목표 대비 ±8%p 이탈 제한 캡 적용).`
     );
+  } else {
+    reasonsB.push("내 목표 비중 중심 ±8%p 이탈 제한 캡 안에서 정량 신호를 완만하게 반영합니다.");
   }
   if (zTiltedNotes.length > 0) {
     reasonsB.push(`장기 로그 추세 Z-score 반영: ${zTiltedNotes.join(" · ")}`);
@@ -1045,32 +1128,57 @@ export function calculateRebalancing(
     }
   }
 
-  // Allocate remaining budget across active Core 5 ETFs using capped AI weights (<=45% each)
+  // Personalize AI market weights against existing Core 5 holdings (sell-free deficit filling)
   const coreBudgetC = Math.max(0, budget - aiRadarSpentKrw);
   const activeTickers = activeEtfs.map((e) => e.ticker);
+  const baseAiTargets = (() => {
+    const out = {};
+    let s = 0;
+    for (const t of activeTickers) {
+      out[t] = Math.max(0, Number(capped.coreWeightsPct[t] || 0));
+      s += out[t];
+    }
+    if (s <= 0) {
+      for (const t of activeTickers) out[t] = 100 / activeTickers.length;
+    } else {
+      for (const t of activeTickers) out[t] = (out[t] / s) * 100;
+    }
+    return out;
+  })();
+
+  const existingCoreVal = activeTickers.reduce(
+    (s, t) => s + Number(portfolioState.holdingsByTicker[t]?.valueKrw || 0),
+    0
+  );
+  const postCoreVal = existingCoreVal + coreBudgetC;
+  const aiDeficits = {};
+  let sumAiDeficits = 0;
+  for (const t of activeTickers) {
+    const curVal = Number(portfolioState.holdingsByTicker[t]?.valueKrw || 0);
+    const deficit = Math.max(0, postCoreVal * (baseAiTargets[t] / 100) - curVal);
+    aiDeficits[t] = deficit;
+    sumAiDeficits += deficit;
+  }
+
+  const rawDeficitPct = {};
+  for (const t of activeTickers) {
+    rawDeficitPct[t] =
+      sumAiDeficits > 0 ? (aiDeficits[t] / sumAiDeficits) * 100 : baseAiTargets[t];
+  }
+
+  // Re-enforce <=45% single core cap of BOTH total budget and core budget when >= 3 active ETFs
+  const maxCorePctOfCoreBudget =
+    coreBudgetC > 0 ? Math.min(45, (45 * budget) / coreBudgetC) : 45;
   const activeCapped =
     activeTickers.length >= 3
       ? normalizeCappedWeights(
-          capped.coreWeightsPct,
+          rawDeficitPct,
           activeTickers,
           0,
-          45,
+          maxCorePctOfCoreBudget,
           25
         ).coreWeightsPct
-      : (() => {
-          const out = {};
-          let s = 0;
-          for (const t of activeTickers) {
-            out[t] = Math.max(0, Number(capped.coreWeightsPct[t] || 0));
-            s += out[t];
-          }
-          if (s <= 0) {
-            for (const t of activeTickers) out[t] = 100 / activeTickers.length;
-          } else {
-            for (const t of activeTickers) out[t] = (out[t] / s) * 100;
-          }
-          return out;
-        })();
+      : rawDeficitPct;
 
   const coreBudgetsC = {};
   for (const t of activeTickers) {
@@ -1109,6 +1217,9 @@ export function calculateRebalancing(
   const reasonsC = Array.isArray(aiAllocation.rationale) && aiAllocation.rationale.length > 0
     ? [...aiAllocation.rationale]
     : ["오늘의 거시 지표와 코어 5종 정량 신호를 종합해 배분했습니다."];
+  if (existingCoreVal > 0 && sumAiDeficits > 0) {
+    reasonsC.push("내 현재 코어 보유 평가액을 반영해 AI 목표 비중 대비 부족한 종목에 우선 배정했습니다(개인정보 외부 미전송).");
+  }
   reasonsC.push("극단적 몰빵 방지 가드레일(단일 코어 최대 45% · 레이더 최대 25%)이 자동 적용되었습니다.");
 
   return {

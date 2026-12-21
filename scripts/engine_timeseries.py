@@ -376,15 +376,15 @@ def compute_hmm_regimes(
     block_c_plan = bool(credit_alert or crisis_alert)
 
     if crisis_alert and credit_alert:
-        verdict = "HMM 고변동 위기 + HYG/IEF 신용경색 경보 동시 발동 → 방어 코어 비중 보강 및 C안 차단"
+        verdict = "HMM 고변동 위기 + HYG/IEF 신용경색 경보 동시 발동 → 방어 코어 비중 보강 · B·C안 공격 진입 비추천 · A안(정량 틸팅) 권장"
         severity = "ALERT"
     elif crisis_alert:
-        verdict = f"HMM 고변동 위기 확률 {crisis_prob_pct:.1f}% (임계치 60% 초과) → C안 공격 진입 차단 권장"
+        verdict = f"HMM 고변동 위기 확률 {crisis_prob_pct:.1f}% (임계치 60% 초과) → B·C안 공격 진입 비추천 · A안(정량 틸팅) 권장"
         severity = "ALERT"
     elif credit_alert:
         verdict = (
             f"HMM은 '{dom_label}'({probs_pct[dom_code]:.1f}%)이나 신용경색(HYG/IEF) 경보 활성 → "
-            "방어적 B안 운용 및 C안 제한 권장"
+            "B·C안 공격 진입 비추천 · A안(정량 틸팅) 권장"
         )
         severity = "CAUTION"
     elif leading_risk_count >= 2:

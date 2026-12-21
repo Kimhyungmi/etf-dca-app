@@ -261,6 +261,67 @@ export function createDataStore(user) {
     await deleteDoc(doc(db, "users", uid, "transactions", txId));
   }
 
+  async function replaceAllTransactions(txList) {
+    const normalized = (Array.isArray(txList) ? txList : [])
+      .filter((tx) => tx && tx.date && tx.ticker)
+      .map((tx, idx) => ({
+        id:
+          tx.id && typeof tx.id === "string"
+            ? tx.id
+            : `restored_${Date.now()}_${idx}_${Math.random().toString(36).slice(2, 6)}`,
+        date: String(tx.date),
+        account: String(tx.account || "ISA"),
+        type: String(tx.type || "BUY"),
+        ticker: String(tx.ticker),
+        qty: Number(tx.qty || 0),
+        price: Number(tx.price || 0),
+        note: String(tx.note || "")
+      }));
+
+    if (!uid) {
+      const guest = readGuestStore();
+      guest.transactions = normalized.sort((a, b) => a.date.localeCompare(b.date));
+      writeGuestStore(guest);
+      return guest.transactions;
+    }
+
+    const txCol = collection(db, "users", uid, "transactions");
+    const existingSnap = await getDocs(txCol);
+    const CHUNK = 400;
+
+    // Delete existing transactions in chunks
+    const docsToDelete = existingSnap.docs;
+    for (let i = 0; i < docsToDelete.length; i += CHUNK) {
+      const batch = writeBatch(db);
+      for (const d of docsToDelete.slice(i, i + CHUNK)) {
+        batch.delete(d.ref);
+      }
+      await batch.commit();
+    }
+
+    // Write restored transactions in chunks
+    const added = [];
+    for (let i = 0; i < normalized.length; i += CHUNK) {
+      const batch = writeBatch(db);
+      for (const tx of normalized.slice(i, i + CHUNK)) {
+        const ref = doc(txCol);
+        const cleanTx = {
+          date: tx.date,
+          account: tx.account,
+          type: tx.type,
+          ticker: tx.ticker,
+          qty: tx.qty,
+          price: tx.price,
+          note: tx.note
+        };
+        batch.set(ref, { ...cleanTx, createdAt: serverTimestamp() });
+        added.push({ id: ref.id, ...cleanTx });
+      }
+      await batch.commit();
+    }
+    return added;
+  }
+
   async function importGuestToCloud() {
     if (!uid) return false;
     const guest = readGuestStore();
@@ -285,6 +346,7 @@ export function createDataStore(user) {
     addTransactionsBatch,
     updateTransaction,
     deleteTransaction,
+    replaceAllTransactions,
     importGuestToCloud
   };
 }

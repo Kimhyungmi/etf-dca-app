@@ -281,7 +281,7 @@ def build_plain_text(
                 for r in ab.get("bear_points") or []:
                     lines.append(f"  - Bear: {r}")
     else:
-        lines.append("- 현재 75점 이상 강력 기회 종목 없음 (B안 권장)")
+        lines.append("- 현재 75점 이상 강력 기회 종목 없음 (A안 정량 틸팅 권장)")
 
     if isinstance(market_news, dict):
         big_list = (market_news.get("big_news") or [])[:2]
@@ -348,13 +348,13 @@ def build_html_email(
     )
     if c_blocked:
         hero_bg, hero_border, hero_accent = "#fef2f2", "#fecaca", "#b91c1c"
-        plan_rec = "B안(정량 틸팅) 권장 — 거시 리스크 경보로 C안 자동 차단"
+        plan_rec = "A안(정량 틸팅) 권장 — 거시 리스크 경보로 B안(레이더)·C안(AI) 공격 진입 비추천"
     elif strong_items:
         hero_bg, hero_border, hero_accent = "#f0f9ff", "#bae6fd", "#0369a1"
-        plan_rec = "B안(코어) 또는 C안(레이더 소액 분할) 검토 가능"
+        plan_rec = "A안(정량 틸팅) 기본 · B안(레이더 소액 분할) 또는 C안(Gemini AI) 검토 가능"
     else:
         hero_bg, hero_border, hero_accent = "#f0fdf4", "#bbf7d0", "#15803d"
-        plan_rec = "B안(정량 틸팅) 권장 — 레이더 75점+ 종목 없음"
+        plan_rec = "A안(정량 틸팅) 권장 — 레이더 75점+ 종목 없음"
 
     hero_box_html = (
         f'<table role="presentation" width="100%" cellspacing="0" cellpadding="0" '
@@ -432,7 +432,7 @@ def build_html_email(
     gold_tone = "danger" if flags.get("krx_gold_overheated") else "ok"
 
     hmm_str = f"{hmm.get('dominant_label', '-')} ({hmm_prob}%)"
-    hmm_badge = "위기 경보 (C안 차단)" if hmm_alert else "안정 국면"
+    hmm_badge = "위기 경보 (B·C안 비추천)" if hmm_alert else "안정 국면"
     hmm_tone = "danger" if hmm_alert else "ok"
 
     macro_rows_list = [
@@ -567,7 +567,7 @@ def build_html_email(
             '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" '
             'style="background:#f8fafc;border:1px dashed #cbd5e1;border-radius:10px;">'
             '<tr><td style="padding:14px 16px;color:#475569;font-size:13.5px;line-height:1.6;">'
-            "현재 F-Score 통과 및 75점 이상 강력 기회 종목이 없습니다. 억지 진입 없이 B안(정량 틸팅)을 권장합니다."
+            "현재 F-Score 통과 및 75점 이상 강력 기회 종목이 없습니다. 억지 진입 없이 A안(정량 틸팅)을 권장합니다."
             "</td></tr></table>"
         )
 
@@ -751,7 +751,7 @@ def send_discord_webhook(
             for i in strong_items[:3]
         )
         if strong_items
-        else "없음 (B안 권장)"
+        else "없음 (A안 권장)"
     )
 
     color = 0xF87171 if trigger_info.get("newly_triggered_macro") else 0x38BDF8
