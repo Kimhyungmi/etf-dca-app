@@ -637,3 +637,123 @@ export function renderBootstrapFanChart(canvas, bootstrapData, titleLabel) {
   });
   managedCharts.set(canvas.id || canvas, chart);
 }
+
+export function renderAccountDonutChart(canvas, existingChart, portfolioState) {
+  if (existingChart && typeof existingChart.destroy === "function") {
+    existingChart.destroy();
+  }
+  if (!canvas || !window.Chart) return null;
+
+  const byAcc = portfolioState?.holdingsByAccount || {};
+  const entries = [
+    { key: "ISA", label: "중개형 ISA", value: Math.round(byAcc.ISA?.valueKrw || 0), color: "#38bdf8" },
+    { key: "PENSION", label: "연금저축", value: Math.round(byAcc.PENSION?.valueKrw || 0), color: "#34d399" },
+    { key: "IRP", label: "IRP", value: Math.round(byAcc.IRP?.valueKrw || 0), color: "#fbbf24" },
+    { key: "GENERAL", label: "일반계좌", value: Math.round(byAcc.GENERAL?.valueKrw || 0), color: "#a78bfa" }
+  ].filter((e) => e.value > 0);
+
+  const hasData = entries.length > 0;
+  const total = entries.reduce((s, e) => s + e.value, 0);
+
+  return new window.Chart(canvas.getContext("2d"), {
+    type: "doughnut",
+    data: {
+      labels: hasData ? entries.map((e) => e.label) : ["보유 자산 없음"],
+      datasets: [
+        {
+          data: hasData ? entries.map((e) => e.value) : [1],
+          backgroundColor: hasData ? entries.map((e) => e.color) : ["#334155"],
+          borderColor: "#1e293b",
+          borderWidth: 2,
+          hoverOffset: hasData ? 6 : 0
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      cutout: "62%",
+      plugins: {
+        legend: {
+          position: "bottom",
+          labels: { color: "#cbd5e1", boxWidth: 11, font: { size: 11 }, padding: 12 }
+        },
+        tooltip: {
+          backgroundColor: "rgba(15, 23, 42, 0.95)",
+          titleColor: "#f8fafc",
+          bodyColor: "#e2e8f0",
+          borderColor: "#334155",
+          borderWidth: 1,
+          callbacks: {
+            label: (ctx) => {
+              if (!hasData) return " 거래 이력을 추가하면 계좌 비중이 표시됩니다";
+              const val = Number(ctx.parsed || 0);
+              const pct = total > 0 ? ((val / total) * 100).toFixed(1) : "0.0";
+              return ` ₩${val.toLocaleString("ko-KR")} (${pct}%)`;
+            }
+          }
+        }
+      }
+    }
+  });
+}
+
+export function renderSimulatorChart(canvas, existingChart, simResult) {
+  if (existingChart && typeof existingChart.destroy === "function") {
+    existingChart.destroy();
+  }
+  if (!canvas || !window.Chart || !simResult) return null;
+
+  return new window.Chart(canvas.getContext("2d"), {
+    type: "line",
+    data: {
+      labels: simResult.labels,
+      datasets: [
+        {
+          label: "낙관적 시나리오 (상위 25%)",
+          data: simResult.optimistic,
+          borderColor: "#34d399",
+          backgroundColor: "rgba(52, 211, 153, 0.12)",
+          fill: false,
+          pointRadius: 2,
+          borderWidth: 1.8,
+          tension: 0.25
+        },
+        {
+          label: "기본 예상 (중앙값)",
+          data: simResult.base,
+          borderColor: "#38bdf8",
+          backgroundColor: "rgba(56, 189, 248, 0.16)",
+          fill: true,
+          pointRadius: 2.5,
+          borderWidth: 2.4,
+          tension: 0.25
+        },
+        {
+          label: "보수적 시나리오 (하위 25%)",
+          data: simResult.conservative,
+          borderColor: "#94a3b8",
+          fill: false,
+          pointRadius: 2,
+          borderWidth: 1.6,
+          borderDash: [4, 4],
+          tension: 0.25
+        },
+        {
+          label: "누적 투입 원금",
+          data: simResult.principals,
+          borderColor: "#fbbf24",
+          fill: false,
+          pointRadius: 0,
+          borderWidth: 1.8,
+          borderDash: [6, 4],
+          tension: 0
+        }
+      ]
+    },
+    options: darkChartBase((v) => {
+      const man = Math.round(Number(v) / 10000);
+      return man >= 10000 ? `${(man / 10000).toFixed(1)}억` : `${man.toLocaleString("ko-KR")}만`;
+    })
+  });
+}

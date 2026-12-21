@@ -22,7 +22,9 @@ import {
   renderLogTrendChart,
   renderHmmHistoryChart,
   renderHrpComparisonChart,
-  renderBootstrapFanChart
+  renderBootstrapFanChart,
+  renderAccountDonutChart,
+  renderSimulatorChart
 } from "./charts.js";
 import { GLOSSARY_CATEGORIES, GLOSSARY_ITEMS } from "./glossary.js";
 
@@ -37,9 +39,16 @@ const state = {
   showEarningsWatch: false,
   glossaryCategory: "ALL",
   glossaryQuery: "",
+  ledgerAccountFilter: "ALL",
+  ledgerTypeFilter: "ALL",
+  ledgerSearchQuery: "",
+  simMode: "USER_TARGET",
+  simLumpKrw: 0,
+  simMonthlyKrw: null,
+  simYears: 10,
   selectedTsAsset: "^GSPC",
   bootstrapTarget: "ASSET", // ASSET | HRP5 | HRP3
-  chartSelection: { kind: "PORTFOLIO" }, // PORTFOLIO | ETF | PROXY | MACRO | GOLD_PREMIUM | LEADING
+  chartSelection: { kind: "PORTFOLIO" }, // PORTFOLIO | ETF | PROXY | MACRO | GOLD_PREMIUM | LEADING | FRED
   planType: "B", // A | B | C
   calcAmountKrw: 500000,
   coreMarket: null,
@@ -57,6 +66,8 @@ const state = {
 };
 
 let chartManager = null;
+let accountDonutChart = null;
+let simulatorChart = null;
 
 // ---------------------------------------------------------------------------
 // Formatting & UI Utilities
@@ -491,6 +502,57 @@ function renderLeadingStrip() {
       renderSelectorList();
     });
   });
+
+  renderFredStrip();
+}
+
+function renderFredStrip() {
+  const el = document.getElementById("fred-cross-strip");
+  if (!el) return;
+  const fred = state.coreMarket?.fred_macro;
+  if (!fred || (!fred.BAMLH0A0HYM2 && !fred.T10Y2Y)) {
+    el.innerHTML = "";
+    return;
+  }
+
+  const pills = [];
+  for (const sid of ["BAMLH0A0HYM2", "T10Y2Y"]) {
+    const f = fred[sid];
+    if (!f) continue;
+    const isSel = state.chartSelection.kind === "FRED" && state.chartSelection.id === sid;
+    const shortName = sid === "BAMLH0A0HYM2" ? "FRED 하이일드 (HY OAS)" : "FRED 금리차 (10Y-2Y)";
+    const valStr = sid === "T10Y2Y"
+      ? `${Number(f.value) >= 0 ? "+" : ""}${f.value}${f.unit || "%p"}`
+      : `${f.value}${f.unit || "%"}`;
+    pills.push(`
+      <button class="fred-pill ${isSel ? "active" : ""}" data-fred-id="${sid}">
+        <div>
+          <div style="font-weight:700;color:var(--text);font-size:0.78rem;">${shortName}</div>
+          <div class="tabular-nums" style="font-size:0.72rem;color:var(--muted);">${valStr} · ${escapeHtml(f.as_of_date || "")}${f.stale ? " (캐시)" : ""}</div>
+        </div>
+        <span class="status-dot-badge ${badgeClassForStatus(f.status)}">${escapeHtml(f.badge || "")}</span>
+      </button>
+    `);
+  }
+
+  const cc = fred.cross_check;
+  const ccHtml = cc
+    ? `<div class="fred-cross-summary">
+         <span class="status-dot-badge ${badgeClassForStatus(cc.status)}">${escapeHtml(cc.badge)}</span>
+         <span><strong>교차검증:</strong> ${escapeHtml(cc.summary_ko || "")}</span>
+       </div>`
+    : "";
+
+  el.innerHTML = pills.join("") + ccHtml;
+
+  el.querySelectorAll("[data-fred-id]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.chartSelection = { kind: "FRED", id: btn.dataset.fredId };
+      renderLeadingStrip();
+      renderMainChart();
+      renderSelectorList();
+    });
+  });
 }
 
 function renderMainChart() {
@@ -538,7 +600,13 @@ function renderMainChart() {
       bg.limit_1atr && bg.limit_2atr
         ? `<span class="metric-chip" style="border-color:rgba(56,189,248,0.35);">지정가 참고: -1ATR <strong>${fmtKrw(bg.limit_1atr)}</strong> · -2ATR <strong>${fmtKrw(bg.limit_2atr)}</strong>${bg.s1 ? ` · 지지 S1 <strong>${fmtKrw(bg.s1)}</strong>` : ""}${bg.s2 ? ` / S2 <strong>${fmtKrw(bg.s2)}</strong>` : ""}</span>`
         : "";
+    const held = state.portfolio?.holdingsByTicker?.[etf.ticker];
+    const heldChip =
+      held && held.qty > 0
+        ? `<span class="metric-chip" style="border-color:${held.pnlKrw >= 0 ? "rgba(74,222,128,0.4)" : "rgba(248,113,113,0.4)"};">내 평단 <strong>${fmtKrw(held.avgPriceKrw)}</strong> (${Number(held.qty).toLocaleString()}주) · 손익 <strong class="${held.pnlKrw >= 0 ? "positive" : "negative"}">${fmtSignedKrw(held.pnlKrw)} (${fmtPct(held.returnPct)})</strong></span>`
+        : "";
     metricsEl.innerHTML = `
+      ${heldChip}
       <span class="metric-chip">국내 종가 <strong>${fmtKrw(etf.domestic.close)}</strong> (${etf.domestic.as_of_date})</span>
       <span class="metric-chip">프록시 52주 MDD <strong class="negative">${prx.mdd_52w_pct}%</strong></span>
       <span class="metric-chip">RSI(14) <strong>${prx.rsi_14 ?? "-"}</strong></span>
@@ -623,6 +691,32 @@ function renderMainChart() {
       <span class="metric-chip">현재값 <strong>${sel.key === "copper_gold_ratio" ? ind.value_x1000 : ind.value}</strong> (${ind.as_of_date})</span>
       <span class="metric-chip">상태 <strong>${escapeHtml(ind.badge)}</strong></span>
     `;
+    return;
+  }
+
+  if (sel.kind === "FRED") {
+    const f = state.coreMarket.fred_macro?.[sel.id];
+    if (!f) return;
+    titleEl.textContent = `${f.name} (${f.id})`;
+    chartManager.renderSeries({
+      label: f.id,
+      history: f.history_1y,
+      unit: f.unit || "%",
+      showHigh52w: false,
+      decimals: 2
+    });
+    const extraChip =
+      sel.id === "BAMLH0A0HYM2" && f.sma_60 !== undefined
+        ? `<span class="metric-chip">60일 평균 <strong>${f.sma_60}%</strong></span>
+           <span class="metric-chip">20일 변화 <strong>${f.change_20d >= 0 ? "+" : ""}${f.change_20d}%p</strong></span>`
+        : f.change_60d !== undefined
+          ? `<span class="metric-chip">60일 변화 <strong>${f.change_60d >= 0 ? "+" : ""}${f.change_60d}%p</strong></span>`
+          : "";
+    metricsEl.innerHTML = `
+      <span class="metric-chip">현재값 <strong>${f.value}${f.unit || ""}</strong> (${f.as_of_date})</span>
+      ${extraChip}
+      <span class="metric-chip">판정 <strong>${escapeHtml(f.badge)}</strong></span>
+    `;
   }
 }
 
@@ -670,6 +764,11 @@ function renderSelectorList() {
                 <span class="selector-title">${escapeHtml(etf.name)}</span>
                 <span class="selector-ticker">${etf.ticker} · 목표 ${targetW}% / 보유 ${heldWeight}</span>
               </div>
+              ${
+                held && held.qty > 0
+                  ? `<div class="holding-pnl-line tabular-nums">보유 ${Number(held.qty).toLocaleString()}주 · 평단 <strong>${fmtKrw(held.avgPriceKrw)}</strong> → 현재 ${fmtKrw(etf.domestic.close)} · <strong class="${held.pnlKrw >= 0 ? "positive" : "negative"}">${fmtSignedKrw(held.pnlKrw)} (${fmtPct(held.returnPct)})</strong></div>`
+                  : ""
+              }
               <div class="selector-badges">
                 <span class="status-dot-badge ${signalBadgeClass(etf.signal_level)}">${etf.signal_level}단계 · ${escapeHtml(etf.signal_label)}</span>
                 <span class="status-dot-badge badge-muted">본토 MDD ${etf.proxy.mdd_52w_pct}%</span>
@@ -777,7 +876,30 @@ function renderSelectorList() {
       `;
     });
 
-    listEl.innerHTML = [...proxyRows, ...macroRows, goldRow, ...leadingRows].join("");
+    const fredRows = Object.entries(core.fred_macro || {})
+      .filter(([k, v]) => k !== "cross_check" && v && v.id)
+      .map(([sid, f]) => {
+        const isActive = state.chartSelection.kind === "FRED" && state.chartSelection.id === sid;
+        return `
+          <button class="selector-row ${isActive ? "active" : ""}" data-select-kind="FRED" data-select-id="${sid}">
+            <div class="selector-left">
+              <div class="selector-name-line">
+                <span class="selector-title">${escapeHtml(f.name)}</span>
+                <span class="selector-ticker">${escapeHtml(sid)}</span>
+              </div>
+              <div class="selector-badges">
+                <span class="status-dot-badge ${badgeClassForStatus(f.status)}">${escapeHtml(f.badge)}</span>
+              </div>
+            </div>
+            <div class="selector-right tabular-nums">
+              <div class="selector-price">${f.value}${f.unit || ""}</div>
+              <div class="selector-sub">${escapeHtml(f.as_of_date || "")}</div>
+            </div>
+          </button>
+        `;
+      });
+
+    listEl.innerHTML = [...proxyRows, ...macroRows, goldRow, ...leadingRows, ...fredRows].join("");
   }
 
   listEl.querySelectorAll("[data-select-kind]").forEach((btn) => {
@@ -789,6 +911,7 @@ function renderSelectorList() {
       else if (kind === "MACRO") state.chartSelection = { kind: "MACRO", symbol: id };
       else if (kind === "GOLD_PREMIUM") state.chartSelection = { kind: "GOLD_PREMIUM" };
       else if (kind === "LEADING") state.chartSelection = { kind: "LEADING", key: id };
+      else if (kind === "FRED") state.chartSelection = { kind: "FRED", id };
 
       renderMainChart();
       renderSelectorList();
@@ -1647,6 +1770,9 @@ function renderSettingsView() {
   const coreEtfs = state.coreMarket?.core_etfs || [];
   const parking = state.coreMarket?.parking_etf;
 
+  // Account Breakdown Donut & Holdings P&L Table (Priority 2 + User P&L Request)
+  renderAccountBreakdownAndHoldings();
+
   // Pipeline Health Monitor Panel (Priority 2)
   const healthPanel = document.getElementById("pipeline-health-panel");
   if (healthPanel) {
@@ -1768,26 +1894,223 @@ function renderSettingsView() {
     .map((e) => `<option value="${e.ticker}">${escapeHtml(e.name)} (${e.ticker})</option>`)
     .join("");
 
-  // Transaction Ledger Table
+  // Transaction Ledger Table (with Account / Type / Search filters)
+  renderLedgerTable(uniqueOptions);
+}
+
+function renderAccountBreakdownAndHoldings() {
+  const p = state.portfolio;
+  if (!p) return;
+
+  const donutCanvas = document.getElementById("account-donut-canvas");
+  if (donutCanvas) {
+    accountDonutChart = renderAccountDonutChart(donutCanvas, accountDonutChart, p);
+  }
+
+  const cardsEl = document.getElementById("account-breakdown-cards");
+  if (cardsEl) {
+    const pensionCap = Number(state.taxRules?.pension_savings?.annual_tax_credit_limit_krw ?? 6000000);
+    const isaCap = Number(state.taxRules?.isa?.annual_contribution_limit_krw ?? 20000000);
+    const totalVal = Math.max(0, Number(p.totalValueKrw || 0));
+
+    cardsEl.innerHTML = ACCOUNT_ORDER.map((acc) => {
+      const a = p.holdingsByAccount?.[acc] || {};
+      const val = Number(a.valueKrw || 0);
+      const cost = Number(a.investedKrw || 0);
+      const pnl = val - cost;
+      const retPct = cost > 0 ? (pnl / cost) * 100 : 0;
+      const sharePct = totalVal > 0 ? (val / totalVal) * 100 : 0;
+      const pnlCls = pnl >= 0 ? "positive" : "negative";
+
+      let limitHtml = "";
+      if (acc === "ISA") {
+        const used = Number(p.limits?.isaUsedKrw || 0);
+        const pct = Math.min(100, (used / isaCap) * 100);
+        limitHtml = `
+          <div class="account-stat-sub tabular-nums">올해 납입 ${fmtKrw(used)} / ${fmtKrw(isaCap)} (${pct.toFixed(0)}%)</div>
+          <div class="limit-bar-track"><div class="limit-bar-fill" style="width:${pct}%"></div></div>
+        `;
+      } else if (acc === "PENSION") {
+        const used = Number(p.limits?.pensionUsedKrw || 0);
+        const pct = Math.min(100, (used / pensionCap) * 100);
+        limitHtml = `
+          <div class="account-stat-sub tabular-nums">세액공제 ${fmtKrw(used)} / ${fmtKrw(pensionCap)} (${pct.toFixed(0)}%)</div>
+          <div class="limit-bar-track"><div class="limit-bar-fill" style="width:${pct}%"></div></div>
+        `;
+      } else if (acc === "IRP") {
+        const riskyPct = (Number(p.irpRiskyRatio || 0) * 100).toFixed(1);
+        limitHtml = `<div class="account-stat-sub tabular-nums">위험자산 비중 ${riskyPct}% / 한도 70%</div>`;
+      } else {
+        limitHtml = `<div class="account-stat-sub">해외 개별주 · 한도 초과분</div>`;
+      }
+
+      return `
+        <div class="account-stat-card">
+          <div class="account-stat-head">
+            <span>${escapeHtml(ACCOUNT_LABELS[acc] || acc)}</span>
+            <span class="status-dot-badge badge-muted tabular-nums">${sharePct.toFixed(1)}%</span>
+          </div>
+          <div class="account-stat-val tabular-nums">${fmtKrw(val)}</div>
+          <div class="account-stat-sub tabular-nums">원금 ${fmtKrw(cost)} · <span class="${pnlCls}">${fmtSignedKrw(pnl)} (${fmtPct(retPct)})</span></div>
+          ${limitHtml}
+        </div>
+      `;
+    }).join("");
+  }
+
+  // Per-Holding Average Buy Price vs Current Price P&L Table
+  const pnlPanel = document.getElementById("holdings-pnl-panel");
+  if (!pnlPanel) return;
+
+  const heldItems = Object.values(p.holdingsByTicker || {})
+    .filter((item) => item && item.qty > 0)
+    .sort((a, b) => Number(b.valueKrw || 0) - Number(a.valueKrw || 0));
+
+  const totalPnlCls = p.totalPnlKrw >= 0 ? "positive" : "negative";
+  const rowsHtml =
+    heldItems.length > 0
+      ? heldItems
+          .map((item) => {
+            const pnl = Number(item.pnlKrw ?? (item.valueKrw - item.costBasisKrw));
+            const ret = Number(item.returnPct || 0);
+            const curPx = Number(item.currentPriceKrw || (item.qty > 0 ? item.valueKrw / item.qty : 0));
+            const avgPx = Number(item.avgPriceKrw || 0);
+            const cls = pnl >= 0 ? "positive" : "negative";
+            const accBadges = (item.accounts || [])
+              .map((ac) => `<span class="status-dot-badge badge-muted" style="margin-left:3px;">${escapeHtml(ACCOUNT_LABELS[ac] || ac)}</span>`)
+              .join("");
+            return `
+              <tr>
+                <td>
+                  <strong>${escapeHtml(item.name)}</strong>
+                  <div style="font-size:0.72rem;color:var(--muted);">${escapeHtml(item.ticker)} · 비중 ${Number(item.weightPct || 0).toFixed(1)}%${accBadges}</div>
+                </td>
+                <td class="tabular-nums" style="text-align:right;">${Number(item.qty).toLocaleString()}주</td>
+                <td class="tabular-nums" style="text-align:right;">${fmtKrw(avgPx)}</td>
+                <td class="tabular-nums" style="text-align:right;"><strong>${fmtKrw(curPx)}</strong></td>
+                <td class="tabular-nums" style="text-align:right;">
+                  <div><strong>${fmtKrw(item.valueKrw)}</strong></div>
+                  <div style="font-size:0.72rem;color:var(--muted);">원금 ${fmtKrw(item.costBasisKrw)}</div>
+                </td>
+                <td class="tabular-nums ${cls}" style="text-align:right;">
+                  <div><strong>${fmtSignedKrw(pnl)}</strong></div>
+                  <div style="font-size:0.74rem;font-weight:700;">${fmtPct(ret)}</div>
+                </td>
+              </tr>
+            `;
+          })
+          .join("")
+      : `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:18px;">보유 중인 종목이 없습니다. 거래 이력을 추가하면 평단 대비 손익이 자동 계산됩니다.</td></tr>`;
+
+  const footerHtml =
+    heldItems.length > 0
+      ? `<tfoot>
+           <tr style="background:rgba(148,163,184,0.06);font-weight:700;">
+             <td colspan="4">보유 합계 (${heldItems.length}종목)</td>
+             <td class="tabular-nums" style="text-align:right;">
+               <div>${fmtKrw(p.totalValueKrw)}</div>
+               <div style="font-size:0.72rem;color:var(--muted);font-weight:500;">원금 ${fmtKrw(p.totalInvestedKrw)}</div>
+             </td>
+             <td class="tabular-nums ${totalPnlCls}" style="text-align:right;">
+               <div>${fmtSignedKrw(p.totalPnlKrw)}</div>
+               <div style="font-size:0.74rem;">${fmtPct(p.totalReturnPct)}</div>
+             </td>
+           </tr>
+         </tfoot>`
+      : "";
+
+  pnlPanel.innerHTML = `
+    <div class="panel-header">
+      <div>
+        <div class="panel-title">보유 종목별 평단 · 손익 현황</div>
+        <div class="panel-sub">내 평균 매수단가(평단)와 현재가를 비교해 종목별 평가손익 금액과 손익률을 실시간으로 보여줍니다</div>
+      </div>
+      <span class="status-dot-badge ${p.totalPnlKrw >= 0 ? "badge-normal" : "badge-alert"} tabular-nums">총 손익 ${fmtSignedKrw(p.totalPnlKrw)} (${fmtPct(p.totalReturnPct)})</span>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>종목</th>
+            <th style="text-align:right;">수량</th>
+            <th style="text-align:right;">내 평단</th>
+            <th style="text-align:right;">현재가</th>
+            <th style="text-align:right;">평가금액 (원금)</th>
+            <th style="text-align:right;">평가손익 (손익률)</th>
+          </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+        ${footerHtml}
+      </table>
+    </div>
+  `;
+}
+
+function getAllTickerOptions() {
+  const coreEtfs = state.coreMarket?.core_etfs || [];
+  const parking = state.coreMarket?.parking_etf;
+  const radarItems = [
+    ...(state.radarSignals?.strong_opportunities || []),
+    ...(state.radarSignals?.watchlist_candidates || [])
+  ];
+  const allOptions = [...coreEtfs, ...(parking ? [parking] : []), ...radarItems];
+  const uniqueOptions = [];
+  const seenOpt = new Set();
+  for (const item of allOptions) {
+    if (!item?.ticker || seenOpt.has(item.ticker)) continue;
+    seenOpt.add(item.ticker);
+    uniqueOptions.push(item);
+  }
+  return uniqueOptions;
+}
+
+function renderLedgerTable(providedOptions = null) {
   const tbody = document.getElementById("tx-table-body");
+  if (!tbody) return;
+  const uniqueOptions = providedOptions || getAllTickerOptions();
   const nameLookup = Object.fromEntries(uniqueOptions.map((e) => [e.ticker, e.short_name || e.name]));
+
+  const accFilter = state.ledgerAccountFilter || "ALL";
+  const typeFilter = state.ledgerTypeFilter || "ALL";
+  const query = (state.ledgerSearchQuery || "").trim().toLowerCase();
+
   const sorted = [...state.transactions].sort((a, b) =>
     String(b.date || "").localeCompare(String(a.date || ""))
   );
+  const filtered = sorted.filter((tx) => {
+    if (accFilter !== "ALL" && tx.account !== accFilter) return false;
+    if (typeFilter !== "ALL" && String(tx.type || "BUY").toUpperCase() !== typeFilter) return false;
+    if (query) {
+      const hay = [tx.ticker, nameLookup[tx.ticker] || "", tx.note || ""].join(" ").toLowerCase();
+      if (!hay.includes(query)) return false;
+    }
+    return true;
+  });
 
-  if (sorted.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:20px;">등록된 거래 이력이 없습니다. 우측 상단 '+ 빠른 매수 기록'으로 초기 잔고나 매수 내역을 추가하세요.</td></tr>`;
+  const sumKrw = filtered.reduce((acc, tx) => {
+    const qty = Number(tx.qty || 0);
+    const px = Number(tx.price || 0);
+    const t = String(tx.type || "BUY").toUpperCase();
+    return acc + (t === "DIVIDEND" && !(qty > 0 && px > 0) ? Math.max(qty, px) : qty * px);
+  }, 0);
+  const summaryEl = document.getElementById("ledger-filter-summary");
+  if (summaryEl) {
+    summaryEl.textContent = `${filtered.length}건 / 전체 ${sorted.length}건 · 합계 ${fmtKrw(sumKrw)}`;
+  }
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:20px;">${sorted.length === 0 ? "등록된 거래 이력이 없습니다. 우측 상단 '+ 빠른 매수 기록'으로 초기 잔고나 매수 내역을 추가하세요." : "선택한 필터/검색 조건에 맞는 거래 내역이 없습니다."}</td></tr>`;
     return;
   }
 
-  tbody.innerHTML = sorted
+  tbody.innerHTML = filtered
     .map(
       (tx) => `
     <tr>
       <td class="tabular-nums">${escapeHtml(tx.date)}</td>
       <td>${escapeHtml(ACCOUNT_LABELS[tx.account] || tx.account)}</td>
       <td><span class="status-dot-badge badge-muted">${escapeHtml(tx.type)}</span></td>
-      <td><strong>${escapeHtml(nameLookup[tx.ticker] || tx.ticker)}</strong> <span style="color:var(--muted);">${escapeHtml(tx.ticker)}</span></td>
+      <td><strong>${escapeHtml(nameLookup[tx.ticker] || tx.ticker)}</strong> <span style="color:var(--muted);">${escapeHtml(tx.ticker)}</span>${tx.note ? `<div style="font-size:0.71rem;color:var(--muted);">${escapeHtml(tx.note)}</div>` : ""}</td>
       <td class="tabular-nums">${Number(tx.qty).toLocaleString()}</td>
       <td class="tabular-nums">${fmtKrw(tx.price)}</td>
       <td>
@@ -1929,6 +2252,178 @@ function closeGlossaryModal() {
 }
 
 // ---------------------------------------------------------------------------
+// Virtual Portfolio / Lump-Sum & Monthly DCA Simulator (Non-Destructive)
+// ---------------------------------------------------------------------------
+const DEFAULT_ASSET_ASSUMPTIONS = {
+  "379800": { cagr: 0.095, vol: 0.15, proxy: "^GSPC" },
+  "379810": { cagr: 0.125, vol: 0.21, proxy: "^NDX" },
+  "458730": { cagr: 0.085, vol: 0.14, proxy: "SCHD" },
+  "411060": { cagr: 0.070, vol: 0.15, proxy: "GC=F" },
+  "0085N0": { cagr: 0.038, vol: 0.065, proxy: "IEF" }
+};
+
+function computeVirtualSimulation(lumpKrw, monthlyKrw, years, mode) {
+  const weightsRaw = { "379800": 35, "379810": 25, "458730": 15, "411060": 15, "0085N0": 10 };
+  let weights = { ...weightsRaw };
+
+  if (mode === "USER_TARGET") {
+    const tw = state.profile?.targetWeights || {};
+    const sum = Object.values(tw).reduce((s, v) => s + Math.max(0, Number(v || 0)), 0);
+    if (sum > 0) weights = tw;
+  } else if (mode === "HRP_5") {
+    const hrp5 = state.longtermTs?.hrp?.hrp_5asset?.by_kr_ticker;
+    if (hrp5 && Object.values(hrp5).some((v) => Number(v) > 0)) {
+      weights = hrp5;
+    }
+  } else if (mode === "EQUITY_FOCUS") {
+    weights = { "379800": 50, "379810": 35, "458730": 15, "411060": 0, "0085N0": 0 };
+  }
+
+  const totalW = Object.entries(weights).reduce((s, [k, v]) => s + (DEFAULT_ASSET_ASSUMPTIONS[k] ? Math.max(0, Number(v || 0)) : 0), 0) || 1;
+  let portCagr = 0;
+  let portVol = 0;
+
+  for (const [ticker, meta] of Object.entries(DEFAULT_ASSET_ASSUMPTIONS)) {
+    const w = Math.max(0, Number(weights[ticker] || 0)) / totalW;
+    if (w <= 0) continue;
+    const tsAsset = state.longtermTs?.assets?.[meta.proxy];
+    const histCagr = Number(tsAsset?.log_trend?.annual_slope_pct);
+    const cagr = Number.isFinite(histCagr) && histCagr > -5 && histCagr < 20
+      ? Math.min(0.14, Math.max(0.02, histCagr / 100))
+      : meta.cagr;
+    portCagr += w * cagr;
+    portVol += w * meta.vol;
+  }
+  // Gentle diversification discount on blended volatility
+  portVol = Math.max(0.05, portVol * 0.85);
+
+  const labels = ["현재"];
+  const principals = [Math.round(lumpKrw)];
+  const base = [Math.round(lumpKrw)];
+  const conservative = [Math.round(lumpKrw)];
+  const optimistic = [Math.round(lumpKrw)];
+
+  const monthlyRate = Math.pow(1 + portCagr, 1 / 12) - 1;
+  let bal = lumpKrw;
+  let prin = lumpKrw;
+
+  for (let y = 1; y <= years; y++) {
+    for (let m = 0; m < 12; m++) {
+      bal = bal * (1 + monthlyRate) + monthlyKrw;
+      prin += monthlyKrw;
+    }
+    const band = Math.min(0.65, 0.67 * portVol * Math.sqrt(y) * 0.55);
+    labels.push(`${y}년`);
+    principals.push(Math.round(prin));
+    base.push(Math.round(bal));
+    conservative.push(Math.round(prin + (bal - prin) * (1 - band)));
+    optimistic.push(Math.round(bal * (1 + band * 0.7)));
+  }
+
+  // Tax savings rough estimate
+  const guardrailPct = Math.min(100, Math.max(0, Number(state.profile?.liquidityGuardrailPct ?? 40)));
+  const creditRate = state.profile?.incomeBracket === "LOW" ? 0.165 : 0.132;
+  const pensionAnnualContrib = Math.min(6000000, Math.round(monthlyKrw * 12 * (guardrailPct / 100)));
+  const estAnnualTaxCredit = Math.round(pensionAnnualContrib * creditRate);
+  const estTotalTaxCredit = estAnnualTaxCredit * years;
+  const finalGain = Math.max(0, base[years] - principals[years]);
+  const isaTaxFree = state.profile?.isaType === "SEOMIN" ? 4000000 : 2000000;
+  const estIsaSaving = Math.round(Math.min(finalGain, isaTaxFree) * 0.154);
+
+  return {
+    labels,
+    principals,
+    base,
+    conservative,
+    optimistic,
+    portCagrPct: portCagr * 100,
+    portVolPct: portVol * 100,
+    finalPrincipal: principals[years],
+    finalBase: base[years],
+    finalGain,
+    estAnnualTaxCredit,
+    estTotalTaxCredit,
+    estIsaSaving,
+    years,
+    creditRatePct: creditRate * 100
+  };
+}
+
+function renderSimulator() {
+  const kpiEl = document.getElementById("sim-kpi-grid");
+  const taxEl = document.getElementById("sim-tax-summary");
+  const canvas = document.getElementById("simulator-chart-canvas");
+  if (!kpiEl || !taxEl || !canvas) return;
+
+  const monthlyVal = state.simMonthlyKrw === null
+    ? Number(state.profile?.monthlyBudgetKrw || 500000)
+    : Number(state.simMonthlyKrw || 0);
+
+  const res = computeVirtualSimulation(
+    Math.max(0, Number(state.simLumpKrw || 0)),
+    Math.max(0, monthlyVal),
+    Math.min(20, Math.max(1, Number(state.simYears || 10))),
+    state.simMode || "USER_TARGET"
+  );
+
+  const totalMultiple = res.finalPrincipal > 0 ? (res.finalBase / res.finalPrincipal).toFixed(2) : "0.00";
+  kpiEl.innerHTML = `
+    <div class="summary-card">
+      <div class="summary-label">${res.years}년 누적 원금</div>
+      <div class="summary-value tabular-nums">${fmtKrw(res.finalPrincipal)}</div>
+      <div class="summary-sub">목돈 + 월 적립 합산</div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-label">예상 자산 (기본 중앙값)</div>
+      <div class="summary-value tabular-nums" style="color:var(--accent);">${fmtKrw(res.finalBase)}</div>
+      <div class="summary-sub tabular-nums">원금 대비 ${totalMultiple}배</div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-label">예상 누적 수익</div>
+      <div class="summary-value tabular-nums positive">${fmtSignedKrw(res.finalGain)}</div>
+      <div class="summary-sub tabular-nums">가정 연복리 ${res.portCagrPct.toFixed(1)}% · 변동성 ${res.portVolPct.toFixed(1)}%</div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-label">절세 예상 혜택 (연금+ISA)</div>
+      <div class="summary-value tabular-nums positive">${fmtKrw(res.estTotalTaxCredit + res.estIsaSaving)}</div>
+      <div class="summary-sub tabular-nums">연금 환급 ${fmtKrw(res.estTotalTaxCredit)} + ISA 비과세</div>
+    </div>
+  `;
+
+  simulatorChart = renderSimulatorChart(canvas, simulatorChart, res);
+
+  taxEl.innerHTML = `
+    <div>• <strong>가정:</strong> 연금저축 세액공제율 <strong>${res.creditRatePct.toFixed(1)}%</strong> (유동성 가드레일 ${state.profile?.liquidityGuardrailPct ?? 40}% 기준 연 약 ${fmtKrw(res.estAnnualTaxCredit)} 환급) + ISA 비과세 절세 추정 ${fmtKrw(res.estIsaSaving)}</div>
+    <div>• 본 시뮬레이션은 장기 과거 로그추세 수익률을 바탕으로 한 <strong>가상 연습 모드</strong>이며 실제 계좌 데이터에 반영되지 않습니다.</div>
+  `;
+}
+
+function openSimulatorModal() {
+  const modal = document.getElementById("simulator-modal");
+  if (!modal) return;
+  if (state.simMonthlyKrw === null) {
+    state.simMonthlyKrw = Number(state.profile?.monthlyBudgetKrw || 500000);
+  }
+  const lumpInp = document.getElementById("sim-lump-input");
+  const monthlyInp = document.getElementById("sim-monthly-input");
+  const yearsInp = document.getElementById("sim-years-input");
+  const yearsVal = document.getElementById("sim-years-val");
+  const modeSel = document.getElementById("sim-mode-select");
+  if (lumpInp) lumpInp.value = String(state.simLumpKrw);
+  if (monthlyInp) monthlyInp.value = String(state.simMonthlyKrw);
+  if (yearsInp) yearsInp.value = String(state.simYears);
+  if (yearsVal) yearsVal.textContent = `${state.simYears}년`;
+  if (modeSel) modeSel.value = state.simMode;
+
+  modal.classList.add("open");
+  requestAnimationFrame(() => renderSimulator());
+}
+
+function closeSimulatorModal() {
+  document.getElementById("simulator-modal")?.classList.remove("open");
+}
+
+// ---------------------------------------------------------------------------
 // Event Wiring
 // ---------------------------------------------------------------------------
 function bindEvents() {
@@ -1955,9 +2450,60 @@ function bindEvents() {
     state.glossaryQuery = e.target.value;
     renderGlossaryModal();
   });
+
+  // Virtual Simulator popup controls
+  document.getElementById("sidebar-simulator-btn")?.addEventListener("click", openSimulatorModal);
+  document.getElementById("calc-simulator-btn")?.addEventListener("click", openSimulatorModal);
+  document.getElementById("close-simulator-modal-btn")?.addEventListener("click", closeSimulatorModal);
+  document.getElementById("simulator-modal")?.addEventListener("click", (e) => {
+    if (e.target.id === "simulator-modal") closeSimulatorModal();
+  });
+  document.getElementById("sim-lump-input")?.addEventListener("input", (e) => {
+    state.simLumpKrw = Math.max(0, Number(e.target.value || 0));
+    renderSimulator();
+  });
+  document.querySelectorAll("[data-sim-lump]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const v = Number(btn.dataset.simLump || 0);
+      state.simLumpKrw = v;
+      const inp = document.getElementById("sim-lump-input");
+      if (inp) inp.value = String(v);
+      renderSimulator();
+    });
+  });
+  document.getElementById("sim-monthly-input")?.addEventListener("input", (e) => {
+    state.simMonthlyKrw = Math.max(0, Number(e.target.value || 0));
+    renderSimulator();
+  });
+  document.getElementById("sim-years-input")?.addEventListener("input", (e) => {
+    state.simYears = Math.min(20, Math.max(1, Number(e.target.value || 10)));
+    const lbl = document.getElementById("sim-years-val");
+    if (lbl) lbl.textContent = `${state.simYears}년`;
+    renderSimulator();
+  });
+  document.getElementById("sim-mode-select")?.addEventListener("change", (e) => {
+    state.simMode = e.target.value;
+    renderSimulator();
+  });
+
+  // Ledger filter controls
+  document.getElementById("ledger-filter-account")?.addEventListener("change", (e) => {
+    state.ledgerAccountFilter = e.target.value;
+    renderLedgerTable();
+  });
+  document.getElementById("ledger-filter-type")?.addEventListener("change", (e) => {
+    state.ledgerTypeFilter = e.target.value;
+    renderLedgerTable();
+  });
+  document.getElementById("ledger-search-input")?.addEventListener("input", (e) => {
+    state.ledgerSearchQuery = e.target.value;
+    renderLedgerTable();
+  });
+
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       closeGlossaryModal();
+      closeSimulatorModal();
       closeTxModal();
     }
   });

@@ -50,6 +50,7 @@
 
       <div class="sidebar-footer">
         <button class="btn btn-emerald" id="open-tx-modal-btn"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg><span>빠른 매수 기록</span></button>
+        <button class="btn btn-outline btn-sm" id="sidebar-simulator-btn"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="8" x2="8" y1="10" y2="10"/><line x1="12" x2="12" y1="10" y2="10"/><line x1="16" x2="16" y1="10" y2="10"/><line x1="8" x2="8" y1="14" y2="14"/><line x1="12" x2="12" y1="14" y2="14"/><line x1="16" x2="16" y1="14" y2="18"/><line x1="8" x2="12" y1="18" y2="18"/></svg><span>가상 시뮬레이터</span></button>
         <button class="btn btn-outline btn-sm" id="sidebar-glossary-btn"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>용어 가이드</span></button>
         <div class="account-card">
           <div class="account-row">
@@ -84,6 +85,9 @@
 
         <!-- Leading Indicators 4 Mini Strip -->
         <div class="leading-strip" id="leading-strip"></div>
+
+        <!-- FRED Official Macro Cross-Validation Strip -->
+        <div class="fred-strip" id="fred-cross-strip"></div>
 
         <!-- Top Switchable Chart Card -->
         <div class="panel">
@@ -120,6 +124,7 @@
                 <div class="panel-title">신규 자금 리밸런싱 계산기</div>
                 <div class="panel-sub">절세 계좌(연금저축 → IRP → ISA → 일반) 자동 분배 &amp; 정수 주수</div>
               </div>
+              <button class="btn btn-outline btn-sm" id="calc-simulator-btn" title="장기 적립·목돈 가상 시뮬레이션"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="8" x2="8" y1="10" y2="10"/><line x1="12" x2="12" y1="10" y2="10"/><line x1="16" x2="16" y1="10" y2="10"/><line x1="8" x2="8" y1="14" y2="14"/><line x1="12" x2="12" y1="14" y2="14"/><line x1="16" x2="16" y1="14" y2="18"/><line x1="8" x2="12" y1="18" y2="18"/></svg><span>시뮬레이터</span></button>
             </div>
 
             <div class="calc-controls">
@@ -166,6 +171,25 @@
 
       <!-- 4. Account & Settings View -->
       <section class="view-section" id="view-settings">
+        <!-- Account Breakdown Donut & Annual Limit Progress -->
+        <div class="panel" id="account-breakdown-panel">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">계좌별 자산 비중 &amp; 절세 한도 현황</div>
+              <div class="panel-sub">ISA · 연금저축 · IRP · 일반계좌별 평가자산과 올해 남은 납입 한도를 한눈에 확인합니다</div>
+            </div>
+          </div>
+          <div class="account-breakdown-grid">
+            <div class="donut-wrap">
+              <canvas id="account-donut-canvas"></canvas>
+            </div>
+            <div class="account-cards-grid" id="account-breakdown-cards"></div>
+          </div>
+        </div>
+
+        <!-- Per-Holding Average Buy Price vs Current Price P&L -->
+        <div class="panel" id="holdings-pnl-panel"></div>
+
         <div class="two-col-grid">
           <!-- Tax & Budget Settings -->
           <div class="panel">
@@ -285,6 +309,25 @@
             <button class="btn btn-emerald btn-sm" id="settings-add-tx-btn">+ 거래 추가</button>
           </div>
 
+          <div class="ledger-filter-bar" id="ledger-filter-bar">
+            <select class="select-field" id="ledger-filter-account" aria-label="계좌 필터">
+              <option value="ALL">전체 계좌</option>
+              <option value="ISA">중개형 ISA</option>
+              <option value="PENSION">연금저축</option>
+              <option value="IRP">IRP</option>
+              <option value="GENERAL">일반계좌</option>
+            </select>
+            <select class="select-field" id="ledger-filter-type" aria-label="구분 필터">
+              <option value="ALL">전체 구분</option>
+              <option value="BUY">매수 (BUY)</option>
+              <option value="INIT">초기잔고 (INIT)</option>
+              <option value="SELL">매도 (SELL)</option>
+              <option value="DIVIDEND">분배금 (DIVIDEND)</option>
+            </select>
+            <input type="search" class="input-field" id="ledger-search-input" placeholder="종목명 · 티커 · 메모 검색" />
+            <div class="ledger-filter-summary tabular-nums" id="ledger-filter-summary"></div>
+          </div>
+
           <div class="table-wrap">
             <table class="data-table">
               <thead>
@@ -400,6 +443,62 @@
       </div>
 
       <div class="glossary-scroll" id="glossary-list"></div>
+    </div>
+  </div>
+
+  <!-- Virtual Portfolio / Lump-Sum & Monthly DCA Simulator Modal -->
+  <div class="modal-backdrop" id="simulator-modal" role="dialog" aria-modal="true" aria-labelledby="simulator-modal-title">
+    <div class="modal-card sim-modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="panel-title" id="simulator-modal-title" style="display:flex;align-items:center;gap:8px;"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="8" x2="8" y1="10" y2="10"/><line x1="12" x2="12" y1="10" y2="10"/><line x1="16" x2="16" y1="10" y2="10"/><line x1="8" x2="8" y1="14" y2="14"/><line x1="12" x2="12" y1="14" y2="14"/><line x1="16" x2="16" y1="14" y2="18"/><line x1="8" x2="12" y1="18" y2="18"/></svg><span>가상 목돈 · 적립식 시뮬레이터</span></div>
+          <div class="panel-sub">실제 계좌 데이터는 변경하지 않고 장기 복리 · 절세 효과를 미리 비교해 봅니다</div>
+        </div>
+        <button class="btn btn-outline btn-sm" id="close-simulator-modal-btn">닫기</button>
+      </div>
+
+      <div class="sim-controls-grid">
+        <div class="form-field">
+          <label class="form-label" for="sim-lump-input">초기 목돈 (원)</label>
+          <input type="number" class="input-field tabular-nums" id="sim-lump-input" min="0" step="1000000" value="0" />
+          <div class="quick-chips">
+            <button type="button" class="chip-btn" data-sim-lump="0">0원</button>
+            <button type="button" class="chip-btn" data-sim-lump="5000000">500만</button>
+            <button type="button" class="chip-btn" data-sim-lump="10000000">1,000만</button>
+            <button type="button" class="chip-btn" data-sim-lump="30000000">3,000만</button>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="sim-monthly-input">월 적립금 (원)</label>
+          <input type="number" class="input-field tabular-nums" id="sim-monthly-input" min="0" step="50000" value="500000" />
+        </div>
+
+        <div class="form-field">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <label class="form-label" for="sim-years-input">투자 기간</label>
+            <span class="tabular-nums" id="sim-years-val" style="font-weight:700;color:var(--accent);">10년</span>
+          </div>
+          <input type="range" id="sim-years-input" min="1" max="20" step="1" value="10" />
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="sim-mode-select">가상 포트폴리오 비중</label>
+          <select class="select-field" id="sim-mode-select">
+            <option value="USER_TARGET">내 현재 목표 비중</option>
+            <option value="HRP_5">코어 5종 HRP 위험균형</option>
+            <option value="EQUITY_FOCUS">주식 집중 (S&amp;P 50 / 나스닥 35 / 배당 15)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="summary-grid" id="sim-kpi-grid" style="margin-top:4px;"></div>
+
+      <div class="sim-chart-wrap">
+        <canvas id="simulator-chart-canvas"></canvas>
+      </div>
+
+      <div class="reason-list" id="sim-tax-summary"></div>
     </div>
   </div>
 

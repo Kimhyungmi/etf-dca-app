@@ -6,9 +6,11 @@ Outputs `docs/data/core_market.json`.
 
 from __future__ import annotations
 
+import io
 import json
 import math
 import sys
+import time
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -16,6 +18,7 @@ from typing import Any, Dict, List, Optional, Tuple
 import FinanceDataReader as fdr
 import numpy as np
 import pandas as pd
+import requests
 import yfinance as yf
 
 # Support running either `python scripts/engine_core.py` or `python -m scripts.engine_core`
@@ -1004,6 +1007,150 @@ def compute_leading_indicators(series_map: Dict[str, pd.Series]) -> Dict[str, An
 
 
 # ---------------------------------------------------------------------------
+# FRED Official Public CSV Macro Cross-Validation (No API Key Required)
+# ---------------------------------------------------------------------------
+FRED_CSV_BASE = "https://fred.stlouisfed.org/graph/fredgraph.csv"
+
+
+def fetch_fred_csv_series(series_id: str, timeout: int = 18) -> pd.Series:
+    """Fetch a public FRED CSV series using default requests with retry."""
+    url = f"{FRED_CSV_BASE}?id={series_id}"
+    last_err: Optional[Exception] = None
+    for attempt in range(3):
+        try:
+            resp = requests.get(url, timeout=timeout)
+            if resp.status_code == 200 and resp.text and "," in resp.text:
+                df = pd.read_csv(io.StringIO(resp.text))
+                if df.shape[1] < 2:
+                    raise RuntimeError(f"Unexpected FRED CSV shape for {series_id}")
+                date_col, val_col = df.columns[0], df.columns[1]
+                df[date_col] = pd.to_datetime(df[date_col], errors="coerce")
+                df[val_col] = pd.to_numeric(df[val_col], errors="coerce")
+                df = df.dropna(subset=[date_col, val_col]).sort_values(date_col)
+                if df.empty:
+                    raise RuntimeError(f"Empty FRED series for {series_id}")
+                s = pd.Series(df[val_col].values, index=df[date_col].values, dtype=float)
+                s = s[~s.index.duplicated(keep="last")].sort_index()
+                return s
+            last_err = RuntimeError(f"FRED HTTP {resp.status_code} for {series_id}")
+            if resp.status_code in (403, 429, 500, 502, 503, 504) and attempt < 2:
+                time.sleep(2.0 * (attempt + 1))
+                continue
+            break
+        except Exception as exc:
+            last_err = exc
+            if attempt < 2:
+                time.sleep(2.0 * (attempt + 1))
+                continue
+            break
+    raise last_err if last_err else RuntimeError(f"FRED fetch failed for {series_id}")
+
+
+def compute_fred_macro(
+    leading_data: Dict[str, Any], cache: Dict[str, Any]
+) -> Dict[str, Any]:
+    """Fetch BAMLH0A0HYM2 (HY Spread) & T10Y2Y (10Y-2Y) and cross-check HYG/IEF."""
+    cached_fred = cache.get("fred_macro") if isinstance(cache.get("fred_macro"), dict) else {}
+    out: Dict[str, Any] = {}
+
+    # 1. ICE BofA US High Yield Index Option-Adjusted Spread (%)
+    hy_id = "BAMLH0A0HYM2"
+    try:
+        hy_s = fetch_fred_csv_series(hy_id)
+        hy_val = float(hy_s.iloc[-1])
+        hy_sma60 = float(hy_s.iloc[-60:].mean()) if len(hy_s) >= 60 else hy_val
+        hy_chg20 = float(hy_val - float(hy_s.iloc[-21])) if len(hy_s) > 21 else 0.0
+        hy_alert = hy_val >= 5.0
+        hy_watch = hy_val >= 4.0
+        if hy_alert:
+            hy_status, hy_badge = "ALERT", "신용 스프레드 경보"
+        elif hy_watch:
+            hy_status, hy_badge = "WATCH", "스프레드 확대 관찰"
+        else:
+            hy_status, hy_badge = "NORMAL", "신용 스프레드 안정"
+        out[hy_id] = {
+            "id": hy_id,
+            "name": "FRED 하이일드 신용스프레드 (ICE BofA)",
+            "unit": "%",
+            "as_of_date": pd.Timestamp(hy_s.index[-1]).strftime("%Y-%m-%d"),
+            "value": _clean_float(hy_val, 2),
+            "sma_60": _clean_float(hy_sma60, 2),
+            "change_20d": _clean_float(hy_chg20, 2),
+            "alert": bool(hy_alert),
+            "status": hy_status,
+            "badge": hy_badge,
+            "stale": False,
+            "history_1y": _series_to_history(hy_s, days=config.HISTORY_1Y_DAYS, ndigits=2),
+        }
+    except Exception as exc:
+        print(f"[WARN] FRED {hy_id} fetch failed: {exc}", file=sys.stderr)
+        if isinstance(cached_fred.get(hy_id), dict):
+            fallback = dict(cached_fred[hy_id])
+            fallback["stale"] = True
+            out[hy_id] = fallback
+
+    time.sleep(1.5)
+
+    # 2. 10-Year Treasury Constant Maturity Minus 2-Year (%p)
+    y2_id = "T10Y2Y"
+    try:
+        y2_s = fetch_fred_csv_series(y2_id)
+        y2_val = float(y2_s.iloc[-1])
+        y2_chg60 = float(y2_val - float(y2_s.iloc[-61])) if len(y2_s) > 61 else 0.0
+        y2_inv = y2_val < 0.0
+        out[y2_id] = {
+            "id": y2_id,
+            "name": "FRED 미국 10Y-2Y 장단기 금리차",
+            "unit": "%p",
+            "as_of_date": pd.Timestamp(y2_s.index[-1]).strftime("%Y-%m-%d"),
+            "value": _clean_float(y2_val, 2),
+            "change_60d": _clean_float(y2_chg60, 2),
+            "is_inverted": bool(y2_inv),
+            "alert": bool(y2_inv),
+            "status": "CAUTION" if y2_inv else "NORMAL",
+            "badge": "10Y-2Y 역전 주의" if y2_inv else "10Y-2Y 정상",
+            "stale": False,
+            "history_1y": _series_to_history(y2_s, days=config.HISTORY_1Y_DAYS, ndigits=2),
+        }
+    except Exception as exc:
+        print(f"[WARN] FRED {y2_id} fetch failed: {exc}", file=sys.stderr)
+        if isinstance(cached_fred.get(y2_id), dict):
+            fallback = dict(cached_fred[y2_id])
+            fallback["stale"] = True
+            out[y2_id] = fallback
+
+    # 3. Cross-check: HYG/IEF ratio vs FRED official HY OAS
+    hyg_status = str((leading_data.get("credit_risk") or {}).get("status", "NORMAL"))
+    hy_entry = out.get(hy_id)
+    if isinstance(hy_entry, dict):
+        fred_status = str(hy_entry.get("status", "NORMAL"))
+        hy_val_disp = hy_entry.get("value")
+        if hyg_status == "ALERT" and fred_status == "ALERT":
+            cc_code, cc_status, cc_badge = "CONFIRMED_STRESS", "ALERT", "이중 경보 일치"
+            cc_summary = f"HYG/IEF 경보 + FRED 하이일드 {hy_val_disp}%(≥5%) 동시 확인 — 방어 우선 구간"
+        elif hyg_status in ("ALERT", "WATCH") or fred_status in ("ALERT", "WATCH"):
+            cc_code, cc_status, cc_badge = "MIXED_WATCH", "WATCH", "부분 경계 관찰"
+            cc_summary = (
+                f"HYG/IEF({leading_data.get('credit_risk', {}).get('badge', '-')}) vs "
+                f"FRED HY({hy_val_disp}%, {hy_entry.get('badge', '-')}) — 추세 혼조, 관찰 유지"
+            )
+        else:
+            cc_code, cc_status, cc_badge = "BOTH_CALM", "NORMAL", "이중 검증 안정"
+            cc_summary = f"HYG/IEF 안정 + FRED 하이일드 {hy_val_disp}% (<4%) 모두 평온"
+    else:
+        cc_code, cc_status, cc_badge = "UNAVAILABLE", "WATCH", "FRED 수신 대기"
+        cc_summary = "FRED 공식 신용스프레드 데이터를 수신하지 못해 HYG/IEF 단독 판정 중"
+
+    out["cross_check"] = {
+        "code": cc_code,
+        "status": cc_status,
+        "badge": cc_badge,
+        "summary_ko": cc_summary,
+    }
+    return out
+
+
+# ---------------------------------------------------------------------------
 # Main Orchestration
 # ---------------------------------------------------------------------------
 def build_core_market() -> Dict[str, Any]:
@@ -1147,10 +1294,15 @@ def build_core_market() -> Dict[str, Any]:
     except Exception as exc:
         print(f"[WARN] Optional parking ETF fetch skipped: {exc}", file=sys.stderr)
 
+    # 5b. FRED Official Public Macro Cross-Validation (no API key)
+    fred_macro = compute_fred_macro(leading_data, cache)
+    fred_hy_alert = bool((fred_macro.get("BAMLH0A0HYM2") or {}).get("alert", False))
+
     # 6. Regime / Tilt Flags Summary for Phase 1 & Rebalancing Engine
     regime_flags = {
         "krw_below_200d": krw_below_200d,
         "credit_crunch_alert": bool(leading_data["credit_risk"]["alert"]),
+        "fred_hy_alert": fred_hy_alert,
         "yield_curve_caution": bool(leading_data["yield_spread"]["alert"]),
         "narrow_market_breadth": bool(leading_data["market_breadth"]["alert"]),
         "copper_gold_defensive": bool(leading_data["copper_gold_ratio"]["defensive_tilt"]),
@@ -1170,6 +1322,7 @@ def build_core_market() -> Dict[str, Any]:
         "krx_gold_premium": krx_gold_premium,
         "macro": macro_data,
         "leading_indicators": leading_data,
+        "fred_macro": fred_macro,
         "regime_flags": regime_flags,
     }
     return _sanitize_for_json(payload)

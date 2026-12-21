@@ -229,6 +229,13 @@ def build_plain_text(
         "",
         "[거시 & 레짐 요약]",
         f"- 신용(HYG/IEF): {li.get('credit_risk', {}).get('badge', '-')} ({li.get('credit_risk', {}).get('value', '-')})",
+    ]
+    fred_hy = (core_market.get("fred_macro") or {}).get("BAMLH0A0HYM2")
+    if isinstance(fred_hy, dict) and fred_hy.get("value") is not None:
+        lines.append(
+            f"- FRED 하이일드(BAMLH0A0HYM2): {fred_hy.get('badge', '-')} ({fred_hy.get('value')}%)"
+        )
+    lines.extend([
         f"- 금리차(10Y-3M): {li.get('yield_spread', {}).get('badge', '-')} ({li.get('yield_spread', {}).get('value', '-')} %p)",
         f"- 시장폭(RSP/SPY): {li.get('market_breadth', {}).get('badge', '-')} ({li.get('market_breadth', {}).get('value', '-')})",
         f"- 경기(구리/금): {li.get('copper_gold_ratio', {}).get('badge', '-')} ({li.get('copper_gold_ratio', {}).get('value', '-')})",
@@ -237,7 +244,7 @@ def build_plain_text(
         f"- HMM 국면: {hmm.get('dominant_label', '-')} (위기 확률 {hmm.get('crisis_prob_pct', '-')}%)",
         "",
         "[코어 5종 ETF]",
-    ]
+    ])
     for etf in core_market.get("core_etfs") or []:
         dom = etf.get("domestic") or {}
         bg = dom.get("buy_guide") or {}
@@ -411,14 +418,28 @@ def build_html_email(
     hmm_badge = "위기 경보 (C안 차단)" if hmm_alert else "안정 국면"
     hmm_tone = "danger" if hmm_alert else "ok"
 
-    macro_rows_html = "".join([
+    macro_rows_list = [
         _macro_row("신용 (HYG/IEF)", cr_str, cr_badge, cr_tone, False),
-        _macro_row("장단기 금리차 (10Y-3M)", ys_str, ys_badge, ys_tone, True),
-        _macro_row("시장폭 (RSP/SPY)", mb_str, mb_badge, mb_tone, False),
-        _macro_row("경기 (구리/금)", cg_str, cg_badge, cg_tone, True),
-        _macro_row("원/달러 · KRX 금 괴리", f"{krw_str} / {gold_str}", gold_badge, gold_tone, False),
-        _macro_row("HMM 3국면 판정", hmm_str, hmm_badge, hmm_tone, True),
-    ])
+    ]
+    fred_hy = (core_market.get("fred_macro") or {}).get("BAMLH0A0HYM2")
+    if isinstance(fred_hy, dict) and fred_hy.get("value") is not None:
+        fh_status = str(fred_hy.get("status", "NORMAL"))
+        fh_tone = "danger" if fh_status == "ALERT" else ("warn" if fh_status == "WATCH" else "ok")
+        macro_rows_list.append(
+            _macro_row(
+                "FRED 하이일드 (BAMLH0A0HYM2)",
+                f"{float(fred_hy['value']):.2f}%",
+                str(fred_hy.get("badge", "안정")),
+                fh_tone,
+                len(macro_rows_list) % 2 == 1,
+            )
+        )
+    macro_rows_list.append(_macro_row("장단기 금리차 (10Y-3M)", ys_str, ys_badge, ys_tone, len(macro_rows_list) % 2 == 1))
+    macro_rows_list.append(_macro_row("시장폭 (RSP/SPY)", mb_str, mb_badge, mb_tone, len(macro_rows_list) % 2 == 1))
+    macro_rows_list.append(_macro_row("경기 (구리/금)", cg_str, cg_badge, cg_tone, len(macro_rows_list) % 2 == 1))
+    macro_rows_list.append(_macro_row("원/달러 · KRX 금 괴리", f"{krw_str} / {gold_str}", gold_badge, gold_tone, len(macro_rows_list) % 2 == 1))
+    macro_rows_list.append(_macro_row("HMM 3국면 판정", hmm_str, hmm_badge, hmm_tone, len(macro_rows_list) % 2 == 1))
+    macro_rows_html = "".join(macro_rows_list)
 
     core_rows_html = []
     for idx, etf in enumerate(core_etfs):

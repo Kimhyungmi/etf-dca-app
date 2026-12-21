@@ -224,22 +224,30 @@ export function computePortfolioState(
         qty: 0,
         costBasisKrw: 0,
         valueKrw: 0,
+        currentPriceKrw: latestPrice,
+        pnlKrw: 0,
         todayPnlKrw: 0,
-        weightPct: 0
+        weightPct: 0,
+        accounts: []
       };
     }
     holdingsByTicker[lot.ticker].qty += lot.qty;
     holdingsByTicker[lot.ticker].costBasisKrw += lot.costBasisKrw;
     holdingsByTicker[lot.ticker].valueKrw += val;
+    holdingsByTicker[lot.ticker].currentPriceKrw = latestPrice;
     holdingsByTicker[lot.ticker].todayPnlKrw += dayDiff;
+    if (!holdingsByTicker[lot.ticker].accounts.includes(lot.account)) {
+      holdingsByTicker[lot.ticker].accounts.push(lot.account);
+    }
   }
 
   for (const item of Object.values(holdingsByTicker)) {
     item.weightPct = totalValueKrw > 0 ? (item.valueKrw / totalValueKrw) * 100 : 0;
     item.avgPriceKrw = item.qty > 0 ? item.costBasisKrw / item.qty : 0;
+    item.pnlKrw = item.valueKrw - item.costBasisKrw;
     item.returnPct =
       item.costBasisKrw > 0
-        ? ((item.valueKrw - item.costBasisKrw) / item.costBasisKrw) * 100
+        ? (item.pnlKrw / item.costBasisKrw) * 100
         : 0;
   }
 
