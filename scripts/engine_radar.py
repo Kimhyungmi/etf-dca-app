@@ -10,6 +10,8 @@ from __future__ import annotations
 
 import json
 import math
+import os
+import re
 import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date, datetime, timedelta, timezone
@@ -18,6 +20,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
 import pandas as pd
+import requests
 import yfinance as yf
 
 SCRIPTS_DIR = Path(__file__).resolve().parent
@@ -564,6 +567,188 @@ def score_asset(
 
 
 # ---------------------------------------------------------------------------
+# Stage 3 (Optional): Lightweight Gemini AI Briefing for Top 1-2 Strong Picks
+# ---------------------------------------------------------------------------
+GEMINI_API_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
+
+
+def fetch_recent_news_headlines(
+    ticker: str, asset_type: str, max_items: int = 5
+) -> List[str]:
+    """Fetch up to `max_items` recent news titles via yfinance; returns [] on error."""
+    yf_symbol = ticker if asset_type == "US_STOCK" else f"{ticker}.KS"
+    headlines: List[str] = []
+    seen = set()
+    try:
+        raw_news = yf.Ticker(yf_symbol).news or []
+        for item in raw_news:
+            if not isinstance(item, dict):
+                continue
+            title = item.get("title")
+            if not title and isinstance(item.get("content"), dict):
+                title = item["content"].get("title")
+            if not isinstance(title, str):
+                continue
+            clean = " ".join(title.split()).strip()
+            if clean and clean not in seen:
+                seen.add(clean)
+                headlines.append(clean)
+            if len(headlines) >= max_items:
+                break
+    except Exception as exc:
+        print(f"[WARN] News fetch skipped for {yf_symbol}: {exc}", file=sys.stderr)
+    return headlines
+
+
+def _parse_gemini_json(text: str) -> Optional[Dict[str, Any]]:
+    """Strip optional markdown fences, parse JSON, and validate briefing schema."""
+    if not isinstance(text, str):
+        return None
+    cleaned = text.strip()
+    if cleaned.startswith("```"):
+        cleaned = re.sub(r"^```(?:json)?\s*", "", cleaned, flags=re.IGNORECASE)
+        cleaned = re.sub(r"\s*```$", "", cleaned)
+    cleaned = cleaned.strip()
+    if not cleaned:
+        return None
+    try:
+        parsed = json.loads(cleaned)
+    except Exception:
+        return None
+    if not isinstance(parsed, dict):
+        return None
+
+    news_summary = parsed.get("news_summary")
+    bull_points = parsed.get("bull_points")
+    bear_points = parsed.get("bear_points")
+
+    if not isinstance(news_summary, str) or not news_summary.strip():
+        return None
+    if not isinstance(bull_points, list) or not isinstance(bear_points, list):
+        return None
+
+    bull_clean = [str(x).strip() for x in bull_points if isinstance(x, str) and str(x).strip()][:2]
+    bear_clean = [str(x).strip() for x in bear_points if isinstance(x, str) and str(x).strip()][:2]
+    if not (1 <= len(bull_clean) <= 2) or not (1 <= len(bear_clean) <= 2):
+        return None
+
+    return {
+        "news_summary": news_summary.strip(),
+        "bull_points": bull_clean,
+        "bear_points": bear_clean,
+    }
+
+
+def generate_gemini_briefing(
+    entry: Dict[str, Any], api_key: str, model: str, now_date: str
+) -> Optional[Dict[str, Any]]:
+    """Call Gemini REST API once for a top radar pick. Never puts API key in URL or logs."""
+    ticker = entry.get("ticker", "")
+    asset_type = entry.get("asset_type", "US_STOCK")
+    headlines = fetch_recent_news_headlines(ticker, asset_type, max_items=5)
+    headline_block = (
+        "\n".join(f"- {h}" for h in headlines)
+        if headlines
+        else "- (최근 수집된 영문/국문 헤드라인 없음 — 정량 지표 중심으로 객관적 해석)"
+    )
+
+    f_text = (
+        "ETF (재무 과락 면제)"
+        if entry.get("f_score_exempt")
+        else f"{entry.get('f_score')}/{entry.get('f_score_max', 6)}"
+    )
+    sr = entry.get("score_reasons", {}) or {}
+    prompt = (
+        "당신은 보수적인 장기 분할매수 퀀트 투자 리서치 비서입니다.\n"
+        "아래 정량 지표와 최신 뉴스 헤드라인을 근거로, 개인 투자자가 10초 안에 이해할 수 있는 "
+        "한국어 JSON 브리핑만 출력하세요. 과장된 매수 권유나 확정적 수익 표현은 절대 금지합니다.\n\n"
+        f"[종목 정보]\n"
+        f"- 티커/이름: {ticker} / {entry.get('name', '')} ({entry.get('category', '')})\n"
+        f"- 레이더 총점: {entry.get('total_score')}/100\n"
+        f"- 52주 고점 대비 낙폭: {entry.get('mdd_52w_pct')}%\n"
+        f"- RSI(14): {entry.get('rsi_14')} | 200일선 이격도: {entry.get('disparity_200_pct')}%\n"
+        f"- F-Score: {f_text}\n"
+        f"- 정량 한 줄 요약: {entry.get('summary_reason', '')}\n"
+        f"- 세부 근거: {sr.get('drawdown_oversold', '')} / {sr.get('trend_valuation', '')} / {sr.get('volatility_calming', '')}\n\n"
+        f"[최근 뉴스 헤드라인]\n{headline_block}\n\n"
+        "반드시 아래 JSON 스키마로만 응답하세요:\n"
+        '{\n'
+        '  "news_summary": "최근 이슈/조정 원인을 2~3문장으로 간결하게 한국어 요약",\n'
+        '  "bull_points": ["매수 찬성(Bull) 핵심 논거 1줄", "매수 찬성(Bull) 핵심 논거 1줄"],\n'
+        '  "bear_points": ["주의할 리스크(Bear) 1줄", "주의할 리스크(Bear) 1줄"]\n'
+        '}'
+    )
+
+    candidates_models = [model]
+    for fb in ("gemini-flash-lite-latest", "gemini-3.5-flash-lite", "gemini-flash-latest"):
+        if fb not in candidates_models:
+            candidates_models.append(fb)
+
+    headers = {
+        "Content-Type": "application/json",
+        "x-goog-api-key": api_key,
+    }
+    body = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {
+            "responseMimeType": "application/json",
+            "temperature": 0.3,
+            "maxOutputTokens": 1024,
+        },
+    }
+
+    for active_model in candidates_models:
+        url = f"{GEMINI_API_BASE}/{active_model}:generateContent"
+        try:
+            resp = requests.post(url, headers=headers, json=body, timeout=20)
+            if resp.status_code in (404, 429, 500, 502, 503, 504):
+                print(
+                    f"[WARN] Gemini model {active_model} returned HTTP {resp.status_code} for {ticker}; trying fallback",
+                    file=sys.stderr,
+                )
+                continue
+            if resp.status_code != 200:
+                print(
+                    f"[WARN] Gemini briefing HTTP {resp.status_code} ({active_model}) for {ticker}",
+                    file=sys.stderr,
+                )
+                return None
+            data = resp.json()
+            candidates = data.get("candidates") or []
+            if not candidates:
+                continue
+            parts = candidates[0].get("content", {}).get("parts") or []
+            raw_text = "".join(
+                str(p.get("text", "")) for p in parts if isinstance(p, dict)
+            )
+            parsed = _parse_gemini_json(raw_text)
+            if not parsed:
+                print(f"[WARN] Gemini JSON parse failed ({active_model}) for {ticker}", file=sys.stderr)
+                continue
+            return {
+                "model": active_model,
+                "generated_date": now_date,
+                "headlines_used": len(headlines),
+                "news_summary": parsed["news_summary"],
+                "bull_points": parsed["bull_points"],
+                "bear_points": parsed["bear_points"],
+            }
+        except requests.exceptions.RequestException as exc:
+            print(
+                f"[WARN] Gemini briefing error ({active_model}) for {ticker}: {type(exc).__name__}; trying fallback",
+                file=sys.stderr,
+            )
+            continue
+        except Exception as exc:
+            print(
+                f"[WARN] Gemini briefing error ({active_model}) for {ticker}: {type(exc).__name__}",
+                file=sys.stderr,
+            )
+            return None
+    return None
+
+
+# ---------------------------------------------------------------------------
 # Main Pipeline
 # ---------------------------------------------------------------------------
 def build_radar_signals() -> Dict[str, Any]:
@@ -739,6 +924,35 @@ def build_radar_signals() -> Dict[str, Any]:
     watchlist_candidates.sort(key=lambda x: x.get("total_score", 0), reverse=True)
     earnings_watch.sort(key=lambda x: x.get("f_score", 0))
 
+    # Optional Stage 3: Ultra-lightweight Gemini AI Briefing (top 2 strong picks only)
+    today_kst_str = now_kst.strftime("%Y-%m-%d")
+    gemini_api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    gemini_model = os.environ.get("GEMINI_MODEL", "gemini-flash-lite-latest").strip() or "gemini-flash-lite-latest"
+    briefings_generated = 0
+
+    for idx, entry in enumerate(strong_opportunities):
+        if idx >= 2:
+            entry["ai_briefing"] = None
+            continue
+        prev_item = cached_by_ticker.get(entry["ticker"]) or {}
+        prev_brief = prev_item.get("ai_briefing")
+        if (
+            isinstance(prev_brief, dict)
+            and prev_brief.get("generated_date") == today_kst_str
+            and prev_brief.get("news_summary")
+        ):
+            entry["ai_briefing"] = prev_brief
+            briefings_generated += 1
+        elif gemini_api_key:
+            brief = generate_gemini_briefing(
+                entry, gemini_api_key, gemini_model, today_kst_str
+            )
+            entry["ai_briefing"] = brief
+            if brief is not None:
+                briefings_generated += 1
+        else:
+            entry["ai_briefing"] = None
+
     # ACWX Global ex-US comparison benchmark
     acwx_summary: Optional[Dict[str, Any]] = None
     if acwx_meta["ticker"] in us_series_map:
@@ -785,6 +999,11 @@ def build_radar_signals() -> Dict[str, Any]:
             "acwx": acwx_summary,
             "c_plan_allowed": c_plan_allowed,
             "c_plan_warning": c_plan_warning,
+        },
+        "ai_context": {
+            "enabled": bool(gemini_api_key),
+            "model": gemini_model,
+            "briefings_generated": briefings_generated,
         },
         "strong_opportunities": strong_opportunities,
         "watchlist_candidates": watchlist_candidates,

@@ -32,7 +32,7 @@ html,
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
   line-height: 1.5;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
@@ -54,6 +54,24 @@ button {
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* Inline Lucide SVG Icons */
+.ui-icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.btn-sm .ui-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.mobile-tab-btn .ui-icon {
+  width: 19px;
+  height: 19px;
 }
 
 /* App Shell */
@@ -1366,6 +1384,103 @@ input[type="range"] {
   line-height: 1.45;
 }
 
+/* Gemini AI Briefing Card (Radar Detail) */
+.badge-ai {
+  background: rgba(167, 139, 250, 0.16);
+  color: #c4b5fd;
+  border: 1px solid rgba(167, 139, 250, 0.4);
+}
+
+.ai-briefing-card {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.08), rgba(56, 189, 248, 0.06));
+  border: 1px solid rgba(167, 139, 250, 0.32);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ai-briefing-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ai-briefing-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #ddd6fe;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ai-briefing-summary {
+  font-size: 0.83rem;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.ai-bull-bear-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ai-point-box {
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ai-point-box.bull {
+  background: rgba(74, 222, 128, 0.08);
+  border: 1px solid rgba(74, 222, 128, 0.25);
+  color: #dcfce7;
+}
+
+.ai-point-box.bear {
+  background: rgba(248, 113, 113, 0.08);
+  border: 1px solid rgba(248, 113, 113, 0.25);
+  color: #fee2e2;
+}
+
+.ai-point-label {
+  font-weight: 700;
+  font-size: 0.75rem;
+}
+
+.ai-point-box.bull .ai-point-label {
+  color: var(--positive);
+}
+
+.ai-point-box.bear .ai-point-label {
+  color: var(--danger);
+}
+
+.ai-briefing-note {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.ai-briefing-placeholder {
+  font-size: 0.76rem;
+  color: var(--muted);
+  background: rgba(148, 163, 184, 0.06);
+  border: 1px dashed var(--card-border);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  margin-bottom: 12px;
+}
+
 /* Toast */
 .toast-container {
   position: fixed;
@@ -1461,7 +1576,8 @@ input[type="range"] {
     height: 250px;
   }
 
-  .form-grid {
+  .form-grid,
+  .ai-bull-bear-grid {
     grid-template-columns: 1fr;
   }
 

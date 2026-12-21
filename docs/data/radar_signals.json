@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at_kst": "2026-12-21T11:58:26+09:00",
+  "generated_at_kst": "2026-12-21T13:03:28+09:00",
   "generated_date": "2026-12-21",
   "summary": {
     "total_scanned": 35,
@@ -23,6 +23,11 @@
     "c_plan_allowed": true,
     "c_plan_warning": null
   },
+  "ai_context": {
+    "enabled": true,
+    "model": "gemini-flash-lite-latest",
+    "briefings_generated": 2
+  },
   "strong_opportunities": [
     {
       "ticker": "245710",
@@ -37,27 +42,27 @@
       "passed_fundamental": true,
       "stale": false,
       "as_of_date": "2026-12-21",
-      "close": 24825.0,
-      "change_1d_pct": -0.66,
+      "close": 24695.0,
+      "change_1d_pct": -1.18,
       "high_52w": 33080.0,
       "low_52w": 24540.0,
-      "pos_52w_pct": 3.3,
-      "mdd_52w_pct": -24.95,
-      "rsi_14": 38.5,
+      "pos_52w_pct": 1.8,
+      "mdd_52w_pct": -25.35,
+      "rsi_14": 36.8,
       "macd": {
-        "macd": -302.927,
-        "signal": -379.552,
-        "histogram": 76.625,
+        "macd": -313.297,
+        "signal": -381.626,
+        "histogram": 68.329,
         "prev_histogram": 96.469,
         "turning_up": false,
         "state": "BULLISH",
         "label": "MACD 상승 우세"
       },
-      "bb_pct_b": 0.33,
-      "disparity_60_pct": -5.39,
-      "disparity_200_pct": -14.59,
-      "vol_20d_ann_pct": 14.63,
-      "vol_60d_ann_pct": 15.42,
+      "bb_pct_b": 0.25,
+      "disparity_60_pct": -5.87,
+      "disparity_200_pct": -15.03,
+      "vol_20d_ann_pct": 14.95,
+      "vol_60d_ann_pct": 15.52,
       "vol_20d_peak_60d_pct": 18.29,
       "vol_state": "CALMING_AFTER_PULLBACK",
       "forward_pe": null,
@@ -66,21 +71,21 @@
       "target_price": null,
       "target_upside_pct": null,
       "score_breakdown": {
-        "drawdown_oversold": 30.4,
-        "trend_valuation": 29.4,
-        "volatility_calming": 23.0
+        "drawdown_oversold": 32.6,
+        "trend_valuation": 28.0,
+        "volatility_calming": 22.7
       },
       "score_reasons": {
-        "drawdown_oversold": "52주 고점 대비 -25.0%, RSI(14) 38.5, 볼린저 %B 0.33 (하단권 과매도)",
-        "trend_valuation": "200일선 이격 -14.6% · 60일선 이격 -5.4% · 52주 저~고점 내 위치 3%",
-        "volatility_calming": "변동성 고점 대비 진정 — 20일 연변동성 14.6% (60일 평균 15.4% · 60일 고점 18.3%)"
+        "drawdown_oversold": "52주 고점 대비 -25.3%, RSI(14) 36.8, 볼린저 %B 0.25 (하단권 과매도)",
+        "trend_valuation": "200일선 이격 -15.0% · 60일선 이격 -5.9% · 52주 저~고점 내 위치 2%",
+        "volatility_calming": "변동성 고점 대비 진정 — 20일 연변동성 15.0% (60일 평균 15.5% · 60일 고점 18.3%)"
       },
-      "summary_reason": "고점 대비 -25.0% 하락으로 단기 과매도(RSI 39) 신호가 켜졌으며, 현재 '변동성 고점 대비 진정' 상태입니다.",
-      "total_score": 82.8,
+      "summary_reason": "고점 대비 -25.3% 하락으로 단기 과매도(RSI 37) 신호가 켜졌으며, 현재 '변동성 고점 대비 진정' 상태입니다.",
+      "total_score": 83.3,
       "reason_tags": [
-        "52주 고점 대비 -25.0%",
-        "RSI(14) 39 과매도",
-        "200일선 이격 -14.6%",
+        "52주 고점 대비 -25.3%",
+        "RSI(14) 37 과매도",
+        "200일선 이격 -15.0%",
         "변동성 고점 대비 진정"
       ],
       "chart_1y": [
@@ -674,12 +679,26 @@
         },
         {
           "date": "2026-12-21",
-          "close": 24825.0,
-          "sma60": 26238.0,
-          "sma200": 29065.0,
-          "bb_lower": 24325.0
+          "close": 24695.0,
+          "sma60": 26236.0,
+          "sma200": 29064.0,
+          "bb_lower": 24308.0
         }
-      ]
+      ],
+      "ai_briefing": {
+        "model": "gemini-flash-lite-latest",
+        "generated_date": "2026-12-21",
+        "headlines_used": 0,
+        "news_summary": "수집된 최신 뉴스가 없어 정량 지표를 중심으로 객관적인 상태를 점검합니다. 현재 52주 고점 대비 조정을 거치며 변동성이 다소 진정된 흐름을 보이고 있습니다.",
+        "bull_points": [
+          "고점 대비 -25.3% 하락하여 가격 메리트가 발생한 구간입니다.",
+          "RSI 36.8과 200일선 이격도 -15.0%로 단기 과매도 및 하단권에 위치해 있습니다."
+        ],
+        "bear_points": [
+          "추가적인 하세 추세가 이어질 경우 기술적 반등이 지연될 수 있습니다.",
+          "이머징 시장 특성상 매크로 환경 변화에 따른 변동성 확대에 유의해야 합니다."
+        ]
+      }
     },
     {
       "ticker": "UNH",
@@ -1382,7 +1401,21 @@
           "sma200": 370.21,
           "bb_lower": 330.24
         }
-      ]
+      ],
+      "ai_briefing": {
+        "model": "gemini-flash-lite-latest",
+        "generated_date": "2026-12-21",
+        "headlines_used": 5,
+        "news_summary": "유나이티드헬스(UNH)는 2027년 주당순이익(EPS) 가이던스를 23.50달러 이상으로 제시하며 회원 수 축소를 통한 내실 다지기에 나섰습니다. 아울러 약국 사업부 재편과 배당 포트폴리오 편입 등 긍정적 평가가 이어지고 있습니다.",
+        "bull_points": [
+          "52주 고점 대비 -19.41% 조정을 받아 200일선 아래에서 분할매수 접근이 가능한 구간입니다.",
+          "컨센서스 목표주가 기준 상승 여력이 +34.0%로 평가되며, 밸류에이션 매력이 존재합니다."
+        ],
+        "bear_points": [
+          "회원 수 축소 전략이 단기적인 성장 모멘텀에 미칠 영향을 주시해야 합니다.",
+          "20일 연변동성 26.2% 등 여전히 시장 변동성에 노출되어 있어 보수적인 접근이 필요합니다."
+        ]
+      }
     }
   ],
   "watchlist_candidates": [
@@ -2102,27 +2135,27 @@
       "passed_fundamental": true,
       "stale": false,
       "as_of_date": "2026-12-21",
-      "close": 3680.0,
-      "change_1d_pct": 0.14,
+      "close": 3685.0,
+      "change_1d_pct": 0.27,
       "high_52w": 4668.0,
       "low_52w": 3589.0,
-      "pos_52w_pct": 8.4,
-      "mdd_52w_pct": -21.17,
-      "rsi_14": 49.9,
+      "pos_52w_pct": 8.9,
+      "mdd_52w_pct": -21.06,
+      "rsi_14": 50.8,
       "macd": {
-        "macd": -14.611,
-        "signal": -25.498,
-        "histogram": 10.887,
+        "macd": -14.212,
+        "signal": -25.418,
+        "histogram": 11.206,
         "prev_histogram": 10.78,
         "turning_up": true,
         "state": "BULLISH",
         "label": "MACD 상승 우세"
       },
-      "bb_pct_b": 0.75,
-      "disparity_60_pct": -2.63,
-      "disparity_200_pct": -7.65,
-      "vol_20d_ann_pct": 11.85,
-      "vol_60d_ann_pct": 13.96,
+      "bb_pct_b": 0.79,
+      "disparity_60_pct": -2.5,
+      "disparity_200_pct": -7.53,
+      "vol_20d_ann_pct": 11.87,
+      "vol_60d_ann_pct": 13.97,
       "vol_20d_peak_60d_pct": 20.48,
       "vol_state": "CALMING_AFTER_PULLBACK",
       "forward_pe": null,
@@ -2131,20 +2164,20 @@
       "target_price": null,
       "target_upside_pct": null,
       "score_breakdown": {
-        "drawdown_oversold": 20.4,
-        "trend_valuation": 28.9,
+        "drawdown_oversold": 20.0,
+        "trend_valuation": 28.7,
         "volatility_calming": 25.0
       },
       "score_reasons": {
-        "drawdown_oversold": "52주 고점 대비 -21.2%, RSI(14) 49.9, 볼린저 %B 0.75",
-        "trend_valuation": "200일선 이격 -7.7% · 60일선 이격 -2.6% · 52주 저~고점 내 위치 8%",
-        "volatility_calming": "변동성 고점 대비 진정 — 20일 연변동성 11.8% (60일 평균 14.0% · 60일 고점 20.5%)"
+        "drawdown_oversold": "52주 고점 대비 -21.1%, RSI(14) 50.8, 볼린저 %B 0.79",
+        "trend_valuation": "200일선 이격 -7.5% · 60일선 이격 -2.5% · 52주 저~고점 내 위치 9%",
+        "volatility_calming": "변동성 고점 대비 진정 — 20일 연변동성 11.9% (60일 평균 14.0% · 60일 고점 20.5%)"
       },
-      "summary_reason": "고점 대비 -21.2% · 200일선 이격 -7.7% 구간이며, 현재 '변동성 고점 대비 진정' 상태입니다.",
-      "total_score": 74.3,
+      "summary_reason": "고점 대비 -21.1% · 200일선 이격 -7.5% 구간이며, 현재 '변동성 고점 대비 진정' 상태입니다.",
+      "total_score": 73.7,
       "reason_tags": [
-        "52주 고점 대비 -21.2%",
-        "200일선 이격 -7.7%",
+        "52주 고점 대비 -21.1%",
+        "200일선 이격 -7.5%",
         "변동성 고점 대비 진정"
       ],
       "chart_1y": [
@@ -2738,7 +2771,7 @@
         },
         {
           "date": "2026-12-21",
-          "close": 3680.0,
+          "close": 3685.0,
           "sma60": 3779.0,
           "sma200": 3985.0,
           "bb_lower": 3589.0
@@ -2758,27 +2791,27 @@
       "passed_fundamental": true,
       "stale": false,
       "as_of_date": "2026-12-21",
-      "close": 10575.0,
-      "change_1d_pct": 0.14,
+      "close": 10565.0,
+      "change_1d_pct": 0.05,
       "high_52w": 15150.0,
       "low_52w": 10415.0,
-      "pos_52w_pct": 3.4,
-      "mdd_52w_pct": -30.2,
-      "rsi_14": 47.0,
+      "pos_52w_pct": 3.2,
+      "mdd_52w_pct": -30.26,
+      "rsi_14": 46.5,
       "macd": {
-        "macd": -52.744,
-        "signal": -72.472,
-        "histogram": 19.728,
+        "macd": -53.542,
+        "signal": -72.631,
+        "histogram": 19.089,
         "prev_histogram": 20.798,
         "turning_up": false,
         "state": "BULLISH",
         "label": "MACD 상승 우세"
       },
-      "bb_pct_b": 0.47,
-      "disparity_60_pct": -2.47,
-      "disparity_200_pct": -16.3,
-      "vol_20d_ann_pct": 19.12,
-      "vol_60d_ann_pct": 19.1,
+      "bb_pct_b": 0.45,
+      "disparity_60_pct": -2.56,
+      "disparity_200_pct": -16.37,
+      "vol_20d_ann_pct": 19.11,
+      "vol_60d_ann_pct": 19.09,
       "vol_20d_peak_60d_pct": 21.61,
       "vol_state": "CALMING_AFTER_PULLBACK",
       "forward_pe": null,
@@ -2787,20 +2820,20 @@
       "target_price": null,
       "target_upside_pct": null,
       "score_breakdown": {
-        "drawdown_oversold": 24.8,
-        "trend_valuation": 25.0,
+        "drawdown_oversold": 25.3,
+        "trend_valuation": 25.1,
         "volatility_calming": 21.3
       },
       "score_reasons": {
-        "drawdown_oversold": "52주 고점 대비 -30.2%, RSI(14) 47.0, 볼린저 %B 0.47",
-        "trend_valuation": "200일선 이격 -16.3% · 60일선 이격 -2.5% · 52주 저~고점 내 위치 3%",
+        "drawdown_oversold": "52주 고점 대비 -30.3%, RSI(14) 46.5, 볼린저 %B 0.45",
+        "trend_valuation": "200일선 이격 -16.4% · 60일선 이격 -2.6% · 52주 저~고점 내 위치 3%",
         "volatility_calming": "변동성 고점 대비 진정 — 20일 연변동성 19.1% (60일 평균 19.1% · 60일 고점 21.6%)"
       },
-      "summary_reason": "고점 대비 -30.2% · 200일선 이격 -16.3% 구간이며, 현재 '변동성 고점 대비 진정' 상태입니다.",
-      "total_score": 71.1,
+      "summary_reason": "고점 대비 -30.3% · 200일선 이격 -16.4% 구간이며, 현재 '변동성 고점 대비 진정' 상태입니다.",
+      "total_score": 71.7,
       "reason_tags": [
-        "52주 고점 대비 -30.2%",
-        "200일선 이격 -16.3%",
+        "52주 고점 대비 -30.3%",
+        "200일선 이격 -16.4%",
         "변동성 고점 대비 진정"
       ],
       "chart_1y": [
@@ -3394,10 +3427,10 @@
         },
         {
           "date": "2026-12-21",
-          "close": 10575.0,
+          "close": 10565.0,
           "sma60": 10843.0,
           "sma200": 12634.0,
-          "bb_lower": 10307.0
+          "bb_lower": 10306.0
         }
       ]
     },
@@ -3414,25 +3447,25 @@
       "passed_fundamental": true,
       "stale": false,
       "as_of_date": "2026-12-21",
-      "close": 30725.0,
-      "change_1d_pct": 0.87,
+      "close": 30720.0,
+      "change_1d_pct": 0.85,
       "high_52w": 41695.0,
       "low_52w": 27890.0,
       "pos_52w_pct": 20.5,
-      "mdd_52w_pct": -26.31,
+      "mdd_52w_pct": -26.32,
       "rsi_14": 55.0,
       "macd": {
-        "macd": -223.679,
-        "signal": -438.367,
-        "histogram": 214.688,
+        "macd": -224.077,
+        "signal": -438.447,
+        "histogram": 214.369,
         "prev_histogram": 165.638,
         "turning_up": true,
         "state": "BULLISH",
         "label": "MACD 상승 우세"
       },
       "bb_pct_b": 0.93,
-      "disparity_60_pct": -2.9,
-      "disparity_200_pct": -9.13,
+      "disparity_60_pct": -2.91,
+      "disparity_200_pct": -9.14,
       "vol_20d_ann_pct": 31.08,
       "vol_60d_ann_pct": 29.6,
       "vol_20d_peak_60d_pct": 35.17,
@@ -3449,7 +3482,7 @@
       },
       "score_reasons": {
         "drawdown_oversold": "52주 고점 대비 -26.3%, RSI(14) 55.0, 볼린저 %B 0.93",
-        "trend_valuation": "200일선 이격 -9.1% · 60일선 이격 -2.9% · 52주 저~고점 내 위치 21%",
+        "trend_valuation": "200일선 이격 -9.1% · 60일선 이격 -2.9% · 52주 저~고점 내 위치 20%",
         "volatility_calming": "변동성 고점 대비 진정 — 20일 연변동성 31.1% (60일 평균 29.6% · 60일 고점 35.2%)"
       },
       "summary_reason": "고점 대비 -26.3% · 200일선 이격 -9.1% 구간이며, 현재 '변동성 고점 대비 진정' 상태입니다.",
@@ -4050,10 +4083,10 @@
         },
         {
           "date": "2026-12-21",
-          "close": 30725.0,
+          "close": 30720.0,
           "sma60": 31642.0,
           "sma200": 33811.0,
-          "bb_lower": 28695.0
+          "bb_lower": 28696.0
         }
       ]
     },
@@ -4773,27 +4806,27 @@
       "passed_fundamental": true,
       "stale": false,
       "as_of_date": "2026-12-21",
-      "close": 81560.0,
-      "change_1d_pct": 1.85,
+      "close": 81725.0,
+      "change_1d_pct": 2.06,
       "high_52w": 147847.0,
       "low_52w": 55898.0,
-      "pos_52w_pct": 27.9,
-      "mdd_52w_pct": -44.83,
-      "rsi_14": 49.8,
+      "pos_52w_pct": 28.1,
+      "mdd_52w_pct": -44.72,
+      "rsi_14": 50.1,
       "macd": {
-        "macd": -1102.06,
-        "signal": -1452.266,
-        "histogram": 350.207,
+        "macd": -1088.897,
+        "signal": -1449.634,
+        "histogram": 360.737,
         "prev_histogram": 236.592,
         "turning_up": true,
         "state": "BULLISH",
         "label": "MACD 상승 우세"
       },
-      "bb_pct_b": 0.59,
-      "disparity_60_pct": -7.2,
-      "disparity_200_pct": -19.64,
-      "vol_20d_ann_pct": 58.04,
-      "vol_60d_ann_pct": 55.64,
+      "bb_pct_b": 0.6,
+      "disparity_60_pct": -7.02,
+      "disparity_200_pct": -19.48,
+      "vol_20d_ann_pct": 58.11,
+      "vol_60d_ann_pct": 55.68,
       "vol_20d_peak_60d_pct": 67.33,
       "vol_state": "CALMING_AFTER_PULLBACK",
       "forward_pe": null,
@@ -4802,20 +4835,20 @@
       "target_price": null,
       "target_upside_pct": null,
       "score_breakdown": {
-        "drawdown_oversold": 23.2,
-        "trend_valuation": 25.2,
-        "volatility_calming": 21.8
+        "drawdown_oversold": 23.1,
+        "trend_valuation": 25.1,
+        "volatility_calming": 21.7
       },
       "score_reasons": {
-        "drawdown_oversold": "52주 고점 대비 -44.8%, RSI(14) 49.8, 볼린저 %B 0.59",
-        "trend_valuation": "200일선 이격 -19.6% · 60일선 이격 -7.2% · 52주 저~고점 내 위치 28%",
-        "volatility_calming": "변동성 고점 대비 진정 — 20일 연변동성 58.0% (60일 평균 55.6% · 60일 고점 67.3%)"
+        "drawdown_oversold": "52주 고점 대비 -44.7%, RSI(14) 50.1, 볼린저 %B 0.60",
+        "trend_valuation": "200일선 이격 -19.5% · 60일선 이격 -7.0% · 52주 저~고점 내 위치 28%",
+        "volatility_calming": "변동성 고점 대비 진정 — 20일 연변동성 58.1% (60일 평균 55.7% · 60일 고점 67.3%)"
       },
-      "summary_reason": "고점 대비 -44.8% · 200일선 이격 -19.6% 구간이며, 현재 '변동성 고점 대비 진정' 상태입니다.",
-      "total_score": 70.2,
+      "summary_reason": "고점 대비 -44.7% · 200일선 이격 -19.5% 구간이며, 현재 '변동성 고점 대비 진정' 상태입니다.",
+      "total_score": 69.9,
       "reason_tags": [
-        "52주 고점 대비 -44.8%",
-        "200일선 이격 -19.6%",
+        "52주 고점 대비 -44.7%",
+        "200일선 이격 -19.5%",
         "변동성 고점 대비 진정"
       ],
       "chart_1y": [
@@ -5409,10 +5442,10 @@
         },
         {
           "date": "2026-12-21",
-          "close": 81560.0,
-          "sma60": 87892.0,
-          "sma200": 101498.0,
-          "bb_lower": 73423.0
+          "close": 81725.0,
+          "sma60": 87895.0,
+          "sma200": 101499.0,
+          "bb_lower": 73425.0
         }
       ]
     },
@@ -5429,27 +5462,27 @@
       "passed_fundamental": true,
       "stale": false,
       "as_of_date": "2026-12-21",
-      "close": 42395.0,
-      "change_1d_pct": 2.71,
+      "close": 42560.0,
+      "change_1d_pct": 3.11,
       "high_52w": 69290.0,
       "low_52w": 34452.0,
-      "pos_52w_pct": 22.8,
-      "mdd_52w_pct": -38.82,
-      "rsi_14": 55.2,
+      "pos_52w_pct": 23.3,
+      "mdd_52w_pct": -38.58,
+      "rsi_14": 55.7,
       "macd": {
-        "macd": -951.29,
-        "signal": -1642.746,
-        "histogram": 691.456,
+        "macd": -938.128,
+        "signal": -1640.114,
+        "histogram": 701.986,
         "prev_histogram": 524.053,
         "turning_up": true,
         "state": "BULLISH",
         "label": "MACD 상승 우세"
       },
-      "bb_pct_b": 0.96,
-      "disparity_60_pct": -7.45,
-      "disparity_200_pct": -16.64,
-      "vol_20d_ann_pct": 62.43,
-      "vol_60d_ann_pct": 53.36,
+      "bb_pct_b": 0.98,
+      "disparity_60_pct": -7.09,
+      "disparity_200_pct": -16.32,
+      "vol_20d_ann_pct": 62.63,
+      "vol_60d_ann_pct": 53.46,
       "vol_20d_peak_60d_pct": 71.17,
       "vol_state": "CALMING_AFTER_PULLBACK",
       "forward_pe": null,
@@ -5458,20 +5491,20 @@
       "target_price": null,
       "target_upside_pct": null,
       "score_breakdown": {
-        "drawdown_oversold": 21.3,
-        "trend_valuation": 26.8,
-        "volatility_calming": 21.5
+        "drawdown_oversold": 21.2,
+        "trend_valuation": 26.6,
+        "volatility_calming": 21.4
       },
       "score_reasons": {
-        "drawdown_oversold": "52주 고점 대비 -38.8%, RSI(14) 55.2, 볼린저 %B 0.96",
-        "trend_valuation": "200일선 이격 -16.6% · 60일선 이격 -7.4% · 52주 저~고점 내 위치 23%",
-        "volatility_calming": "변동성 고점 대비 진정 — 20일 연변동성 62.4% (60일 평균 53.4% · 60일 고점 71.2%)"
+        "drawdown_oversold": "52주 고점 대비 -38.6%, RSI(14) 55.7, 볼린저 %B 0.98",
+        "trend_valuation": "200일선 이격 -16.3% · 60일선 이격 -7.1% · 52주 저~고점 내 위치 23%",
+        "volatility_calming": "변동성 고점 대비 진정 — 20일 연변동성 62.6% (60일 평균 53.5% · 60일 고점 71.2%)"
       },
-      "summary_reason": "고점 대비 -38.8% · 200일선 이격 -16.6% 구간이며, 현재 '변동성 고점 대비 진정' 상태입니다.",
-      "total_score": 69.6,
+      "summary_reason": "고점 대비 -38.6% · 200일선 이격 -16.3% 구간이며, 현재 '변동성 고점 대비 진정' 상태입니다.",
+      "total_score": 69.2,
       "reason_tags": [
-        "52주 고점 대비 -38.8%",
-        "200일선 이격 -16.6%",
+        "52주 고점 대비 -38.6%",
+        "200일선 이격 -16.3%",
         "변동성 고점 대비 진정"
       ],
       "chart_1y": [
@@ -6065,10 +6098,10 @@
         },
         {
           "date": "2026-12-21",
-          "close": 42395.0,
-          "sma60": 45806.0,
-          "sma200": 50859.0,
-          "bb_lower": 36304.0
+          "close": 42560.0,
+          "sma60": 45809.0,
+          "sma200": 50860.0,
+          "bb_lower": 36279.0
         }
       ]
     },
@@ -6085,27 +6118,27 @@
       "passed_fundamental": true,
       "stale": false,
       "as_of_date": "2026-12-21",
-      "close": 35120.0,
-      "change_1d_pct": 2.24,
+      "close": 35225.0,
+      "change_1d_pct": 2.55,
       "high_52w": 57686.0,
       "low_52w": 26285.0,
-      "pos_52w_pct": 28.1,
-      "mdd_52w_pct": -39.12,
-      "rsi_14": 57.6,
+      "pos_52w_pct": 28.5,
+      "mdd_52w_pct": -38.94,
+      "rsi_14": 57.9,
       "macd": {
-        "macd": -398.979,
-        "signal": -1024.633,
-        "histogram": 625.654,
+        "macd": -390.603,
+        "signal": -1022.958,
+        "histogram": 632.355,
         "prev_histogram": 499.906,
         "turning_up": true,
         "state": "BULLISH",
         "label": "MACD 상승 우세"
       },
-      "bb_pct_b": 1.03,
-      "disparity_60_pct": -3.9,
-      "disparity_200_pct": -13.75,
-      "vol_20d_ann_pct": 65.13,
-      "vol_60d_ann_pct": 57.95,
+      "bb_pct_b": 1.05,
+      "disparity_60_pct": -3.62,
+      "disparity_200_pct": -13.49,
+      "vol_20d_ann_pct": 65.23,
+      "vol_60d_ann_pct": 58.01,
       "vol_20d_peak_60d_pct": 77.36,
       "vol_state": "CALMING_AFTER_PULLBACK",
       "forward_pe": null,
@@ -6114,20 +6147,20 @@
       "target_price": null,
       "target_upside_pct": null,
       "score_breakdown": {
-        "drawdown_oversold": 20.5,
-        "trend_valuation": 26.6,
-        "volatility_calming": 22.2
+        "drawdown_oversold": 20.4,
+        "trend_valuation": 26.5,
+        "volatility_calming": 22.1
       },
       "score_reasons": {
-        "drawdown_oversold": "52주 고점 대비 -39.1%, RSI(14) 57.6, 볼린저 %B 1.03",
-        "trend_valuation": "200일선 이격 -13.8% · 60일선 이격 -3.9% · 52주 저~고점 내 위치 28%",
-        "volatility_calming": "변동성 고점 대비 진정 — 20일 연변동성 65.1% (60일 평균 57.9% · 60일 고점 77.4%)"
+        "drawdown_oversold": "52주 고점 대비 -38.9%, RSI(14) 57.9, 볼린저 %B 1.05",
+        "trend_valuation": "200일선 이격 -13.5% · 60일선 이격 -3.6% · 52주 저~고점 내 위치 28%",
+        "volatility_calming": "변동성 고점 대비 진정 — 20일 연변동성 65.2% (60일 평균 58.0% · 60일 고점 77.4%)"
       },
-      "summary_reason": "고점 대비 -39.1% · 200일선 이격 -13.8% 구간이며, 현재 '변동성 고점 대비 진정' 상태입니다.",
-      "total_score": 69.3,
+      "summary_reason": "고점 대비 -38.9% · 200일선 이격 -13.5% 구간이며, 현재 '변동성 고점 대비 진정' 상태입니다.",
+      "total_score": 69.0,
       "reason_tags": [
-        "52주 고점 대비 -39.1%",
-        "200일선 이격 -13.8%",
+        "52주 고점 대비 -38.9%",
+        "200일선 이격 -13.5%",
         "변동성 고점 대비 진정"
       ],
       "chart_1y": [
@@ -6721,10 +6754,10 @@
         },
         {
           "date": "2026-12-21",
-          "close": 35120.0,
-          "sma60": 36546.0,
-          "sma200": 40719.0,
-          "bb_lower": 29201.0
+          "close": 35225.0,
+          "sma60": 36547.0,
+          "sma200": 40720.0,
+          "bb_lower": 29182.0
         }
       ]
     },
@@ -6741,27 +6774,27 @@
       "passed_fundamental": true,
       "stale": false,
       "as_of_date": "2026-12-21",
-      "close": 27600.0,
-      "change_1d_pct": 3.66,
+      "close": 27555.0,
+      "change_1d_pct": 3.49,
       "high_52w": 35270.0,
       "low_52w": 25145.0,
-      "pos_52w_pct": 24.2,
-      "mdd_52w_pct": -21.75,
-      "rsi_14": 55.8,
+      "pos_52w_pct": 23.8,
+      "mdd_52w_pct": -21.87,
+      "rsi_14": 55.5,
       "macd": {
-        "macd": -476.855,
-        "signal": -693.217,
-        "histogram": 216.362,
+        "macd": -480.445,
+        "signal": -693.935,
+        "histogram": 213.49,
         "prev_histogram": 110.615,
         "turning_up": true,
         "state": "BULLISH",
         "label": "MACD 상승 우세"
       },
-      "bb_pct_b": 0.87,
-      "disparity_60_pct": -3.87,
-      "disparity_200_pct": -9.94,
-      "vol_20d_ann_pct": 33.34,
-      "vol_60d_ann_pct": 29.27,
+      "bb_pct_b": 0.86,
+      "disparity_60_pct": -4.03,
+      "disparity_200_pct": -10.08,
+      "vol_20d_ann_pct": 33.11,
+      "vol_60d_ann_pct": 29.18,
       "vol_20d_peak_60d_pct": 37.56,
       "vol_state": "CALMING_AFTER_PULLBACK",
       "forward_pe": null,
@@ -6770,20 +6803,20 @@
       "target_price": null,
       "target_upside_pct": null,
       "score_breakdown": {
-        "drawdown_oversold": 18.8,
-        "trend_valuation": 28.3,
-        "volatility_calming": 21.3
+        "drawdown_oversold": 19.0,
+        "trend_valuation": 28.4,
+        "volatility_calming": 21.4
       },
       "score_reasons": {
-        "drawdown_oversold": "52주 고점 대비 -21.7%, RSI(14) 55.8, 볼린저 %B 0.87",
-        "trend_valuation": "200일선 이격 -9.9% · 60일선 이격 -3.9% · 52주 저~고점 내 위치 24%",
-        "volatility_calming": "변동성 고점 대비 진정 — 20일 연변동성 33.3% (60일 평균 29.3% · 60일 고점 37.6%)"
+        "drawdown_oversold": "52주 고점 대비 -21.9%, RSI(14) 55.5, 볼린저 %B 0.86",
+        "trend_valuation": "200일선 이격 -10.1% · 60일선 이격 -4.0% · 52주 저~고점 내 위치 24%",
+        "volatility_calming": "변동성 고점 대비 진정 — 20일 연변동성 33.1% (60일 평균 29.2% · 60일 고점 37.6%)"
       },
-      "summary_reason": "고점 대비 -21.7% · 200일선 이격 -9.9% 구간이며, 현재 '변동성 고점 대비 진정' 상태입니다.",
-      "total_score": 68.4,
+      "summary_reason": "고점 대비 -21.9% · 200일선 이격 -10.1% 구간이며, 현재 '변동성 고점 대비 진정' 상태입니다.",
+      "total_score": 68.8,
       "reason_tags": [
-        "52주 고점 대비 -21.7%",
-        "200일선 이격 -9.9%",
+        "52주 고점 대비 -21.9%",
+        "200일선 이격 -10.1%",
         "변동성 고점 대비 진정"
       ],
       "chart_1y": [
@@ -7377,10 +7410,10 @@
         },
         {
           "date": "2026-12-21",
-          "close": 27600.0,
-          "sma60": 28712.0,
+          "close": 27555.0,
+          "sma60": 28711.0,
           "sma200": 30645.0,
-          "bb_lower": 25008.0
+          "bb_lower": 25013.0
         }
       ]
     },
@@ -7465,8 +7498,8 @@
       "forward_pe": 22.39,
       "trailing_pe": 34.36,
       "per_discount_pct": 34.8,
-      "target_price": 1962.55,
-      "target_upside_pct": 36.8,
+      "target_price": 1963.17,
+      "target_upside_pct": 36.9,
       "score_breakdown": {
         "drawdown_oversold": 21.2,
         "trend_valuation": 34.9,
@@ -7474,7 +7507,7 @@
       },
       "score_reasons": {
         "drawdown_oversold": "52주 고점 대비 -27.7%, RSI(14) 55.7, 볼린저 %B 1.10",
-        "trend_valuation": "200일선 이격 -9.7% · Forward PER 34.36→22.39 (+34.8% 할인) · 목표주가 여력 +36.8%",
+        "trend_valuation": "200일선 이격 -9.7% · Forward PER 34.36→22.39 (+34.8% 할인) · 목표주가 여력 +36.9%",
         "volatility_calming": "변동성 다소 확대 — 20일 연변동성 63.0% (60일 평균 54.8% · 60일 고점 73.5%)"
       },
       "summary_reason": "고점 대비 -27.7% 조정·목표주가 여력 +37% 구간이며, 현재 '변동성 다소 확대' 상태입니다.",
@@ -7708,7 +7741,7 @@
           "close": 1439.16,
           "sma60": 1399.34,
           "sma200": 1116.22,
-          "bb_lower": 1367.47
+          "bb_lower": 1367.48
         },
         {
           "date": "2026-05-08",
@@ -8096,27 +8129,27 @@
       "passed_fundamental": true,
       "stale": false,
       "as_of_date": "2026-12-21",
-      "close": 12200.0,
-      "change_1d_pct": 1.67,
+      "close": 12195.0,
+      "change_1d_pct": 1.63,
       "high_52w": 21100.0,
       "low_52w": 10280.0,
       "pos_52w_pct": 17.7,
-      "mdd_52w_pct": -42.18,
-      "rsi_14": 54.9,
+      "mdd_52w_pct": -42.2,
+      "rsi_14": 54.8,
       "macd": {
-        "macd": 59.668,
-        "signal": -18.779,
-        "histogram": 78.447,
+        "macd": 59.269,
+        "signal": -18.859,
+        "histogram": 78.128,
         "prev_histogram": 65.751,
         "turning_up": true,
         "state": "BULLISH",
         "label": "MACD 상승 우세"
       },
-      "bb_pct_b": 0.74,
-      "disparity_60_pct": -1.23,
-      "disparity_200_pct": -20.9,
-      "vol_20d_ann_pct": 61.1,
-      "vol_60d_ann_pct": 62.23,
+      "bb_pct_b": 0.73,
+      "disparity_60_pct": -1.27,
+      "disparity_200_pct": -20.93,
+      "vol_20d_ann_pct": 61.09,
+      "vol_60d_ann_pct": 62.22,
       "vol_20d_peak_60d_pct": 76.59,
       "vol_state": "CALMING_AFTER_PULLBACK",
       "forward_pe": null,
@@ -8130,8 +8163,8 @@
         "volatility_calming": 23.0
       },
       "score_reasons": {
-        "drawdown_oversold": "52주 고점 대비 -42.2%, RSI(14) 54.9, 볼린저 %B 0.74",
-        "trend_valuation": "200일선 이격 -20.9% · 60일선 이격 -1.2% · 52주 저~고점 내 위치 18%",
+        "drawdown_oversold": "52주 고점 대비 -42.2%, RSI(14) 54.8, 볼린저 %B 0.73",
+        "trend_valuation": "200일선 이격 -20.9% · 60일선 이격 -1.3% · 52주 저~고점 내 위치 18%",
         "volatility_calming": "변동성 고점 대비 진정 — 20일 연변동성 61.1% (60일 평균 62.2% · 60일 고점 76.6%)"
       },
       "summary_reason": "고점 대비 -42.2% · 200일선 이격 -20.9% 구간이며, 현재 '변동성 고점 대비 진정' 상태입니다.",
@@ -8732,10 +8765,1322 @@
         },
         {
           "date": "2026-12-21",
-          "close": 12200.0,
+          "close": 12195.0,
           "sma60": 12352.0,
           "sma200": 15424.0,
-          "bb_lower": 10768.0
+          "bb_lower": 10769.0
+        }
+      ]
+    },
+    {
+      "ticker": "465580",
+      "name": "ACE 미국빅테크TOP7 Plus",
+      "category": "미국테크",
+      "asset_type": "KR_ETF",
+      "currency": "KRW",
+      "data_source": "FDR",
+      "f_score": null,
+      "f_score_max": null,
+      "f_score_exempt": true,
+      "passed_fundamental": true,
+      "stale": false,
+      "as_of_date": "2026-12-21",
+      "close": 22265.0,
+      "change_1d_pct": 3.63,
+      "high_52w": 26885.0,
+      "low_52w": 20460.0,
+      "pos_52w_pct": 28.1,
+      "mdd_52w_pct": -17.18,
+      "rsi_14": 57.3,
+      "macd": {
+        "macd": -272.071,
+        "signal": -430.423,
+        "histogram": 158.352,
+        "prev_histogram": 82.397,
+        "turning_up": true,
+        "state": "BULLISH",
+        "label": "MACD 상승 우세"
+      },
+      "bb_pct_b": 0.96,
+      "disparity_60_pct": -2.14,
+      "disparity_200_pct": -5.91,
+      "vol_20d_ann_pct": 30.48,
+      "vol_60d_ann_pct": 28.46,
+      "vol_20d_peak_60d_pct": 35.73,
+      "vol_state": "CALMING_AFTER_PULLBACK",
+      "forward_pe": null,
+      "trailing_pe": null,
+      "per_discount_pct": null,
+      "target_price": null,
+      "target_upside_pct": null,
+      "score_breakdown": {
+        "drawdown_oversold": 15.0,
+        "trend_valuation": 26.3,
+        "volatility_calming": 21.9
+      },
+      "score_reasons": {
+        "drawdown_oversold": "52주 고점 대비 -17.2%, RSI(14) 57.3, 볼린저 %B 0.96",
+        "trend_valuation": "200일선 이격 -5.9% · 60일선 이격 -2.1% · 52주 저~고점 내 위치 28%",
+        "volatility_calming": "변동성 고점 대비 진정 — 20일 연변동성 30.5% (60일 평균 28.5% · 60일 고점 35.7%)"
+      },
+      "summary_reason": "고점 대비 -17.2% · 200일선 이격 -5.9% 구간이며, 현재 '변동성 고점 대비 진정' 상태입니다.",
+      "total_score": 63.2,
+      "reason_tags": [
+        "52주 고점 대비 -17.2%",
+        "200일선 이격 -5.9%",
+        "변동성 고점 대비 진정"
+      ],
+      "chart_1y": [
+        {
+          "date": "2025-12-10",
+          "close": 23583.0,
+          "sma60": 22191.0,
+          "sma200": null,
+          "bb_lower": 22088.0
+        },
+        {
+          "date": "2025-12-15",
+          "close": 22914.0,
+          "sma60": 22325.0,
+          "sma200": null,
+          "bb_lower": 22185.0
+        },
+        {
+          "date": "2025-12-18",
+          "close": 22435.0,
+          "sma60": 22414.0,
+          "sma200": null,
+          "bb_lower": 22288.0
+        },
+        {
+          "date": "2025-12-23",
+          "close": 23149.0,
+          "sma60": 22511.0,
+          "sma200": null,
+          "bb_lower": 22529.0
+        },
+        {
+          "date": "2025-12-29",
+          "close": 22665.0,
+          "sma60": 22602.0,
+          "sma200": null,
+          "bb_lower": 22407.0
+        },
+        {
+          "date": "2026-01-05",
+          "close": 22600.0,
+          "sma60": 22689.0,
+          "sma200": null,
+          "bb_lower": 22280.0
+        },
+        {
+          "date": "2026-01-08",
+          "close": 22715.0,
+          "sma60": 22757.0,
+          "sma200": null,
+          "bb_lower": 22237.0
+        },
+        {
+          "date": "2026-01-13",
+          "close": 23370.0,
+          "sma60": 22847.0,
+          "sma200": null,
+          "bb_lower": 22328.0
+        },
+        {
+          "date": "2026-01-16",
+          "close": 23095.0,
+          "sma60": 22934.0,
+          "sma200": null,
+          "bb_lower": 22401.0
+        },
+        {
+          "date": "2026-01-21",
+          "close": 22305.0,
+          "sma60": 22973.0,
+          "sma200": null,
+          "bb_lower": 22334.0
+        },
+        {
+          "date": "2026-01-26",
+          "close": 22280.0,
+          "sma60": 22959.0,
+          "sma200": null,
+          "bb_lower": 22182.0
+        },
+        {
+          "date": "2026-01-29",
+          "close": 22690.0,
+          "sma60": 22938.0,
+          "sma200": null,
+          "bb_lower": 22182.0
+        },
+        {
+          "date": "2026-02-03",
+          "close": 22935.0,
+          "sma60": 22925.0,
+          "sma200": null,
+          "bb_lower": 22138.0
+        },
+        {
+          "date": "2026-02-06",
+          "close": 21695.0,
+          "sma60": 22884.0,
+          "sma200": null,
+          "bb_lower": 21881.0
+        },
+        {
+          "date": "2026-02-11",
+          "close": 22085.0,
+          "sma60": 22841.0,
+          "sma200": null,
+          "bb_lower": 21842.0
+        },
+        {
+          "date": "2026-02-19",
+          "close": 21370.0,
+          "sma60": 22791.0,
+          "sma200": null,
+          "bb_lower": 21355.0
+        },
+        {
+          "date": "2026-02-24",
+          "close": 21380.0,
+          "sma60": 22732.0,
+          "sma200": null,
+          "bb_lower": 21004.0
+        },
+        {
+          "date": "2026-02-27",
+          "close": 21365.0,
+          "sma60": 22637.0,
+          "sma200": null,
+          "bb_lower": 20798.0
+        },
+        {
+          "date": "2026-03-05",
+          "close": 21835.0,
+          "sma60": 22544.0,
+          "sma200": null,
+          "bb_lower": 20754.0
+        },
+        {
+          "date": "2026-03-10",
+          "close": 21980.0,
+          "sma60": 22465.0,
+          "sma200": null,
+          "bb_lower": 20921.0
+        },
+        {
+          "date": "2026-03-13",
+          "close": 22045.0,
+          "sma60": 22387.0,
+          "sma200": null,
+          "bb_lower": 20966.0
+        },
+        {
+          "date": "2026-03-18",
+          "close": 22000.0,
+          "sma60": 22319.0,
+          "sma200": null,
+          "bb_lower": 21013.0
+        },
+        {
+          "date": "2026-03-23",
+          "close": 21245.0,
+          "sma60": 22266.0,
+          "sma200": null,
+          "bb_lower": 21083.0
+        },
+        {
+          "date": "2026-03-26",
+          "close": 21415.0,
+          "sma60": 22184.0,
+          "sma200": null,
+          "bb_lower": 21110.0
+        },
+        {
+          "date": "2026-03-31",
+          "close": 20735.0,
+          "sma60": 22081.0,
+          "sma200": null,
+          "bb_lower": 20706.0
+        },
+        {
+          "date": "2026-04-03",
+          "close": 21355.0,
+          "sma60": 22010.0,
+          "sma200": null,
+          "bb_lower": 20648.0
+        },
+        {
+          "date": "2026-04-08",
+          "close": 21975.0,
+          "sma60": 21956.0,
+          "sma200": null,
+          "bb_lower": 20644.0
+        },
+        {
+          "date": "2026-04-13",
+          "close": 22415.0,
+          "sma60": 21911.0,
+          "sma200": 21198.0,
+          "bb_lower": 20568.0
+        },
+        {
+          "date": "2026-04-16",
+          "close": 23860.0,
+          "sma60": 21920.0,
+          "sma200": 21289.0,
+          "bb_lower": 20069.0
+        },
+        {
+          "date": "2026-04-21",
+          "close": 23975.0,
+          "sma60": 21988.0,
+          "sma200": 21386.0,
+          "bb_lower": 19839.0
+        },
+        {
+          "date": "2026-04-24",
+          "close": 24200.0,
+          "sma60": 22075.0,
+          "sma200": 21483.0,
+          "bb_lower": 19969.0
+        },
+        {
+          "date": "2026-04-29",
+          "close": 24540.0,
+          "sma60": 22163.0,
+          "sma200": 21584.0,
+          "bb_lower": 20648.0
+        },
+        {
+          "date": "2026-05-06",
+          "close": 24390.0,
+          "sma60": 22256.0,
+          "sma200": 21682.0,
+          "bb_lower": 21500.0
+        },
+        {
+          "date": "2026-05-11",
+          "close": 25355.0,
+          "sma60": 22402.0,
+          "sma200": 21787.0,
+          "bb_lower": 22412.0
+        },
+        {
+          "date": "2026-05-14",
+          "close": 26055.0,
+          "sma60": 22579.0,
+          "sma200": 21894.0,
+          "bb_lower": 23141.0
+        },
+        {
+          "date": "2026-05-19",
+          "close": 25950.0,
+          "sma60": 22804.0,
+          "sma200": 22001.0,
+          "bb_lower": 23407.0
+        },
+        {
+          "date": "2026-05-22",
+          "close": 26270.0,
+          "sma60": 23036.0,
+          "sma200": 22110.0,
+          "bb_lower": 23745.0
+        },
+        {
+          "date": "2026-05-28",
+          "close": 26120.0,
+          "sma60": 23269.0,
+          "sma200": 22214.0,
+          "bb_lower": 24115.0
+        },
+        {
+          "date": "2026-06-02",
+          "close": 26885.0,
+          "sma60": 23531.0,
+          "sma200": 22328.0,
+          "bb_lower": 24423.0
+        },
+        {
+          "date": "2026-06-08",
+          "close": 25520.0,
+          "sma60": 23740.0,
+          "sma200": 22432.0,
+          "bb_lower": 25109.0
+        },
+        {
+          "date": "2026-06-11",
+          "close": 24710.0,
+          "sma60": 23888.0,
+          "sma200": 22514.0,
+          "bb_lower": 24851.0
+        },
+        {
+          "date": "2026-06-16",
+          "close": 25215.0,
+          "sma60": 24043.0,
+          "sma200": 22592.0,
+          "bb_lower": 24493.0
+        },
+        {
+          "date": "2026-06-19",
+          "close": 25175.0,
+          "sma60": 24222.0,
+          "sma200": 22676.0,
+          "bb_lower": 24290.0
+        },
+        {
+          "date": "2026-06-24",
+          "close": 24640.0,
+          "sma60": 24394.0,
+          "sma200": 22758.0,
+          "bb_lower": 23994.0
+        },
+        {
+          "date": "2026-06-29",
+          "close": 24315.0,
+          "sma60": 24564.0,
+          "sma200": 22825.0,
+          "bb_lower": 23519.0
+        },
+        {
+          "date": "2026-07-02",
+          "close": 25190.0,
+          "sma60": 24745.0,
+          "sma200": 22905.0,
+          "bb_lower": 23838.0
+        },
+        {
+          "date": "2026-07-07",
+          "close": 24945.0,
+          "sma60": 24911.0,
+          "sma200": 22978.0,
+          "bb_lower": 24030.0
+        },
+        {
+          "date": "2026-07-10",
+          "close": 24890.0,
+          "sma60": 25040.0,
+          "sma200": 23043.0,
+          "bb_lower": 24020.0
+        },
+        {
+          "date": "2026-07-15",
+          "close": 25095.0,
+          "sma60": 25123.0,
+          "sma200": 23108.0,
+          "bb_lower": 24023.0
+        },
+        {
+          "date": "2026-07-21",
+          "close": 24660.0,
+          "sma60": 25169.0,
+          "sma200": 23168.0,
+          "bb_lower": 23986.0
+        },
+        {
+          "date": "2026-07-24",
+          "close": 23610.0,
+          "sma60": 25169.0,
+          "sma200": 23213.0,
+          "bb_lower": 23752.0
+        },
+        {
+          "date": "2026-07-29",
+          "close": 23310.0,
+          "sma60": 25122.0,
+          "sma200": 23251.0,
+          "bb_lower": 23398.0
+        },
+        {
+          "date": "2026-08-03",
+          "close": 24280.0,
+          "sma60": 25080.0,
+          "sma200": 23291.0,
+          "bb_lower": 23022.0
+        },
+        {
+          "date": "2026-08-06",
+          "close": 24960.0,
+          "sma60": 25075.0,
+          "sma200": 23345.0,
+          "bb_lower": 23006.0
+        },
+        {
+          "date": "2026-08-11",
+          "close": 25480.0,
+          "sma60": 25057.0,
+          "sma200": 23408.0,
+          "bb_lower": 22932.0
+        },
+        {
+          "date": "2026-08-14",
+          "close": 25270.0,
+          "sma60": 25020.0,
+          "sma200": 23461.0,
+          "bb_lower": 22930.0
+        },
+        {
+          "date": "2026-08-20",
+          "close": 24425.0,
+          "sma60": 24943.0,
+          "sma200": 23498.0,
+          "bb_lower": 22911.0
+        },
+        {
+          "date": "2026-08-25",
+          "close": 23965.0,
+          "sma60": 24836.0,
+          "sma200": 23512.0,
+          "bb_lower": 22914.0
+        },
+        {
+          "date": "2026-08-28",
+          "close": 24165.0,
+          "sma60": 24701.0,
+          "sma200": 23528.0,
+          "bb_lower": 23387.0
+        },
+        {
+          "date": "2026-09-02",
+          "close": 23945.0,
+          "sma60": 24603.0,
+          "sma200": 23547.0,
+          "bb_lower": 23400.0
+        },
+        {
+          "date": "2026-09-07",
+          "close": 23880.0,
+          "sma60": 24555.0,
+          "sma200": 23559.0,
+          "bb_lower": 23263.0
+        },
+        {
+          "date": "2026-09-10",
+          "close": 23475.0,
+          "sma60": 24491.0,
+          "sma200": 23571.0,
+          "bb_lower": 23257.0
+        },
+        {
+          "date": "2026-09-15",
+          "close": 23910.0,
+          "sma60": 24421.0,
+          "sma200": 23590.0,
+          "bb_lower": 23460.0
+        },
+        {
+          "date": "2026-09-18",
+          "close": 24765.0,
+          "sma60": 24394.0,
+          "sma200": 23615.0,
+          "bb_lower": 23394.0
+        },
+        {
+          "date": "2026-09-23",
+          "close": 24700.0,
+          "sma60": 24422.0,
+          "sma200": 23635.0,
+          "bb_lower": 23316.0
+        },
+        {
+          "date": "2026-09-30",
+          "close": 24160.0,
+          "sma60": 24389.0,
+          "sma200": 23648.0,
+          "bb_lower": 23321.0
+        },
+        {
+          "date": "2026-10-06",
+          "close": 24950.0,
+          "sma60": 24373.0,
+          "sma200": 23665.0,
+          "bb_lower": 23312.0
+        },
+        {
+          "date": "2026-10-12",
+          "close": 24775.0,
+          "sma60": 24378.0,
+          "sma200": 23685.0,
+          "bb_lower": 23348.0
+        },
+        {
+          "date": "2026-10-15",
+          "close": 24075.0,
+          "sma60": 24355.0,
+          "sma200": 23709.0,
+          "bb_lower": 23675.0
+        },
+        {
+          "date": "2026-10-20",
+          "close": 23885.0,
+          "sma60": 24311.0,
+          "sma200": 23727.0,
+          "bb_lower": 23766.0
+        },
+        {
+          "date": "2026-10-23",
+          "close": 23245.0,
+          "sma60": 24285.0,
+          "sma200": 23736.0,
+          "bb_lower": 23398.0
+        },
+        {
+          "date": "2026-10-28",
+          "close": 23900.0,
+          "sma60": 24279.0,
+          "sma200": 23746.0,
+          "bb_lower": 23024.0
+        },
+        {
+          "date": "2026-11-02",
+          "close": 22875.0,
+          "sma60": 24250.0,
+          "sma200": 23751.0,
+          "bb_lower": 22565.0
+        },
+        {
+          "date": "2026-11-05",
+          "close": 23240.0,
+          "sma60": 24135.0,
+          "sma200": 23751.0,
+          "bb_lower": 22170.0
+        },
+        {
+          "date": "2026-11-10",
+          "close": 23035.0,
+          "sma60": 24005.0,
+          "sma200": 23744.0,
+          "bb_lower": 22083.0
+        },
+        {
+          "date": "2026-11-13",
+          "close": 22725.0,
+          "sma60": 23881.0,
+          "sma200": 23740.0,
+          "bb_lower": 22076.0
+        },
+        {
+          "date": "2026-11-18",
+          "close": 22030.0,
+          "sma60": 23767.0,
+          "sma200": 23737.0,
+          "bb_lower": 21863.0
+        },
+        {
+          "date": "2026-11-23",
+          "close": 21290.0,
+          "sma60": 23656.0,
+          "sma200": 23724.0,
+          "bb_lower": 21347.0
+        },
+        {
+          "date": "2026-11-26",
+          "close": 21480.0,
+          "sma60": 23534.0,
+          "sma200": 23708.0,
+          "bb_lower": 21158.0
+        },
+        {
+          "date": "2026-12-01",
+          "close": 21845.0,
+          "sma60": 23418.0,
+          "sma200": 23696.0,
+          "bb_lower": 21031.0
+        },
+        {
+          "date": "2026-12-04",
+          "close": 21120.0,
+          "sma60": 23296.0,
+          "sma200": 23689.0,
+          "bb_lower": 20898.0
+        },
+        {
+          "date": "2026-12-09",
+          "close": 21000.0,
+          "sma60": 23159.0,
+          "sma200": 23672.0,
+          "bb_lower": 20632.0
+        },
+        {
+          "date": "2026-12-14",
+          "close": 20920.0,
+          "sma60": 23012.0,
+          "sma200": 23664.0,
+          "bb_lower": 20414.0
+        },
+        {
+          "date": "2026-12-17",
+          "close": 21110.0,
+          "sma60": 22847.0,
+          "sma200": 23659.0,
+          "bb_lower": 20415.0
+        },
+        {
+          "date": "2026-12-21",
+          "close": 22265.0,
+          "sma60": 22752.0,
+          "sma200": 23664.0,
+          "bb_lower": 20368.0
+        }
+      ]
+    },
+    {
+      "ticker": "466920",
+      "name": "SOL 조선TOP3플러스",
+      "category": "한국산업",
+      "asset_type": "KR_ETF",
+      "currency": "KRW",
+      "data_source": "FDR",
+      "f_score": null,
+      "f_score_max": null,
+      "f_score_exempt": true,
+      "passed_fundamental": true,
+      "stale": false,
+      "as_of_date": "2026-12-21",
+      "close": 19190.0,
+      "change_1d_pct": 0.21,
+      "high_52w": 42325.0,
+      "low_52w": 15940.0,
+      "pos_52w_pct": 12.3,
+      "mdd_52w_pct": -54.66,
+      "rsi_14": 56.0,
+      "macd": {
+        "macd": 39.263,
+        "signal": -182.03,
+        "histogram": 221.293,
+        "prev_histogram": 220.258,
+        "turning_up": true,
+        "state": "BULLISH",
+        "label": "MACD 상승 우세"
+      },
+      "bb_pct_b": 0.8,
+      "disparity_60_pct": -3.77,
+      "disparity_200_pct": -34.21,
+      "vol_20d_ann_pct": 47.39,
+      "vol_60d_ann_pct": 49.17,
+      "vol_20d_peak_60d_pct": 60.1,
+      "vol_state": "CALMING_AFTER_PULLBACK",
+      "forward_pe": null,
+      "trailing_pe": null,
+      "per_discount_pct": null,
+      "target_price": null,
+      "target_upside_pct": null,
+      "score_breakdown": {
+        "drawdown_oversold": 21.1,
+        "trend_valuation": 18.9,
+        "volatility_calming": 23.2
+      },
+      "score_reasons": {
+        "drawdown_oversold": "52주 고점 대비 -54.7%, RSI(14) 56.0, 볼린저 %B 0.80",
+        "trend_valuation": "200일선 이격 -34.2% · 60일선 이격 -3.8% · 52주 저~고점 내 위치 12%",
+        "volatility_calming": "변동성 고점 대비 진정 — 20일 연변동성 47.4% (60일 평균 49.2% · 60일 고점 60.1%)"
+      },
+      "summary_reason": "고점 대비 -54.7% · 200일선 이격 -34.2% 구간이며, 현재 '변동성 고점 대비 진정' 상태입니다.",
+      "total_score": 63.2,
+      "reason_tags": [
+        "52주 고점 대비 -54.7%",
+        "200일선 이격 -34.2%",
+        "변동성 고점 대비 진정"
+      ],
+      "chart_1y": [
+        {
+          "date": "2025-12-10",
+          "close": 34515.0,
+          "sma60": 34367.0,
+          "sma200": null,
+          "bb_lower": 31192.0
+        },
+        {
+          "date": "2025-12-15",
+          "close": 34050.0,
+          "sma60": 34432.0,
+          "sma200": null,
+          "bb_lower": 31503.0
+        },
+        {
+          "date": "2025-12-18",
+          "close": 31310.0,
+          "sma60": 34401.0,
+          "sma200": null,
+          "bb_lower": 31136.0
+        },
+        {
+          "date": "2025-12-23",
+          "close": 34100.0,
+          "sma60": 34458.0,
+          "sma200": null,
+          "bb_lower": 31047.0
+        },
+        {
+          "date": "2025-12-29",
+          "close": 32835.0,
+          "sma60": 34499.0,
+          "sma200": null,
+          "bb_lower": 31010.0
+        },
+        {
+          "date": "2026-01-05",
+          "close": 32500.0,
+          "sma60": 34492.0,
+          "sma200": null,
+          "bb_lower": 31131.0
+        },
+        {
+          "date": "2026-01-08",
+          "close": 35720.0,
+          "sma60": 34565.0,
+          "sma200": null,
+          "bb_lower": 31063.0
+        },
+        {
+          "date": "2026-01-13",
+          "close": 39600.0,
+          "sma60": 34863.0,
+          "sma200": null,
+          "bb_lower": 29505.0
+        },
+        {
+          "date": "2026-01-16",
+          "close": 38915.0,
+          "sma60": 35102.0,
+          "sma200": null,
+          "bb_lower": 29089.0
+        },
+        {
+          "date": "2026-01-21",
+          "close": 38920.0,
+          "sma60": 35238.0,
+          "sma200": null,
+          "bb_lower": 29698.0
+        },
+        {
+          "date": "2026-01-26",
+          "close": 38155.0,
+          "sma60": 35197.0,
+          "sma200": null,
+          "bb_lower": 30683.0
+        },
+        {
+          "date": "2026-01-29",
+          "close": 38020.0,
+          "sma60": 35131.0,
+          "sma200": null,
+          "bb_lower": 32580.0
+        },
+        {
+          "date": "2026-02-03",
+          "close": 37295.0,
+          "sma60": 35147.0,
+          "sma200": null,
+          "bb_lower": 34974.0
+        },
+        {
+          "date": "2026-02-06",
+          "close": 35160.0,
+          "sma60": 35202.0,
+          "sma200": null,
+          "bb_lower": 35374.0
+        },
+        {
+          "date": "2026-02-11",
+          "close": 35190.0,
+          "sma60": 35178.0,
+          "sma200": null,
+          "bb_lower": 34273.0
+        },
+        {
+          "date": "2026-02-19",
+          "close": 37275.0,
+          "sma60": 35202.0,
+          "sma200": null,
+          "bb_lower": 34000.0
+        },
+        {
+          "date": "2026-02-24",
+          "close": 38465.0,
+          "sma60": 35422.0,
+          "sma200": null,
+          "bb_lower": 34057.0
+        },
+        {
+          "date": "2026-02-27",
+          "close": 38335.0,
+          "sma60": 35665.0,
+          "sma200": null,
+          "bb_lower": 34061.0
+        },
+        {
+          "date": "2026-03-05",
+          "close": 35090.0,
+          "sma60": 35795.0,
+          "sma200": null,
+          "bb_lower": 32722.0
+        },
+        {
+          "date": "2026-03-10",
+          "close": 35835.0,
+          "sma60": 35944.0,
+          "sma200": null,
+          "bb_lower": 32606.0
+        },
+        {
+          "date": "2026-03-13",
+          "close": 37950.0,
+          "sma60": 36108.0,
+          "sma200": null,
+          "bb_lower": 32878.0
+        },
+        {
+          "date": "2026-03-18",
+          "close": 37330.0,
+          "sma60": 36250.0,
+          "sma200": null,
+          "bb_lower": 33396.0
+        },
+        {
+          "date": "2026-03-23",
+          "close": 33140.0,
+          "sma60": 36410.0,
+          "sma200": null,
+          "bb_lower": 32904.0
+        },
+        {
+          "date": "2026-03-26",
+          "close": 33940.0,
+          "sma60": 36450.0,
+          "sma200": null,
+          "bb_lower": 32206.0
+        },
+        {
+          "date": "2026-03-31",
+          "close": 31450.0,
+          "sma60": 36413.0,
+          "sma200": null,
+          "bb_lower": 30807.0
+        },
+        {
+          "date": "2026-04-03",
+          "close": 33905.0,
+          "sma60": 36444.0,
+          "sma200": null,
+          "bb_lower": 30604.0
+        },
+        {
+          "date": "2026-04-08",
+          "close": 34375.0,
+          "sma60": 36390.0,
+          "sma200": null,
+          "bb_lower": 30220.0
+        },
+        {
+          "date": "2026-04-13",
+          "close": 33525.0,
+          "sma60": 36158.0,
+          "sma200": 33145.0,
+          "bb_lower": 30625.0
+        },
+        {
+          "date": "2026-04-16",
+          "close": 35310.0,
+          "sma60": 35954.0,
+          "sma200": 33260.0,
+          "bb_lower": 31336.0
+        },
+        {
+          "date": "2026-04-21",
+          "close": 37940.0,
+          "sma60": 35804.0,
+          "sma200": 33413.0,
+          "bb_lower": 30853.0
+        },
+        {
+          "date": "2026-04-24",
+          "close": 42295.0,
+          "sma60": 35948.0,
+          "sma200": 33640.0,
+          "bb_lower": 28927.0
+        },
+        {
+          "date": "2026-04-29",
+          "close": 42170.0,
+          "sma60": 36152.0,
+          "sma200": 33907.0,
+          "bb_lower": 29273.0
+        },
+        {
+          "date": "2026-05-06",
+          "close": 40645.0,
+          "sma60": 36385.0,
+          "sma200": 34161.0,
+          "bb_lower": 30567.0
+        },
+        {
+          "date": "2026-05-11",
+          "close": 41600.0,
+          "sma60": 36626.0,
+          "sma200": 34409.0,
+          "bb_lower": 32317.0
+        },
+        {
+          "date": "2026-05-14",
+          "close": 39000.0,
+          "sma60": 36871.0,
+          "sma200": 34631.0,
+          "bb_lower": 34799.0
+        },
+        {
+          "date": "2026-05-19",
+          "close": 35630.0,
+          "sma60": 36903.0,
+          "sma200": 34783.0,
+          "bb_lower": 35726.0
+        },
+        {
+          "date": "2026-05-22",
+          "close": 38470.0,
+          "sma60": 36816.0,
+          "sma200": 34933.0,
+          "bb_lower": 35410.0
+        },
+        {
+          "date": "2026-05-28",
+          "close": 38425.0,
+          "sma60": 36904.0,
+          "sma200": 35105.0,
+          "bb_lower": 35364.0
+        },
+        {
+          "date": "2026-06-02",
+          "close": 36380.0,
+          "sma60": 37034.0,
+          "sma200": 35219.0,
+          "bb_lower": 34797.0
+        },
+        {
+          "date": "2026-06-08",
+          "close": 33300.0,
+          "sma60": 36998.0,
+          "sma200": 35286.0,
+          "bb_lower": 33485.0
+        },
+        {
+          "date": "2026-06-11",
+          "close": 33840.0,
+          "sma60": 36807.0,
+          "sma200": 35345.0,
+          "bb_lower": 32334.0
+        },
+        {
+          "date": "2026-06-16",
+          "close": 38790.0,
+          "sma60": 36827.0,
+          "sma200": 35455.0,
+          "bb_lower": 32386.0
+        },
+        {
+          "date": "2026-06-19",
+          "close": 37470.0,
+          "sma60": 36979.0,
+          "sma200": 35587.0,
+          "bb_lower": 32599.0
+        },
+        {
+          "date": "2026-06-24",
+          "close": 32840.0,
+          "sma60": 36959.0,
+          "sma200": 35633.0,
+          "bb_lower": 31563.0
+        },
+        {
+          "date": "2026-06-29",
+          "close": 32895.0,
+          "sma60": 36956.0,
+          "sma200": 35628.0,
+          "bb_lower": 30306.0
+        },
+        {
+          "date": "2026-07-02",
+          "close": 32110.0,
+          "sma60": 36921.0,
+          "sma200": 35615.0,
+          "bb_lower": 29409.0
+        },
+        {
+          "date": "2026-07-07",
+          "close": 30000.0,
+          "sma60": 36836.0,
+          "sma200": 35594.0,
+          "bb_lower": 28638.0
+        },
+        {
+          "date": "2026-07-10",
+          "close": 28350.0,
+          "sma60": 36538.0,
+          "sma200": 35519.0,
+          "bb_lower": 25998.0
+        },
+        {
+          "date": "2026-07-15",
+          "close": 27595.0,
+          "sma60": 36171.0,
+          "sma200": 35436.0,
+          "bb_lower": 25009.0
+        },
+        {
+          "date": "2026-07-21",
+          "close": 26980.0,
+          "sma60": 35711.0,
+          "sma200": 35361.0,
+          "bb_lower": 25130.0
+        },
+        {
+          "date": "2026-07-24",
+          "close": 29240.0,
+          "sma60": 35103.0,
+          "sma200": 35315.0,
+          "bb_lower": 25007.0
+        },
+        {
+          "date": "2026-07-29",
+          "close": 25445.0,
+          "sma60": 34363.0,
+          "sma200": 35249.0,
+          "bb_lower": 24439.0
+        },
+        {
+          "date": "2026-08-03",
+          "close": 27365.0,
+          "sma60": 33664.0,
+          "sma200": 35163.0,
+          "bb_lower": 24779.0
+        },
+        {
+          "date": "2026-08-06",
+          "close": 29450.0,
+          "sma60": 33061.0,
+          "sma200": 35112.0,
+          "bb_lower": 25481.0
+        },
+        {
+          "date": "2026-08-11",
+          "close": 29400.0,
+          "sma60": 32548.0,
+          "sma200": 35065.0,
+          "bb_lower": 25409.0
+        },
+        {
+          "date": "2026-08-14",
+          "close": 30150.0,
+          "sma60": 32197.0,
+          "sma200": 34980.0,
+          "bb_lower": 25680.0
+        },
+        {
+          "date": "2026-08-20",
+          "close": 28295.0,
+          "sma60": 31764.0,
+          "sma200": 34839.0,
+          "bb_lower": 26093.0
+        },
+        {
+          "date": "2026-08-25",
+          "close": 27855.0,
+          "sma60": 31129.0,
+          "sma200": 34665.0,
+          "bb_lower": 25720.0
+        },
+        {
+          "date": "2026-08-28",
+          "close": 28165.0,
+          "sma60": 30679.0,
+          "sma200": 34504.0,
+          "bb_lower": 26711.0
+        },
+        {
+          "date": "2026-09-02",
+          "close": 26230.0,
+          "sma60": 30298.0,
+          "sma200": 34386.0,
+          "bb_lower": 26383.0
+        },
+        {
+          "date": "2026-09-07",
+          "close": 27820.0,
+          "sma60": 29983.0,
+          "sma200": 34270.0,
+          "bb_lower": 26178.0
+        },
+        {
+          "date": "2026-09-10",
+          "close": 27820.0,
+          "sma60": 29500.0,
+          "sma200": 34147.0,
+          "bb_lower": 26360.0
+        },
+        {
+          "date": "2026-09-15",
+          "close": 27360.0,
+          "sma60": 28998.0,
+          "sma200": 34042.0,
+          "bb_lower": 26648.0
+        },
+        {
+          "date": "2026-09-18",
+          "close": 27710.0,
+          "sma60": 28694.0,
+          "sma200": 33949.0,
+          "bb_lower": 26576.0
+        },
+        {
+          "date": "2026-09-23",
+          "close": 26690.0,
+          "sma60": 28445.0,
+          "sma200": 33857.0,
+          "bb_lower": 26387.0
+        },
+        {
+          "date": "2026-09-30",
+          "close": 26260.0,
+          "sma60": 28147.0,
+          "sma200": 33770.0,
+          "bb_lower": 25840.0
+        },
+        {
+          "date": "2026-10-06",
+          "close": 25725.0,
+          "sma60": 27858.0,
+          "sma200": 33663.0,
+          "bb_lower": 25431.0
+        },
+        {
+          "date": "2026-10-12",
+          "close": 22800.0,
+          "sma60": 27657.0,
+          "sma200": 33502.0,
+          "bb_lower": 23621.0
+        },
+        {
+          "date": "2026-10-15",
+          "close": 22020.0,
+          "sma60": 27430.0,
+          "sma200": 33337.0,
+          "bb_lower": 22029.0
+        },
+        {
+          "date": "2026-10-20",
+          "close": 20660.0,
+          "sma60": 27144.0,
+          "sma200": 33181.0,
+          "bb_lower": 20531.0
+        },
+        {
+          "date": "2026-10-23",
+          "close": 19860.0,
+          "sma60": 26714.0,
+          "sma200": 32988.0,
+          "bb_lower": 19078.0
+        },
+        {
+          "date": "2026-10-28",
+          "close": 19135.0,
+          "sma60": 26306.0,
+          "sma200": 32787.0,
+          "bb_lower": 17648.0
+        },
+        {
+          "date": "2026-11-02",
+          "close": 19605.0,
+          "sma60": 25876.0,
+          "sma200": 32576.0,
+          "bb_lower": 16782.0
+        },
+        {
+          "date": "2026-11-05",
+          "close": 18770.0,
+          "sma60": 25382.0,
+          "sma200": 32328.0,
+          "bb_lower": 17089.0
+        },
+        {
+          "date": "2026-11-10",
+          "close": 18305.0,
+          "sma60": 24783.0,
+          "sma200": 32017.0,
+          "bb_lower": 16603.0
+        },
+        {
+          "date": "2026-11-13",
+          "close": 18390.0,
+          "sma60": 24220.0,
+          "sma200": 31699.0,
+          "bb_lower": 16829.0
+        },
+        {
+          "date": "2026-11-18",
+          "close": 17395.0,
+          "sma60": 23682.0,
+          "sma200": 31381.0,
+          "bb_lower": 16967.0
+        },
+        {
+          "date": "2026-11-23",
+          "close": 15940.0,
+          "sma60": 23152.0,
+          "sma200": 31058.0,
+          "bb_lower": 16307.0
+        },
+        {
+          "date": "2026-11-26",
+          "close": 16155.0,
+          "sma60": 22564.0,
+          "sma200": 30738.0,
+          "bb_lower": 15682.0
+        },
+        {
+          "date": "2026-12-01",
+          "close": 18105.0,
+          "sma60": 22073.0,
+          "sma200": 30449.0,
+          "bb_lower": 15791.0
+        },
+        {
+          "date": "2026-12-04",
+          "close": 17930.0,
+          "sma60": 21614.0,
+          "sma200": 30192.0,
+          "bb_lower": 15880.0
+        },
+        {
+          "date": "2026-12-09",
+          "close": 18580.0,
+          "sma60": 21142.0,
+          "sma200": 29940.0,
+          "bb_lower": 15869.0
+        },
+        {
+          "date": "2026-12-14",
+          "close": 18765.0,
+          "sma60": 20658.0,
+          "sma200": 29662.0,
+          "bb_lower": 15836.0
+        },
+        {
+          "date": "2026-12-17",
+          "close": 18470.0,
+          "sma60": 20210.0,
+          "sma200": 29359.0,
+          "bb_lower": 15898.0
+        },
+        {
+          "date": "2026-12-21",
+          "close": 19190.0,
+          "sma60": 19941.0,
+          "sma200": 29169.0,
+          "bb_lower": 16347.0
         }
       ]
     },
@@ -9439,1318 +10784,6 @@
       ]
     },
     {
-      "ticker": "466920",
-      "name": "SOL 조선TOP3플러스",
-      "category": "한국산업",
-      "asset_type": "KR_ETF",
-      "currency": "KRW",
-      "data_source": "FDR",
-      "f_score": null,
-      "f_score_max": null,
-      "f_score_exempt": true,
-      "passed_fundamental": true,
-      "stale": false,
-      "as_of_date": "2026-12-21",
-      "close": 19275.0,
-      "change_1d_pct": 0.65,
-      "high_52w": 42325.0,
-      "low_52w": 15940.0,
-      "pos_52w_pct": 12.6,
-      "mdd_52w_pct": -54.46,
-      "rsi_14": 56.7,
-      "macd": {
-        "macd": 46.043,
-        "signal": -180.674,
-        "histogram": 226.717,
-        "prev_histogram": 220.258,
-        "turning_up": true,
-        "state": "BULLISH",
-        "label": "MACD 상승 우세"
-      },
-      "bb_pct_b": 0.82,
-      "disparity_60_pct": -3.35,
-      "disparity_200_pct": -33.92,
-      "vol_20d_ann_pct": 47.32,
-      "vol_60d_ann_pct": 49.2,
-      "vol_20d_peak_60d_pct": 60.1,
-      "vol_state": "CALMING_AFTER_PULLBACK",
-      "forward_pe": null,
-      "trailing_pe": null,
-      "per_discount_pct": null,
-      "target_price": null,
-      "target_upside_pct": null,
-      "score_breakdown": {
-        "drawdown_oversold": 20.8,
-        "trend_valuation": 18.7,
-        "volatility_calming": 23.3
-      },
-      "score_reasons": {
-        "drawdown_oversold": "52주 고점 대비 -54.5%, RSI(14) 56.7, 볼린저 %B 0.82",
-        "trend_valuation": "200일선 이격 -33.9% · 60일선 이격 -3.3% · 52주 저~고점 내 위치 13%",
-        "volatility_calming": "변동성 고점 대비 진정 — 20일 연변동성 47.3% (60일 평균 49.2% · 60일 고점 60.1%)"
-      },
-      "summary_reason": "고점 대비 -54.5% · 200일선 이격 -33.9% 구간이며, 현재 '변동성 고점 대비 진정' 상태입니다.",
-      "total_score": 62.8,
-      "reason_tags": [
-        "52주 고점 대비 -54.5%",
-        "200일선 이격 -33.9%",
-        "변동성 고점 대비 진정"
-      ],
-      "chart_1y": [
-        {
-          "date": "2025-12-10",
-          "close": 34515.0,
-          "sma60": 34367.0,
-          "sma200": null,
-          "bb_lower": 31192.0
-        },
-        {
-          "date": "2025-12-15",
-          "close": 34050.0,
-          "sma60": 34432.0,
-          "sma200": null,
-          "bb_lower": 31503.0
-        },
-        {
-          "date": "2025-12-18",
-          "close": 31310.0,
-          "sma60": 34401.0,
-          "sma200": null,
-          "bb_lower": 31136.0
-        },
-        {
-          "date": "2025-12-23",
-          "close": 34100.0,
-          "sma60": 34458.0,
-          "sma200": null,
-          "bb_lower": 31047.0
-        },
-        {
-          "date": "2025-12-29",
-          "close": 32835.0,
-          "sma60": 34499.0,
-          "sma200": null,
-          "bb_lower": 31010.0
-        },
-        {
-          "date": "2026-01-05",
-          "close": 32500.0,
-          "sma60": 34492.0,
-          "sma200": null,
-          "bb_lower": 31131.0
-        },
-        {
-          "date": "2026-01-08",
-          "close": 35720.0,
-          "sma60": 34565.0,
-          "sma200": null,
-          "bb_lower": 31063.0
-        },
-        {
-          "date": "2026-01-13",
-          "close": 39600.0,
-          "sma60": 34863.0,
-          "sma200": null,
-          "bb_lower": 29505.0
-        },
-        {
-          "date": "2026-01-16",
-          "close": 38915.0,
-          "sma60": 35102.0,
-          "sma200": null,
-          "bb_lower": 29089.0
-        },
-        {
-          "date": "2026-01-21",
-          "close": 38920.0,
-          "sma60": 35238.0,
-          "sma200": null,
-          "bb_lower": 29698.0
-        },
-        {
-          "date": "2026-01-26",
-          "close": 38155.0,
-          "sma60": 35197.0,
-          "sma200": null,
-          "bb_lower": 30683.0
-        },
-        {
-          "date": "2026-01-29",
-          "close": 38020.0,
-          "sma60": 35131.0,
-          "sma200": null,
-          "bb_lower": 32580.0
-        },
-        {
-          "date": "2026-02-03",
-          "close": 37295.0,
-          "sma60": 35147.0,
-          "sma200": null,
-          "bb_lower": 34974.0
-        },
-        {
-          "date": "2026-02-06",
-          "close": 35160.0,
-          "sma60": 35202.0,
-          "sma200": null,
-          "bb_lower": 35374.0
-        },
-        {
-          "date": "2026-02-11",
-          "close": 35190.0,
-          "sma60": 35178.0,
-          "sma200": null,
-          "bb_lower": 34273.0
-        },
-        {
-          "date": "2026-02-19",
-          "close": 37275.0,
-          "sma60": 35202.0,
-          "sma200": null,
-          "bb_lower": 34000.0
-        },
-        {
-          "date": "2026-02-24",
-          "close": 38465.0,
-          "sma60": 35422.0,
-          "sma200": null,
-          "bb_lower": 34057.0
-        },
-        {
-          "date": "2026-02-27",
-          "close": 38335.0,
-          "sma60": 35665.0,
-          "sma200": null,
-          "bb_lower": 34061.0
-        },
-        {
-          "date": "2026-03-05",
-          "close": 35090.0,
-          "sma60": 35795.0,
-          "sma200": null,
-          "bb_lower": 32722.0
-        },
-        {
-          "date": "2026-03-10",
-          "close": 35835.0,
-          "sma60": 35944.0,
-          "sma200": null,
-          "bb_lower": 32606.0
-        },
-        {
-          "date": "2026-03-13",
-          "close": 37950.0,
-          "sma60": 36108.0,
-          "sma200": null,
-          "bb_lower": 32878.0
-        },
-        {
-          "date": "2026-03-18",
-          "close": 37330.0,
-          "sma60": 36250.0,
-          "sma200": null,
-          "bb_lower": 33396.0
-        },
-        {
-          "date": "2026-03-23",
-          "close": 33140.0,
-          "sma60": 36410.0,
-          "sma200": null,
-          "bb_lower": 32904.0
-        },
-        {
-          "date": "2026-03-26",
-          "close": 33940.0,
-          "sma60": 36450.0,
-          "sma200": null,
-          "bb_lower": 32206.0
-        },
-        {
-          "date": "2026-03-31",
-          "close": 31450.0,
-          "sma60": 36413.0,
-          "sma200": null,
-          "bb_lower": 30807.0
-        },
-        {
-          "date": "2026-04-03",
-          "close": 33905.0,
-          "sma60": 36444.0,
-          "sma200": null,
-          "bb_lower": 30604.0
-        },
-        {
-          "date": "2026-04-08",
-          "close": 34375.0,
-          "sma60": 36390.0,
-          "sma200": null,
-          "bb_lower": 30220.0
-        },
-        {
-          "date": "2026-04-13",
-          "close": 33525.0,
-          "sma60": 36158.0,
-          "sma200": 33145.0,
-          "bb_lower": 30625.0
-        },
-        {
-          "date": "2026-04-16",
-          "close": 35310.0,
-          "sma60": 35954.0,
-          "sma200": 33260.0,
-          "bb_lower": 31336.0
-        },
-        {
-          "date": "2026-04-21",
-          "close": 37940.0,
-          "sma60": 35804.0,
-          "sma200": 33413.0,
-          "bb_lower": 30853.0
-        },
-        {
-          "date": "2026-04-24",
-          "close": 42295.0,
-          "sma60": 35948.0,
-          "sma200": 33640.0,
-          "bb_lower": 28927.0
-        },
-        {
-          "date": "2026-04-29",
-          "close": 42170.0,
-          "sma60": 36152.0,
-          "sma200": 33907.0,
-          "bb_lower": 29273.0
-        },
-        {
-          "date": "2026-05-06",
-          "close": 40645.0,
-          "sma60": 36385.0,
-          "sma200": 34161.0,
-          "bb_lower": 30567.0
-        },
-        {
-          "date": "2026-05-11",
-          "close": 41600.0,
-          "sma60": 36626.0,
-          "sma200": 34409.0,
-          "bb_lower": 32317.0
-        },
-        {
-          "date": "2026-05-14",
-          "close": 39000.0,
-          "sma60": 36871.0,
-          "sma200": 34631.0,
-          "bb_lower": 34799.0
-        },
-        {
-          "date": "2026-05-19",
-          "close": 35630.0,
-          "sma60": 36903.0,
-          "sma200": 34783.0,
-          "bb_lower": 35726.0
-        },
-        {
-          "date": "2026-05-22",
-          "close": 38470.0,
-          "sma60": 36816.0,
-          "sma200": 34933.0,
-          "bb_lower": 35410.0
-        },
-        {
-          "date": "2026-05-28",
-          "close": 38425.0,
-          "sma60": 36904.0,
-          "sma200": 35105.0,
-          "bb_lower": 35364.0
-        },
-        {
-          "date": "2026-06-02",
-          "close": 36380.0,
-          "sma60": 37034.0,
-          "sma200": 35219.0,
-          "bb_lower": 34797.0
-        },
-        {
-          "date": "2026-06-08",
-          "close": 33300.0,
-          "sma60": 36998.0,
-          "sma200": 35286.0,
-          "bb_lower": 33485.0
-        },
-        {
-          "date": "2026-06-11",
-          "close": 33840.0,
-          "sma60": 36807.0,
-          "sma200": 35345.0,
-          "bb_lower": 32334.0
-        },
-        {
-          "date": "2026-06-16",
-          "close": 38790.0,
-          "sma60": 36827.0,
-          "sma200": 35455.0,
-          "bb_lower": 32386.0
-        },
-        {
-          "date": "2026-06-19",
-          "close": 37470.0,
-          "sma60": 36979.0,
-          "sma200": 35587.0,
-          "bb_lower": 32599.0
-        },
-        {
-          "date": "2026-06-24",
-          "close": 32840.0,
-          "sma60": 36959.0,
-          "sma200": 35633.0,
-          "bb_lower": 31563.0
-        },
-        {
-          "date": "2026-06-29",
-          "close": 32895.0,
-          "sma60": 36956.0,
-          "sma200": 35628.0,
-          "bb_lower": 30306.0
-        },
-        {
-          "date": "2026-07-02",
-          "close": 32110.0,
-          "sma60": 36921.0,
-          "sma200": 35615.0,
-          "bb_lower": 29409.0
-        },
-        {
-          "date": "2026-07-07",
-          "close": 30000.0,
-          "sma60": 36836.0,
-          "sma200": 35594.0,
-          "bb_lower": 28638.0
-        },
-        {
-          "date": "2026-07-10",
-          "close": 28350.0,
-          "sma60": 36538.0,
-          "sma200": 35519.0,
-          "bb_lower": 25998.0
-        },
-        {
-          "date": "2026-07-15",
-          "close": 27595.0,
-          "sma60": 36171.0,
-          "sma200": 35436.0,
-          "bb_lower": 25009.0
-        },
-        {
-          "date": "2026-07-21",
-          "close": 26980.0,
-          "sma60": 35711.0,
-          "sma200": 35361.0,
-          "bb_lower": 25130.0
-        },
-        {
-          "date": "2026-07-24",
-          "close": 29240.0,
-          "sma60": 35103.0,
-          "sma200": 35315.0,
-          "bb_lower": 25007.0
-        },
-        {
-          "date": "2026-07-29",
-          "close": 25445.0,
-          "sma60": 34363.0,
-          "sma200": 35249.0,
-          "bb_lower": 24439.0
-        },
-        {
-          "date": "2026-08-03",
-          "close": 27365.0,
-          "sma60": 33664.0,
-          "sma200": 35163.0,
-          "bb_lower": 24779.0
-        },
-        {
-          "date": "2026-08-06",
-          "close": 29450.0,
-          "sma60": 33061.0,
-          "sma200": 35112.0,
-          "bb_lower": 25481.0
-        },
-        {
-          "date": "2026-08-11",
-          "close": 29400.0,
-          "sma60": 32548.0,
-          "sma200": 35065.0,
-          "bb_lower": 25409.0
-        },
-        {
-          "date": "2026-08-14",
-          "close": 30150.0,
-          "sma60": 32197.0,
-          "sma200": 34980.0,
-          "bb_lower": 25680.0
-        },
-        {
-          "date": "2026-08-20",
-          "close": 28295.0,
-          "sma60": 31764.0,
-          "sma200": 34839.0,
-          "bb_lower": 26093.0
-        },
-        {
-          "date": "2026-08-25",
-          "close": 27855.0,
-          "sma60": 31129.0,
-          "sma200": 34665.0,
-          "bb_lower": 25720.0
-        },
-        {
-          "date": "2026-08-28",
-          "close": 28165.0,
-          "sma60": 30679.0,
-          "sma200": 34504.0,
-          "bb_lower": 26711.0
-        },
-        {
-          "date": "2026-09-02",
-          "close": 26230.0,
-          "sma60": 30298.0,
-          "sma200": 34386.0,
-          "bb_lower": 26383.0
-        },
-        {
-          "date": "2026-09-07",
-          "close": 27820.0,
-          "sma60": 29983.0,
-          "sma200": 34270.0,
-          "bb_lower": 26178.0
-        },
-        {
-          "date": "2026-09-10",
-          "close": 27820.0,
-          "sma60": 29500.0,
-          "sma200": 34147.0,
-          "bb_lower": 26360.0
-        },
-        {
-          "date": "2026-09-15",
-          "close": 27360.0,
-          "sma60": 28998.0,
-          "sma200": 34042.0,
-          "bb_lower": 26648.0
-        },
-        {
-          "date": "2026-09-18",
-          "close": 27710.0,
-          "sma60": 28694.0,
-          "sma200": 33949.0,
-          "bb_lower": 26576.0
-        },
-        {
-          "date": "2026-09-23",
-          "close": 26690.0,
-          "sma60": 28445.0,
-          "sma200": 33857.0,
-          "bb_lower": 26387.0
-        },
-        {
-          "date": "2026-09-30",
-          "close": 26260.0,
-          "sma60": 28147.0,
-          "sma200": 33770.0,
-          "bb_lower": 25840.0
-        },
-        {
-          "date": "2026-10-06",
-          "close": 25725.0,
-          "sma60": 27858.0,
-          "sma200": 33663.0,
-          "bb_lower": 25431.0
-        },
-        {
-          "date": "2026-10-12",
-          "close": 22800.0,
-          "sma60": 27657.0,
-          "sma200": 33502.0,
-          "bb_lower": 23621.0
-        },
-        {
-          "date": "2026-10-15",
-          "close": 22020.0,
-          "sma60": 27430.0,
-          "sma200": 33337.0,
-          "bb_lower": 22029.0
-        },
-        {
-          "date": "2026-10-20",
-          "close": 20660.0,
-          "sma60": 27144.0,
-          "sma200": 33181.0,
-          "bb_lower": 20531.0
-        },
-        {
-          "date": "2026-10-23",
-          "close": 19860.0,
-          "sma60": 26714.0,
-          "sma200": 32988.0,
-          "bb_lower": 19078.0
-        },
-        {
-          "date": "2026-10-28",
-          "close": 19135.0,
-          "sma60": 26306.0,
-          "sma200": 32787.0,
-          "bb_lower": 17648.0
-        },
-        {
-          "date": "2026-11-02",
-          "close": 19605.0,
-          "sma60": 25876.0,
-          "sma200": 32576.0,
-          "bb_lower": 16782.0
-        },
-        {
-          "date": "2026-11-05",
-          "close": 18770.0,
-          "sma60": 25382.0,
-          "sma200": 32328.0,
-          "bb_lower": 17089.0
-        },
-        {
-          "date": "2026-11-10",
-          "close": 18305.0,
-          "sma60": 24783.0,
-          "sma200": 32017.0,
-          "bb_lower": 16603.0
-        },
-        {
-          "date": "2026-11-13",
-          "close": 18390.0,
-          "sma60": 24220.0,
-          "sma200": 31699.0,
-          "bb_lower": 16829.0
-        },
-        {
-          "date": "2026-11-18",
-          "close": 17395.0,
-          "sma60": 23682.0,
-          "sma200": 31381.0,
-          "bb_lower": 16967.0
-        },
-        {
-          "date": "2026-11-23",
-          "close": 15940.0,
-          "sma60": 23152.0,
-          "sma200": 31058.0,
-          "bb_lower": 16307.0
-        },
-        {
-          "date": "2026-11-26",
-          "close": 16155.0,
-          "sma60": 22564.0,
-          "sma200": 30738.0,
-          "bb_lower": 15682.0
-        },
-        {
-          "date": "2026-12-01",
-          "close": 18105.0,
-          "sma60": 22073.0,
-          "sma200": 30449.0,
-          "bb_lower": 15791.0
-        },
-        {
-          "date": "2026-12-04",
-          "close": 17930.0,
-          "sma60": 21614.0,
-          "sma200": 30192.0,
-          "bb_lower": 15880.0
-        },
-        {
-          "date": "2026-12-09",
-          "close": 18580.0,
-          "sma60": 21142.0,
-          "sma200": 29940.0,
-          "bb_lower": 15869.0
-        },
-        {
-          "date": "2026-12-14",
-          "close": 18765.0,
-          "sma60": 20658.0,
-          "sma200": 29662.0,
-          "bb_lower": 15836.0
-        },
-        {
-          "date": "2026-12-17",
-          "close": 18470.0,
-          "sma60": 20210.0,
-          "sma200": 29359.0,
-          "bb_lower": 15898.0
-        },
-        {
-          "date": "2026-12-21",
-          "close": 19275.0,
-          "sma60": 19942.0,
-          "sma200": 29169.0,
-          "bb_lower": 16340.0
-        }
-      ]
-    },
-    {
-      "ticker": "465580",
-      "name": "ACE 미국빅테크TOP7 Plus",
-      "category": "미국테크",
-      "asset_type": "KR_ETF",
-      "currency": "KRW",
-      "data_source": "FDR",
-      "f_score": null,
-      "f_score_max": null,
-      "f_score_exempt": true,
-      "passed_fundamental": true,
-      "stale": false,
-      "as_of_date": "2026-12-21",
-      "close": 22305.0,
-      "change_1d_pct": 3.82,
-      "high_52w": 26885.0,
-      "low_52w": 20460.0,
-      "pos_52w_pct": 28.7,
-      "mdd_52w_pct": -17.04,
-      "rsi_14": 57.7,
-      "macd": {
-        "macd": -268.881,
-        "signal": -429.785,
-        "histogram": 160.904,
-        "prev_histogram": 82.397,
-        "turning_up": true,
-        "state": "BULLISH",
-        "label": "MACD 상승 우세"
-      },
-      "bb_pct_b": 0.98,
-      "disparity_60_pct": -1.97,
-      "disparity_200_pct": -5.74,
-      "vol_20d_ann_pct": 30.76,
-      "vol_60d_ann_pct": 28.57,
-      "vol_20d_peak_60d_pct": 35.73,
-      "vol_state": "CALMING_AFTER_PULLBACK",
-      "forward_pe": null,
-      "trailing_pe": null,
-      "per_discount_pct": null,
-      "target_price": null,
-      "target_upside_pct": null,
-      "score_breakdown": {
-        "drawdown_oversold": 14.8,
-        "trend_valuation": 26.1,
-        "volatility_calming": 21.8
-      },
-      "score_reasons": {
-        "drawdown_oversold": "52주 고점 대비 -17.0%, RSI(14) 57.7, 볼린저 %B 0.98",
-        "trend_valuation": "200일선 이격 -5.7% · 60일선 이격 -2.0% · 52주 저~고점 내 위치 29%",
-        "volatility_calming": "변동성 고점 대비 진정 — 20일 연변동성 30.8% (60일 평균 28.6% · 60일 고점 35.7%)"
-      },
-      "summary_reason": "고점 대비 -17.0% · 200일선 이격 -5.7% 구간이며, 현재 '변동성 고점 대비 진정' 상태입니다.",
-      "total_score": 62.7,
-      "reason_tags": [
-        "52주 고점 대비 -17.0%",
-        "200일선 이격 -5.7%",
-        "변동성 고점 대비 진정"
-      ],
-      "chart_1y": [
-        {
-          "date": "2025-12-10",
-          "close": 23583.0,
-          "sma60": 22191.0,
-          "sma200": null,
-          "bb_lower": 22088.0
-        },
-        {
-          "date": "2025-12-15",
-          "close": 22914.0,
-          "sma60": 22325.0,
-          "sma200": null,
-          "bb_lower": 22185.0
-        },
-        {
-          "date": "2025-12-18",
-          "close": 22435.0,
-          "sma60": 22414.0,
-          "sma200": null,
-          "bb_lower": 22288.0
-        },
-        {
-          "date": "2025-12-23",
-          "close": 23149.0,
-          "sma60": 22511.0,
-          "sma200": null,
-          "bb_lower": 22529.0
-        },
-        {
-          "date": "2025-12-29",
-          "close": 22665.0,
-          "sma60": 22602.0,
-          "sma200": null,
-          "bb_lower": 22407.0
-        },
-        {
-          "date": "2026-01-05",
-          "close": 22600.0,
-          "sma60": 22689.0,
-          "sma200": null,
-          "bb_lower": 22280.0
-        },
-        {
-          "date": "2026-01-08",
-          "close": 22715.0,
-          "sma60": 22757.0,
-          "sma200": null,
-          "bb_lower": 22237.0
-        },
-        {
-          "date": "2026-01-13",
-          "close": 23370.0,
-          "sma60": 22847.0,
-          "sma200": null,
-          "bb_lower": 22328.0
-        },
-        {
-          "date": "2026-01-16",
-          "close": 23095.0,
-          "sma60": 22934.0,
-          "sma200": null,
-          "bb_lower": 22401.0
-        },
-        {
-          "date": "2026-01-21",
-          "close": 22305.0,
-          "sma60": 22973.0,
-          "sma200": null,
-          "bb_lower": 22334.0
-        },
-        {
-          "date": "2026-01-26",
-          "close": 22280.0,
-          "sma60": 22959.0,
-          "sma200": null,
-          "bb_lower": 22182.0
-        },
-        {
-          "date": "2026-01-29",
-          "close": 22690.0,
-          "sma60": 22938.0,
-          "sma200": null,
-          "bb_lower": 22182.0
-        },
-        {
-          "date": "2026-02-03",
-          "close": 22935.0,
-          "sma60": 22925.0,
-          "sma200": null,
-          "bb_lower": 22138.0
-        },
-        {
-          "date": "2026-02-06",
-          "close": 21695.0,
-          "sma60": 22884.0,
-          "sma200": null,
-          "bb_lower": 21881.0
-        },
-        {
-          "date": "2026-02-11",
-          "close": 22085.0,
-          "sma60": 22841.0,
-          "sma200": null,
-          "bb_lower": 21842.0
-        },
-        {
-          "date": "2026-02-19",
-          "close": 21370.0,
-          "sma60": 22791.0,
-          "sma200": null,
-          "bb_lower": 21355.0
-        },
-        {
-          "date": "2026-02-24",
-          "close": 21380.0,
-          "sma60": 22732.0,
-          "sma200": null,
-          "bb_lower": 21004.0
-        },
-        {
-          "date": "2026-02-27",
-          "close": 21365.0,
-          "sma60": 22637.0,
-          "sma200": null,
-          "bb_lower": 20798.0
-        },
-        {
-          "date": "2026-03-05",
-          "close": 21835.0,
-          "sma60": 22544.0,
-          "sma200": null,
-          "bb_lower": 20754.0
-        },
-        {
-          "date": "2026-03-10",
-          "close": 21980.0,
-          "sma60": 22465.0,
-          "sma200": null,
-          "bb_lower": 20921.0
-        },
-        {
-          "date": "2026-03-13",
-          "close": 22045.0,
-          "sma60": 22387.0,
-          "sma200": null,
-          "bb_lower": 20966.0
-        },
-        {
-          "date": "2026-03-18",
-          "close": 22000.0,
-          "sma60": 22319.0,
-          "sma200": null,
-          "bb_lower": 21013.0
-        },
-        {
-          "date": "2026-03-23",
-          "close": 21245.0,
-          "sma60": 22266.0,
-          "sma200": null,
-          "bb_lower": 21083.0
-        },
-        {
-          "date": "2026-03-26",
-          "close": 21415.0,
-          "sma60": 22184.0,
-          "sma200": null,
-          "bb_lower": 21110.0
-        },
-        {
-          "date": "2026-03-31",
-          "close": 20735.0,
-          "sma60": 22081.0,
-          "sma200": null,
-          "bb_lower": 20706.0
-        },
-        {
-          "date": "2026-04-03",
-          "close": 21355.0,
-          "sma60": 22010.0,
-          "sma200": null,
-          "bb_lower": 20648.0
-        },
-        {
-          "date": "2026-04-08",
-          "close": 21975.0,
-          "sma60": 21956.0,
-          "sma200": null,
-          "bb_lower": 20644.0
-        },
-        {
-          "date": "2026-04-13",
-          "close": 22415.0,
-          "sma60": 21911.0,
-          "sma200": 21198.0,
-          "bb_lower": 20568.0
-        },
-        {
-          "date": "2026-04-16",
-          "close": 23860.0,
-          "sma60": 21920.0,
-          "sma200": 21289.0,
-          "bb_lower": 20069.0
-        },
-        {
-          "date": "2026-04-21",
-          "close": 23975.0,
-          "sma60": 21988.0,
-          "sma200": 21386.0,
-          "bb_lower": 19839.0
-        },
-        {
-          "date": "2026-04-24",
-          "close": 24200.0,
-          "sma60": 22075.0,
-          "sma200": 21483.0,
-          "bb_lower": 19969.0
-        },
-        {
-          "date": "2026-04-29",
-          "close": 24540.0,
-          "sma60": 22163.0,
-          "sma200": 21584.0,
-          "bb_lower": 20648.0
-        },
-        {
-          "date": "2026-05-06",
-          "close": 24390.0,
-          "sma60": 22256.0,
-          "sma200": 21682.0,
-          "bb_lower": 21500.0
-        },
-        {
-          "date": "2026-05-11",
-          "close": 25355.0,
-          "sma60": 22402.0,
-          "sma200": 21787.0,
-          "bb_lower": 22412.0
-        },
-        {
-          "date": "2026-05-14",
-          "close": 26055.0,
-          "sma60": 22579.0,
-          "sma200": 21894.0,
-          "bb_lower": 23141.0
-        },
-        {
-          "date": "2026-05-19",
-          "close": 25950.0,
-          "sma60": 22804.0,
-          "sma200": 22001.0,
-          "bb_lower": 23407.0
-        },
-        {
-          "date": "2026-05-22",
-          "close": 26270.0,
-          "sma60": 23036.0,
-          "sma200": 22110.0,
-          "bb_lower": 23745.0
-        },
-        {
-          "date": "2026-05-28",
-          "close": 26120.0,
-          "sma60": 23269.0,
-          "sma200": 22214.0,
-          "bb_lower": 24115.0
-        },
-        {
-          "date": "2026-06-02",
-          "close": 26885.0,
-          "sma60": 23531.0,
-          "sma200": 22328.0,
-          "bb_lower": 24423.0
-        },
-        {
-          "date": "2026-06-08",
-          "close": 25520.0,
-          "sma60": 23740.0,
-          "sma200": 22432.0,
-          "bb_lower": 25109.0
-        },
-        {
-          "date": "2026-06-11",
-          "close": 24710.0,
-          "sma60": 23888.0,
-          "sma200": 22514.0,
-          "bb_lower": 24851.0
-        },
-        {
-          "date": "2026-06-16",
-          "close": 25215.0,
-          "sma60": 24043.0,
-          "sma200": 22592.0,
-          "bb_lower": 24493.0
-        },
-        {
-          "date": "2026-06-19",
-          "close": 25175.0,
-          "sma60": 24222.0,
-          "sma200": 22676.0,
-          "bb_lower": 24290.0
-        },
-        {
-          "date": "2026-06-24",
-          "close": 24640.0,
-          "sma60": 24394.0,
-          "sma200": 22758.0,
-          "bb_lower": 23994.0
-        },
-        {
-          "date": "2026-06-29",
-          "close": 24315.0,
-          "sma60": 24564.0,
-          "sma200": 22825.0,
-          "bb_lower": 23519.0
-        },
-        {
-          "date": "2026-07-02",
-          "close": 25190.0,
-          "sma60": 24745.0,
-          "sma200": 22905.0,
-          "bb_lower": 23838.0
-        },
-        {
-          "date": "2026-07-07",
-          "close": 24945.0,
-          "sma60": 24911.0,
-          "sma200": 22978.0,
-          "bb_lower": 24030.0
-        },
-        {
-          "date": "2026-07-10",
-          "close": 24890.0,
-          "sma60": 25040.0,
-          "sma200": 23043.0,
-          "bb_lower": 24020.0
-        },
-        {
-          "date": "2026-07-15",
-          "close": 25095.0,
-          "sma60": 25123.0,
-          "sma200": 23108.0,
-          "bb_lower": 24023.0
-        },
-        {
-          "date": "2026-07-21",
-          "close": 24660.0,
-          "sma60": 25169.0,
-          "sma200": 23168.0,
-          "bb_lower": 23986.0
-        },
-        {
-          "date": "2026-07-24",
-          "close": 23610.0,
-          "sma60": 25169.0,
-          "sma200": 23213.0,
-          "bb_lower": 23752.0
-        },
-        {
-          "date": "2026-07-29",
-          "close": 23310.0,
-          "sma60": 25122.0,
-          "sma200": 23251.0,
-          "bb_lower": 23398.0
-        },
-        {
-          "date": "2026-08-03",
-          "close": 24280.0,
-          "sma60": 25080.0,
-          "sma200": 23291.0,
-          "bb_lower": 23022.0
-        },
-        {
-          "date": "2026-08-06",
-          "close": 24960.0,
-          "sma60": 25075.0,
-          "sma200": 23345.0,
-          "bb_lower": 23006.0
-        },
-        {
-          "date": "2026-08-11",
-          "close": 25480.0,
-          "sma60": 25057.0,
-          "sma200": 23408.0,
-          "bb_lower": 22932.0
-        },
-        {
-          "date": "2026-08-14",
-          "close": 25270.0,
-          "sma60": 25020.0,
-          "sma200": 23461.0,
-          "bb_lower": 22930.0
-        },
-        {
-          "date": "2026-08-20",
-          "close": 24425.0,
-          "sma60": 24943.0,
-          "sma200": 23498.0,
-          "bb_lower": 22911.0
-        },
-        {
-          "date": "2026-08-25",
-          "close": 23965.0,
-          "sma60": 24836.0,
-          "sma200": 23512.0,
-          "bb_lower": 22914.0
-        },
-        {
-          "date": "2026-08-28",
-          "close": 24165.0,
-          "sma60": 24701.0,
-          "sma200": 23528.0,
-          "bb_lower": 23387.0
-        },
-        {
-          "date": "2026-09-02",
-          "close": 23945.0,
-          "sma60": 24603.0,
-          "sma200": 23547.0,
-          "bb_lower": 23400.0
-        },
-        {
-          "date": "2026-09-07",
-          "close": 23880.0,
-          "sma60": 24555.0,
-          "sma200": 23559.0,
-          "bb_lower": 23263.0
-        },
-        {
-          "date": "2026-09-10",
-          "close": 23475.0,
-          "sma60": 24491.0,
-          "sma200": 23571.0,
-          "bb_lower": 23257.0
-        },
-        {
-          "date": "2026-09-15",
-          "close": 23910.0,
-          "sma60": 24421.0,
-          "sma200": 23590.0,
-          "bb_lower": 23460.0
-        },
-        {
-          "date": "2026-09-18",
-          "close": 24765.0,
-          "sma60": 24394.0,
-          "sma200": 23615.0,
-          "bb_lower": 23394.0
-        },
-        {
-          "date": "2026-09-23",
-          "close": 24700.0,
-          "sma60": 24422.0,
-          "sma200": 23635.0,
-          "bb_lower": 23316.0
-        },
-        {
-          "date": "2026-09-30",
-          "close": 24160.0,
-          "sma60": 24389.0,
-          "sma200": 23648.0,
-          "bb_lower": 23321.0
-        },
-        {
-          "date": "2026-10-06",
-          "close": 24950.0,
-          "sma60": 24373.0,
-          "sma200": 23665.0,
-          "bb_lower": 23312.0
-        },
-        {
-          "date": "2026-10-12",
-          "close": 24775.0,
-          "sma60": 24378.0,
-          "sma200": 23685.0,
-          "bb_lower": 23348.0
-        },
-        {
-          "date": "2026-10-15",
-          "close": 24075.0,
-          "sma60": 24355.0,
-          "sma200": 23709.0,
-          "bb_lower": 23675.0
-        },
-        {
-          "date": "2026-10-20",
-          "close": 23885.0,
-          "sma60": 24311.0,
-          "sma200": 23727.0,
-          "bb_lower": 23766.0
-        },
-        {
-          "date": "2026-10-23",
-          "close": 23245.0,
-          "sma60": 24285.0,
-          "sma200": 23736.0,
-          "bb_lower": 23398.0
-        },
-        {
-          "date": "2026-10-28",
-          "close": 23900.0,
-          "sma60": 24279.0,
-          "sma200": 23746.0,
-          "bb_lower": 23024.0
-        },
-        {
-          "date": "2026-11-02",
-          "close": 22875.0,
-          "sma60": 24250.0,
-          "sma200": 23751.0,
-          "bb_lower": 22565.0
-        },
-        {
-          "date": "2026-11-05",
-          "close": 23240.0,
-          "sma60": 24135.0,
-          "sma200": 23751.0,
-          "bb_lower": 22170.0
-        },
-        {
-          "date": "2026-11-10",
-          "close": 23035.0,
-          "sma60": 24005.0,
-          "sma200": 23744.0,
-          "bb_lower": 22083.0
-        },
-        {
-          "date": "2026-11-13",
-          "close": 22725.0,
-          "sma60": 23881.0,
-          "sma200": 23740.0,
-          "bb_lower": 22076.0
-        },
-        {
-          "date": "2026-11-18",
-          "close": 22030.0,
-          "sma60": 23767.0,
-          "sma200": 23737.0,
-          "bb_lower": 21863.0
-        },
-        {
-          "date": "2026-11-23",
-          "close": 21290.0,
-          "sma60": 23656.0,
-          "sma200": 23724.0,
-          "bb_lower": 21347.0
-        },
-        {
-          "date": "2026-11-26",
-          "close": 21480.0,
-          "sma60": 23534.0,
-          "sma200": 23708.0,
-          "bb_lower": 21158.0
-        },
-        {
-          "date": "2026-12-01",
-          "close": 21845.0,
-          "sma60": 23418.0,
-          "sma200": 23696.0,
-          "bb_lower": 21031.0
-        },
-        {
-          "date": "2026-12-04",
-          "close": 21120.0,
-          "sma60": 23296.0,
-          "sma200": 23689.0,
-          "bb_lower": 20898.0
-        },
-        {
-          "date": "2026-12-09",
-          "close": 21000.0,
-          "sma60": 23159.0,
-          "sma200": 23672.0,
-          "bb_lower": 20632.0
-        },
-        {
-          "date": "2026-12-14",
-          "close": 20920.0,
-          "sma60": 23012.0,
-          "sma200": 23664.0,
-          "bb_lower": 20414.0
-        },
-        {
-          "date": "2026-12-17",
-          "close": 21110.0,
-          "sma60": 22847.0,
-          "sma200": 23659.0,
-          "bb_lower": 20415.0
-        },
-        {
-          "date": "2026-12-21",
-          "close": 22305.0,
-          "sma60": 22753.0,
-          "sma200": 23664.0,
-          "bb_lower": 20362.0
-        }
-      ]
-    },
-    {
       "ticker": "MSFT",
       "name": "Microsoft",
       "category": "빅테크",
@@ -11214,7 +11247,7 @@
           "close": 462.95,
           "sma60": 400.27,
           "sma200": 430.61,
-          "bb_lower": 351.88
+          "bb_lower": 351.89
         },
         {
           "date": "2026-08-05",
@@ -13551,6 +13584,662 @@
       ]
     },
     {
+      "ticker": "453870",
+      "name": "TIGER 인도니프티50",
+      "category": "인도",
+      "asset_type": "KR_ETF",
+      "currency": "KRW",
+      "data_source": "FDR",
+      "f_score": null,
+      "f_score_max": null,
+      "f_score_exempt": true,
+      "passed_fundamental": true,
+      "stale": false,
+      "as_of_date": "2026-12-21",
+      "close": 12140.0,
+      "change_1d_pct": -0.74,
+      "high_52w": 14265.0,
+      "low_52w": 10140.0,
+      "pos_52w_pct": 48.5,
+      "mdd_52w_pct": -14.9,
+      "rsi_14": 56.1,
+      "macd": {
+        "macd": 170.082,
+        "signal": 198.187,
+        "histogram": -28.105,
+        "prev_histogram": -20.228,
+        "turning_up": false,
+        "state": "BEARISH",
+        "label": "MACD 하락 우세"
+      },
+      "bb_pct_b": 0.52,
+      "disparity_60_pct": 7.23,
+      "disparity_200_pct": 1.66,
+      "vol_20d_ann_pct": 19.56,
+      "vol_60d_ann_pct": 19.62,
+      "vol_20d_peak_60d_pct": 24.46,
+      "vol_state": "CALMING_AFTER_PULLBACK",
+      "forward_pe": null,
+      "trailing_pe": null,
+      "per_discount_pct": null,
+      "target_price": null,
+      "target_upside_pct": null,
+      "score_breakdown": {
+        "drawdown_oversold": 13.8,
+        "trend_valuation": 18.8,
+        "volatility_calming": 23.0
+      },
+      "score_reasons": {
+        "drawdown_oversold": "52주 고점 대비 -14.9%, RSI(14) 56.1, 볼린저 %B 0.52",
+        "trend_valuation": "200일선 이격 +1.7% · 60일선 이격 +7.2% · 52주 저~고점 내 위치 48%",
+        "volatility_calming": "변동성 고점 대비 진정 — 20일 연변동성 19.6% (60일 평균 19.6% · 60일 고점 24.5%)"
+      },
+      "summary_reason": "고점 대비 -14.9% · 200일선 이격 +1.7% 구간이며, 현재 '변동성 고점 대비 진정' 상태입니다.",
+      "total_score": 55.6,
+      "reason_tags": [
+        "52주 고점 대비 -14.9%",
+        "변동성 고점 대비 진정",
+        "52주 고점 대비 -14.9%"
+      ],
+      "chart_1y": [
+        {
+          "date": "2025-12-10",
+          "close": 13980.0,
+          "sma60": 13677.0,
+          "sma200": null,
+          "bb_lower": 13927.0
+        },
+        {
+          "date": "2025-12-15",
+          "close": 13985.0,
+          "sma60": 13725.0,
+          "sma200": null,
+          "bb_lower": 13887.0
+        },
+        {
+          "date": "2025-12-18",
+          "close": 14054.0,
+          "sma60": 13769.0,
+          "sma200": null,
+          "bb_lower": 13847.0
+        },
+        {
+          "date": "2025-12-23",
+          "close": 14265.0,
+          "sma60": 13825.0,
+          "sma200": null,
+          "bb_lower": 13854.0
+        },
+        {
+          "date": "2025-12-29",
+          "close": 13693.0,
+          "sma60": 13869.0,
+          "sma200": null,
+          "bb_lower": 13761.0
+        },
+        {
+          "date": "2026-01-05",
+          "close": 13945.0,
+          "sma60": 13919.0,
+          "sma200": null,
+          "bb_lower": 13698.0
+        },
+        {
+          "date": "2026-01-08",
+          "close": 13812.0,
+          "sma60": 13955.0,
+          "sma200": null,
+          "bb_lower": 13662.0
+        },
+        {
+          "date": "2026-01-13",
+          "close": 13911.0,
+          "sma60": 13974.0,
+          "sma200": null,
+          "bb_lower": 13610.0
+        },
+        {
+          "date": "2026-01-16",
+          "close": 13817.0,
+          "sma60": 13980.0,
+          "sma200": null,
+          "bb_lower": 13592.0
+        },
+        {
+          "date": "2026-01-21",
+          "close": 13386.0,
+          "sma60": 13961.0,
+          "sma200": null,
+          "bb_lower": 13455.0
+        },
+        {
+          "date": "2026-01-26",
+          "close": 13060.0,
+          "sma60": 13930.0,
+          "sma200": null,
+          "bb_lower": 13247.0
+        },
+        {
+          "date": "2026-01-29",
+          "close": 12887.0,
+          "sma60": 13895.0,
+          "sma200": null,
+          "bb_lower": 12882.0
+        },
+        {
+          "date": "2026-02-03",
+          "close": 13701.0,
+          "sma60": 13870.0,
+          "sma200": null,
+          "bb_lower": 12760.0
+        },
+        {
+          "date": "2026-02-06",
+          "close": 13751.0,
+          "sma60": 13861.0,
+          "sma200": null,
+          "bb_lower": 12768.0
+        },
+        {
+          "date": "2026-02-11",
+          "close": 13736.0,
+          "sma60": 13845.0,
+          "sma200": null,
+          "bb_lower": 12782.0
+        },
+        {
+          "date": "2026-02-19",
+          "close": 13458.0,
+          "sma60": 13811.0,
+          "sma200": null,
+          "bb_lower": 12788.0
+        },
+        {
+          "date": "2026-02-24",
+          "close": 13378.0,
+          "sma60": 13767.0,
+          "sma200": null,
+          "bb_lower": 12791.0
+        },
+        {
+          "date": "2026-02-27",
+          "close": 13151.0,
+          "sma60": 13719.0,
+          "sma200": null,
+          "bb_lower": 12824.0
+        },
+        {
+          "date": "2026-03-05",
+          "close": 12982.0,
+          "sma60": 13656.0,
+          "sma200": null,
+          "bb_lower": 12802.0
+        },
+        {
+          "date": "2026-03-10",
+          "close": 12837.0,
+          "sma60": 13596.0,
+          "sma200": null,
+          "bb_lower": 12644.0
+        },
+        {
+          "date": "2026-03-13",
+          "close": 12510.0,
+          "sma60": 13526.0,
+          "sma200": null,
+          "bb_lower": 12410.0
+        },
+        {
+          "date": "2026-03-18",
+          "close": 12694.0,
+          "sma60": 13455.0,
+          "sma200": null,
+          "bb_lower": 12288.0
+        },
+        {
+          "date": "2026-03-23",
+          "close": 12050.0,
+          "sma60": 13371.0,
+          "sma200": null,
+          "bb_lower": 12064.0
+        },
+        {
+          "date": "2026-03-26",
+          "close": 12352.0,
+          "sma60": 13273.0,
+          "sma200": null,
+          "bb_lower": 11967.0
+        },
+        {
+          "date": "2026-03-31",
+          "close": 12070.0,
+          "sma60": 13181.0,
+          "sma200": null,
+          "bb_lower": 11824.0
+        },
+        {
+          "date": "2026-04-03",
+          "close": 12243.0,
+          "sma60": 13096.0,
+          "sma200": null,
+          "bb_lower": 11805.0
+        },
+        {
+          "date": "2026-04-08",
+          "close": 12659.0,
+          "sma60": 13022.0,
+          "sma200": null,
+          "bb_lower": 11838.0
+        },
+        {
+          "date": "2026-04-13",
+          "close": 12550.0,
+          "sma60": 12962.0,
+          "sma200": 13314.0,
+          "bb_lower": 11820.0
+        },
+        {
+          "date": "2026-04-16",
+          "close": 12669.0,
+          "sma60": 12902.0,
+          "sma200": 13309.0,
+          "bb_lower": 11809.0
+        },
+        {
+          "date": "2026-04-21",
+          "close": 12764.0,
+          "sma60": 12861.0,
+          "sma200": 13303.0,
+          "bb_lower": 11851.0
+        },
+        {
+          "date": "2026-04-24",
+          "close": 12446.0,
+          "sma60": 12827.0,
+          "sma200": 13292.0,
+          "bb_lower": 11901.0
+        },
+        {
+          "date": "2026-04-29",
+          "close": 12496.0,
+          "sma60": 12801.0,
+          "sma200": 13279.0,
+          "bb_lower": 12085.0
+        },
+        {
+          "date": "2026-05-06",
+          "close": 12178.0,
+          "sma60": 12752.0,
+          "sma200": 13263.0,
+          "bb_lower": 12194.0
+        },
+        {
+          "date": "2026-05-11",
+          "close": 12228.0,
+          "sma60": 12684.0,
+          "sma200": 13247.0,
+          "bb_lower": 12137.0
+        },
+        {
+          "date": "2026-05-14",
+          "close": 12133.0,
+          "sma60": 12599.0,
+          "sma200": 13228.0,
+          "bb_lower": 11962.0
+        },
+        {
+          "date": "2026-05-19",
+          "close": 12238.0,
+          "sma60": 12535.0,
+          "sma200": 13211.0,
+          "bb_lower": 11908.0
+        },
+        {
+          "date": "2026-05-22",
+          "close": 12422.0,
+          "sma60": 12477.0,
+          "sma200": 13198.0,
+          "bb_lower": 11983.0
+        },
+        {
+          "date": "2026-05-28",
+          "close": 12163.0,
+          "sma60": 12433.0,
+          "sma200": 13188.0,
+          "bb_lower": 11987.0
+        },
+        {
+          "date": "2026-06-02",
+          "close": 12203.0,
+          "sma60": 12402.0,
+          "sma200": 13179.0,
+          "bb_lower": 11993.0
+        },
+        {
+          "date": "2026-06-08",
+          "close": 12298.0,
+          "sma60": 12376.0,
+          "sma200": 13173.0,
+          "bb_lower": 11988.0
+        },
+        {
+          "date": "2026-06-11",
+          "close": 12293.0,
+          "sma60": 12359.0,
+          "sma200": 13166.0,
+          "bb_lower": 11993.0
+        },
+        {
+          "date": "2026-06-16",
+          "close": 12620.0,
+          "sma60": 12357.0,
+          "sma200": 13160.0,
+          "bb_lower": 12006.0
+        },
+        {
+          "date": "2026-06-19",
+          "close": 12814.0,
+          "sma60": 12382.0,
+          "sma200": 13153.0,
+          "bb_lower": 11997.0
+        },
+        {
+          "date": "2026-06-24",
+          "close": 12928.0,
+          "sma60": 12416.0,
+          "sma200": 13152.0,
+          "bb_lower": 11949.0
+        },
+        {
+          "date": "2026-06-29",
+          "close": 13003.0,
+          "sma60": 12464.0,
+          "sma200": 13153.0,
+          "bb_lower": 11985.0
+        },
+        {
+          "date": "2026-07-02",
+          "close": 13037.0,
+          "sma60": 12509.0,
+          "sma200": 13156.0,
+          "bb_lower": 12103.0
+        },
+        {
+          "date": "2026-07-07",
+          "close": 13018.0,
+          "sma60": 12539.0,
+          "sma200": 13157.0,
+          "bb_lower": 12321.0
+        },
+        {
+          "date": "2026-07-10",
+          "close": 12590.0,
+          "sma60": 12538.0,
+          "sma200": 13151.0,
+          "bb_lower": 12510.0
+        },
+        {
+          "date": "2026-07-15",
+          "close": 12337.0,
+          "sma60": 12526.0,
+          "sma200": 13142.0,
+          "bb_lower": 12355.0
+        },
+        {
+          "date": "2026-07-21",
+          "close": 12193.0,
+          "sma60": 12499.0,
+          "sma200": 13129.0,
+          "bb_lower": 12106.0
+        },
+        {
+          "date": "2026-07-24",
+          "close": 11870.0,
+          "sma60": 12471.0,
+          "sma200": 13114.0,
+          "bb_lower": 11829.0
+        },
+        {
+          "date": "2026-07-29",
+          "close": 12070.0,
+          "sma60": 12453.0,
+          "sma200": 13101.0,
+          "bb_lower": 11691.0
+        },
+        {
+          "date": "2026-08-03",
+          "close": 12154.0,
+          "sma60": 12443.0,
+          "sma200": 13089.0,
+          "bb_lower": 11687.0
+        },
+        {
+          "date": "2026-08-06",
+          "close": 12129.0,
+          "sma60": 12434.0,
+          "sma200": 13072.0,
+          "bb_lower": 11827.0
+        },
+        {
+          "date": "2026-08-11",
+          "close": 11995.0,
+          "sma60": 12431.0,
+          "sma200": 13049.0,
+          "bb_lower": 11881.0
+        },
+        {
+          "date": "2026-08-14",
+          "close": 11900.0,
+          "sma60": 12417.0,
+          "sma200": 13021.0,
+          "bb_lower": 11844.0
+        },
+        {
+          "date": "2026-08-20",
+          "close": 11611.0,
+          "sma60": 12387.0,
+          "sma200": 12986.0,
+          "bb_lower": 11656.0
+        },
+        {
+          "date": "2026-08-25",
+          "close": 11496.0,
+          "sma60": 12345.0,
+          "sma200": 12951.0,
+          "bb_lower": 11450.0
+        },
+        {
+          "date": "2026-08-28",
+          "close": 11471.0,
+          "sma60": 12307.0,
+          "sma200": 12920.0,
+          "bb_lower": 11325.0
+        },
+        {
+          "date": "2026-09-02",
+          "close": 11292.0,
+          "sma60": 12257.0,
+          "sma200": 12883.0,
+          "bb_lower": 11185.0
+        },
+        {
+          "date": "2026-09-07",
+          "close": 11078.0,
+          "sma60": 12205.0,
+          "sma200": 12842.0,
+          "bb_lower": 11062.0
+        },
+        {
+          "date": "2026-09-10",
+          "close": 10778.0,
+          "sma60": 12123.0,
+          "sma200": 12794.0,
+          "bb_lower": 10791.0
+        },
+        {
+          "date": "2026-09-15",
+          "close": 10827.0,
+          "sma60": 12023.0,
+          "sma200": 12742.0,
+          "bb_lower": 10626.0
+        },
+        {
+          "date": "2026-09-18",
+          "close": 11027.0,
+          "sma60": 11926.0,
+          "sma200": 12693.0,
+          "bb_lower": 10571.0
+        },
+        {
+          "date": "2026-09-23",
+          "close": 10908.0,
+          "sma60": 11823.0,
+          "sma200": 12644.0,
+          "bb_lower": 10571.0
+        },
+        {
+          "date": "2026-09-30",
+          "close": 10514.0,
+          "sma60": 11700.0,
+          "sma200": 12591.0,
+          "bb_lower": 10432.0
+        },
+        {
+          "date": "2026-10-06",
+          "close": 10365.0,
+          "sma60": 11571.0,
+          "sma200": 12536.0,
+          "bb_lower": 10302.0
+        },
+        {
+          "date": "2026-10-12",
+          "close": 10230.0,
+          "sma60": 11453.0,
+          "sma200": 12479.0,
+          "bb_lower": 10097.0
+        },
+        {
+          "date": "2026-10-15",
+          "close": 10624.0,
+          "sma60": 11356.0,
+          "sma200": 12427.0,
+          "bb_lower": 10043.0
+        },
+        {
+          "date": "2026-10-20",
+          "close": 10443.0,
+          "sma60": 11271.0,
+          "sma200": 12374.0,
+          "bb_lower": 10024.0
+        },
+        {
+          "date": "2026-10-23",
+          "close": 10244.0,
+          "sma60": 11187.0,
+          "sma200": 12317.0,
+          "bb_lower": 10078.0
+        },
+        {
+          "date": "2026-10-28",
+          "close": 10394.0,
+          "sma60": 11100.0,
+          "sma200": 12265.0,
+          "bb_lower": 10131.0
+        },
+        {
+          "date": "2026-11-02",
+          "close": 10800.0,
+          "sma60": 11026.0,
+          "sma200": 12216.0,
+          "bb_lower": 10094.0
+        },
+        {
+          "date": "2026-11-05",
+          "close": 11395.0,
+          "sma60": 10976.0,
+          "sma200": 12176.0,
+          "bb_lower": 9913.0
+        },
+        {
+          "date": "2026-11-10",
+          "close": 11845.0,
+          "sma60": 10961.0,
+          "sma200": 12144.0,
+          "bb_lower": 9740.0
+        },
+        {
+          "date": "2026-11-13",
+          "close": 11630.0,
+          "sma60": 10953.0,
+          "sma200": 12113.0,
+          "bb_lower": 9718.0
+        },
+        {
+          "date": "2026-11-18",
+          "close": 11755.0,
+          "sma60": 10959.0,
+          "sma200": 12088.0,
+          "bb_lower": 9836.0
+        },
+        {
+          "date": "2026-11-23",
+          "close": 12150.0,
+          "sma60": 10984.0,
+          "sma200": 12071.0,
+          "bb_lower": 10198.0
+        },
+        {
+          "date": "2026-11-26",
+          "close": 12320.0,
+          "sma60": 11017.0,
+          "sma200": 12060.0,
+          "bb_lower": 10692.0
+        },
+        {
+          "date": "2026-12-01",
+          "close": 12225.0,
+          "sma60": 11056.0,
+          "sma200": 12040.0,
+          "bb_lower": 11233.0
+        },
+        {
+          "date": "2026-12-04",
+          "close": 11930.0,
+          "sma60": 11092.0,
+          "sma200": 12013.0,
+          "bb_lower": 11541.0
+        },
+        {
+          "date": "2026-12-09",
+          "close": 12100.0,
+          "sma60": 11151.0,
+          "sma200": 11988.0,
+          "bb_lower": 11589.0
+        },
+        {
+          "date": "2026-12-14",
+          "close": 12120.0,
+          "sma60": 11214.0,
+          "sma200": 11968.0,
+          "bb_lower": 11739.0
+        },
+        {
+          "date": "2026-12-17",
+          "close": 12245.0,
+          "sma60": 11281.0,
+          "sma200": 11951.0,
+          "bb_lower": 11832.0
+        },
+        {
+          "date": "2026-12-21",
+          "close": 12140.0,
+          "sma60": 11321.0,
+          "sma200": 11941.0,
+          "bb_lower": 11836.0
+        }
+      ]
+    },
+    {
       "ticker": "261220",
       "name": "KODEX WTI원유선물(H)",
       "category": "원자재",
@@ -13563,27 +14252,27 @@
       "passed_fundamental": true,
       "stale": false,
       "as_of_date": "2026-12-21",
-      "close": 24535.0,
-      "change_1d_pct": 0.9,
+      "close": 24550.0,
+      "change_1d_pct": 0.97,
       "high_52w": 30325.0,
       "low_52w": 12970.0,
-      "pos_52w_pct": 66.6,
-      "mdd_52w_pct": -19.09,
-      "rsi_14": 47.1,
+      "pos_52w_pct": 66.7,
+      "mdd_52w_pct": -19.04,
+      "rsi_14": 47.2,
       "macd": {
-        "macd": -593.89,
-        "signal": -646.891,
-        "histogram": 53.001,
+        "macd": -592.693,
+        "signal": -646.651,
+        "histogram": 53.958,
         "prev_histogram": -8.925,
         "turning_up": true,
         "state": "BULLISH_CROSS",
         "label": "MACD 골든크로스"
       },
-      "bb_pct_b": 0.48,
-      "disparity_60_pct": -7.06,
-      "disparity_200_pct": 0.28,
-      "vol_20d_ann_pct": 40.73,
-      "vol_60d_ann_pct": 43.96,
+      "bb_pct_b": 0.49,
+      "disparity_60_pct": -7.01,
+      "disparity_200_pct": 0.34,
+      "vol_20d_ann_pct": 40.75,
+      "vol_60d_ann_pct": 43.97,
       "vol_20d_peak_60d_pct": 57.95,
       "vol_state": "STABLE",
       "forward_pe": null,
@@ -13592,21 +14281,21 @@
       "target_price": null,
       "target_upside_pct": null,
       "score_breakdown": {
-        "drawdown_oversold": 20.3,
-        "trend_valuation": 20.5,
+        "drawdown_oversold": 20.1,
+        "trend_valuation": 20.4,
         "volatility_calming": 15.0
       },
       "score_reasons": {
-        "drawdown_oversold": "52주 고점 대비 -19.1%, RSI(14) 47.1, 볼린저 %B 0.48",
-        "trend_valuation": "200일선 이격 +0.3% · 60일선 이격 -7.1% · 52주 저~고점 내 위치 67%",
+        "drawdown_oversold": "52주 고점 대비 -19.0%, RSI(14) 47.2, 볼린저 %B 0.49",
+        "trend_valuation": "200일선 이격 +0.3% · 60일선 이격 -7.0% · 52주 저~고점 내 위치 67%",
         "volatility_calming": "변동성 안정 — 20일 연변동성 40.7% (60일 평균 44.0% · 60일 고점 57.9%)"
       },
-      "summary_reason": "고점 대비 -19.1% · 200일선 이격 +0.3% 구간이며, 현재 '변동성 안정' 상태입니다.",
-      "total_score": 55.8,
+      "summary_reason": "고점 대비 -19.0% · 200일선 이격 +0.3% 구간이며, 현재 '변동성 안정' 상태입니다.",
+      "total_score": 55.5,
       "reason_tags": [
-        "52주 고점 대비 -19.1%",
+        "52주 고점 대비 -19.0%",
         "변동성 안정",
-        "52주 고점 대비 -19.1%"
+        "52주 고점 대비 -19.0%"
       ],
       "chart_1y": [
         {
@@ -14199,10 +14888,10 @@
         },
         {
           "date": "2026-12-21",
-          "close": 24535.0,
+          "close": 24550.0,
           "sma60": 26400.0,
           "sma200": 24466.0,
-          "bb_lower": 22827.0
+          "bb_lower": 22828.0
         }
       ]
     },
@@ -14219,27 +14908,27 @@
       "passed_fundamental": true,
       "stale": false,
       "as_of_date": "2026-12-21",
-      "close": 7975.0,
-      "change_1d_pct": 1.98,
+      "close": 8025.0,
+      "change_1d_pct": 2.62,
       "high_52w": 14660.0,
       "low_52w": 7505.0,
-      "pos_52w_pct": 6.6,
-      "mdd_52w_pct": -45.6,
-      "rsi_14": 50.3,
+      "pos_52w_pct": 7.3,
+      "mdd_52w_pct": -45.26,
+      "rsi_14": 51.7,
       "macd": {
-        "macd": -89.653,
-        "signal": -152.672,
-        "histogram": 63.019,
+        "macd": -85.665,
+        "signal": -151.874,
+        "histogram": 66.209,
         "prev_histogram": 60.458,
         "turning_up": true,
         "state": "BULLISH",
         "label": "MACD 상승 우세"
       },
-      "bb_pct_b": 0.71,
-      "disparity_60_pct": -3.91,
-      "disparity_200_pct": -28.36,
-      "vol_20d_ann_pct": 36.89,
-      "vol_60d_ann_pct": 31.23,
+      "bb_pct_b": 0.77,
+      "disparity_60_pct": -3.32,
+      "disparity_200_pct": -27.91,
+      "vol_20d_ann_pct": 37.43,
+      "vol_60d_ann_pct": 31.46,
       "vol_20d_peak_60d_pct": 39.12,
       "vol_state": "ELEVATED",
       "forward_pe": null,
@@ -14248,20 +14937,20 @@
       "target_price": null,
       "target_upside_pct": null,
       "score_breakdown": {
-        "drawdown_oversold": 23.0,
-        "trend_valuation": 21.5,
+        "drawdown_oversold": 22.6,
+        "trend_valuation": 21.2,
         "volatility_calming": 10.0
       },
       "score_reasons": {
-        "drawdown_oversold": "52주 고점 대비 -45.6%, RSI(14) 50.3, 볼린저 %B 0.71",
-        "trend_valuation": "200일선 이격 -28.4% · 60일선 이격 -3.9% · 52주 저~고점 내 위치 7%",
-        "volatility_calming": "변동성 다소 확대 — 20일 연변동성 36.9% (60일 평균 31.2% · 60일 고점 39.1%)"
+        "drawdown_oversold": "52주 고점 대비 -45.3%, RSI(14) 51.7, 볼린저 %B 0.77",
+        "trend_valuation": "200일선 이격 -27.9% · 60일선 이격 -3.3% · 52주 저~고점 내 위치 7%",
+        "volatility_calming": "변동성 다소 확대 — 20일 연변동성 37.4% (60일 평균 31.5% · 60일 고점 39.1%)"
       },
-      "summary_reason": "고점 대비 -45.6% · 200일선 이격 -28.4% 구간이며, 현재 '변동성 다소 확대' 상태입니다.",
-      "total_score": 54.5,
+      "summary_reason": "고점 대비 -45.3% · 200일선 이격 -27.9% 구간이며, 현재 '변동성 다소 확대' 상태입니다.",
+      "total_score": 53.8,
       "reason_tags": [
-        "52주 고점 대비 -45.6%",
-        "200일선 이격 -28.4%",
+        "52주 고점 대비 -45.3%",
+        "200일선 이격 -27.9%",
         "변동성 다소 확대"
       ],
       "chart_1y": [
@@ -14855,1322 +15544,10 @@
         },
         {
           "date": "2026-12-21",
-          "close": 7975.0,
-          "sma60": 8300.0,
+          "close": 8025.0,
+          "sma60": 8301.0,
           "sma200": 11132.0,
-          "bb_lower": 7388.0
-        }
-      ]
-    },
-    {
-      "ticker": "195930",
-      "name": "TIGER 유로스탁스50(합성 H)",
-      "category": "유럽",
-      "asset_type": "KR_ETF",
-      "currency": "KRW",
-      "data_source": "FDR",
-      "f_score": null,
-      "f_score_max": null,
-      "f_score_exempt": true,
-      "passed_fundamental": true,
-      "stale": false,
-      "as_of_date": "2026-12-21",
-      "close": 22345.0,
-      "change_1d_pct": 0.95,
-      "high_52w": 24195.0,
-      "low_52w": 19770.0,
-      "pos_52w_pct": 58.2,
-      "mdd_52w_pct": -7.65,
-      "rsi_14": 47.4,
-      "macd": {
-        "macd": -109.859,
-        "signal": -71.817,
-        "histogram": -38.042,
-        "prev_histogram": -54.666,
-        "turning_up": true,
-        "state": "REBOUND_TURN",
-        "label": "MACD 반등 전환"
-      },
-      "bb_pct_b": 0.43,
-      "disparity_60_pct": -1.17,
-      "disparity_200_pct": -0.24,
-      "vol_20d_ann_pct": 19.82,
-      "vol_60d_ann_pct": 18.1,
-      "vol_20d_peak_60d_pct": 26.04,
-      "vol_state": "CALMING_AFTER_PULLBACK",
-      "forward_pe": null,
-      "trailing_pe": null,
-      "per_discount_pct": null,
-      "target_price": null,
-      "target_upside_pct": null,
-      "score_breakdown": {
-        "drawdown_oversold": 12.9,
-        "trend_valuation": 17.3,
-        "volatility_calming": 23.8
-      },
-      "score_reasons": {
-        "drawdown_oversold": "52주 고점 대비 -7.6%, RSI(14) 47.4, 볼린저 %B 0.43",
-        "trend_valuation": "200일선 이격 -0.2% · 60일선 이격 -1.2% · 52주 저~고점 내 위치 58%",
-        "volatility_calming": "변동성 고점 대비 진정 — 20일 연변동성 19.8% (60일 평균 18.1% · 60일 고점 26.0%)"
-      },
-      "summary_reason": "고점 대비 -7.6% · 200일선 이격 -0.2% 구간이며, 현재 '변동성 고점 대비 진정' 상태입니다.",
-      "total_score": 54.0,
-      "reason_tags": [
-        "52주 고점 대비 -7.6%",
-        "200일선 이격 -0.2%",
-        "변동성 고점 대비 진정"
-      ],
-      "chart_1y": [
-        {
-          "date": "2025-12-10",
-          "close": 20770.0,
-          "sma60": 20282.0,
-          "sma200": null,
-          "bb_lower": 19885.0
-        },
-        {
-          "date": "2025-12-15",
-          "close": 20780.0,
-          "sma60": 20348.0,
-          "sma200": null,
-          "bb_lower": 19875.0
-        },
-        {
-          "date": "2025-12-18",
-          "close": 20640.0,
-          "sma60": 20404.0,
-          "sma200": null,
-          "bb_lower": 20012.0
-        },
-        {
-          "date": "2025-12-23",
-          "close": 20840.0,
-          "sma60": 20457.0,
-          "sma200": null,
-          "bb_lower": 20378.0
-        },
-        {
-          "date": "2025-12-29",
-          "close": 20945.0,
-          "sma60": 20515.0,
-          "sma200": null,
-          "bb_lower": 20522.0
-        },
-        {
-          "date": "2026-01-05",
-          "close": 21420.0,
-          "sma60": 20572.0,
-          "sma200": null,
-          "bb_lower": 20535.0
-        },
-        {
-          "date": "2026-01-08",
-          "close": 21480.0,
-          "sma60": 20637.0,
-          "sma200": null,
-          "bb_lower": 20408.0
-        },
-        {
-          "date": "2026-01-13",
-          "close": 21840.0,
-          "sma60": 20712.0,
-          "sma200": null,
-          "bb_lower": 20368.0
-        },
-        {
-          "date": "2026-01-16",
-          "close": 21965.0,
-          "sma60": 20789.0,
-          "sma200": null,
-          "bb_lower": 20385.0
-        },
-        {
-          "date": "2026-01-21",
-          "close": 21440.0,
-          "sma60": 20834.0,
-          "sma200": null,
-          "bb_lower": 20597.0
-        },
-        {
-          "date": "2026-01-26",
-          "close": 21365.0,
-          "sma60": 20874.0,
-          "sma200": null,
-          "bb_lower": 20825.0
-        },
-        {
-          "date": "2026-01-29",
-          "close": 21420.0,
-          "sma60": 20921.0,
-          "sma200": null,
-          "bb_lower": 21119.0
-        },
-        {
-          "date": "2026-02-03",
-          "close": 21705.0,
-          "sma60": 20977.0,
-          "sma200": null,
-          "bb_lower": 21221.0
-        },
-        {
-          "date": "2026-02-06",
-          "close": 21400.0,
-          "sma60": 21038.0,
-          "sma200": null,
-          "bb_lower": 21235.0
-        },
-        {
-          "date": "2026-02-11",
-          "close": 21990.0,
-          "sma60": 21093.0,
-          "sma200": null,
-          "bb_lower": 21209.0
-        },
-        {
-          "date": "2026-02-19",
-          "close": 22110.0,
-          "sma60": 21178.0,
-          "sma200": null,
-          "bb_lower": 21182.0
-        },
-        {
-          "date": "2026-02-24",
-          "close": 22300.0,
-          "sma60": 21281.0,
-          "sma200": null,
-          "bb_lower": 21185.0
-        },
-        {
-          "date": "2026-02-27",
-          "close": 22250.0,
-          "sma60": 21380.0,
-          "sma200": null,
-          "bb_lower": 21230.0
-        },
-        {
-          "date": "2026-03-05",
-          "close": 21160.0,
-          "sma60": 21416.0,
-          "sma200": null,
-          "bb_lower": 21017.0
-        },
-        {
-          "date": "2026-03-10",
-          "close": 20780.0,
-          "sma60": 21417.0,
-          "sma200": null,
-          "bb_lower": 20558.0
-        },
-        {
-          "date": "2026-03-13",
-          "close": 20870.0,
-          "sma60": 21425.0,
-          "sma200": null,
-          "bb_lower": 20320.0
-        },
-        {
-          "date": "2026-03-18",
-          "close": 21065.0,
-          "sma60": 21426.0,
-          "sma200": null,
-          "bb_lower": 20092.0
-        },
-        {
-          "date": "2026-03-23",
-          "close": 19875.0,
-          "sma60": 21402.0,
-          "sma200": null,
-          "bb_lower": 19700.0
-        },
-        {
-          "date": "2026-03-26",
-          "close": 20350.0,
-          "sma60": 21373.0,
-          "sma200": null,
-          "bb_lower": 19601.0
-        },
-        {
-          "date": "2026-03-31",
-          "close": 20025.0,
-          "sma60": 21327.0,
-          "sma200": null,
-          "bb_lower": 19696.0
-        },
-        {
-          "date": "2026-04-03",
-          "close": 20660.0,
-          "sma60": 21296.0,
-          "sma200": null,
-          "bb_lower": 19735.0
-        },
-        {
-          "date": "2026-04-08",
-          "close": 21330.0,
-          "sma60": 21265.0,
-          "sma200": null,
-          "bb_lower": 19717.0
-        },
-        {
-          "date": "2026-04-13",
-          "close": 21205.0,
-          "sma60": 21250.0,
-          "sma200": 20407.0,
-          "bb_lower": 19575.0
-        },
-        {
-          "date": "2026-04-16",
-          "close": 21600.0,
-          "sma60": 21237.0,
-          "sma200": 20448.0,
-          "bb_lower": 19467.0
-        },
-        {
-          "date": "2026-04-21",
-          "close": 21690.0,
-          "sma60": 21242.0,
-          "sma200": 20486.0,
-          "bb_lower": 19640.0
-        },
-        {
-          "date": "2026-04-24",
-          "close": 21405.0,
-          "sma60": 21239.0,
-          "sma200": 20520.0,
-          "bb_lower": 19914.0
-        },
-        {
-          "date": "2026-04-29",
-          "close": 21285.0,
-          "sma60": 21224.0,
-          "sma200": 20550.0,
-          "bb_lower": 20532.0
-        },
-        {
-          "date": "2026-05-06",
-          "close": 21580.0,
-          "sma60": 21219.0,
-          "sma200": 20579.0,
-          "bb_lower": 20895.0
-        },
-        {
-          "date": "2026-05-11",
-          "close": 21580.0,
-          "sma60": 21224.0,
-          "sma200": 20610.0,
-          "bb_lower": 21090.0
-        },
-        {
-          "date": "2026-05-14",
-          "close": 21560.0,
-          "sma60": 21201.0,
-          "sma200": 20639.0,
-          "bb_lower": 21120.0
-        },
-        {
-          "date": "2026-05-19",
-          "close": 21410.0,
-          "sma60": 21165.0,
-          "sma200": 20666.0,
-          "bb_lower": 21001.0
-        },
-        {
-          "date": "2026-05-22",
-          "close": 21845.0,
-          "sma60": 21145.0,
-          "sma200": 20699.0,
-          "bb_lower": 20948.0
-        },
-        {
-          "date": "2026-05-28",
-          "close": 22005.0,
-          "sma60": 21137.0,
-          "sma200": 20737.0,
-          "bb_lower": 20863.0
-        },
-        {
-          "date": "2026-06-02",
-          "close": 22370.0,
-          "sma60": 21188.0,
-          "sma200": 20782.0,
-          "bb_lower": 20985.0
-        },
-        {
-          "date": "2026-06-08",
-          "close": 21825.0,
-          "sma60": 21252.0,
-          "sma200": 20825.0,
-          "bb_lower": 21011.0
-        },
-        {
-          "date": "2026-06-11",
-          "close": 21865.0,
-          "sma60": 21311.0,
-          "sma200": 20865.0,
-          "bb_lower": 21088.0
-        },
-        {
-          "date": "2026-06-16",
-          "close": 22875.0,
-          "sma60": 21410.0,
-          "sma200": 20915.0,
-          "bb_lower": 21100.0
-        },
-        {
-          "date": "2026-06-19",
-          "close": 23070.0,
-          "sma60": 21546.0,
-          "sma200": 20963.0,
-          "bb_lower": 21513.0
-        },
-        {
-          "date": "2026-06-24",
-          "close": 22905.0,
-          "sma60": 21683.0,
-          "sma200": 21011.0,
-          "bb_lower": 21608.0
-        },
-        {
-          "date": "2026-06-29",
-          "close": 22915.0,
-          "sma60": 21829.0,
-          "sma200": 21061.0,
-          "bb_lower": 21747.0
-        },
-        {
-          "date": "2026-07-02",
-          "close": 23255.0,
-          "sma60": 21960.0,
-          "sma200": 21115.0,
-          "bb_lower": 21895.0
-        },
-        {
-          "date": "2026-07-07",
-          "close": 23470.0,
-          "sma60": 22093.0,
-          "sma200": 21177.0,
-          "bb_lower": 22128.0
-        },
-        {
-          "date": "2026-07-10",
-          "close": 23330.0,
-          "sma60": 22180.0,
-          "sma200": 21232.0,
-          "bb_lower": 22598.0
-        },
-        {
-          "date": "2026-07-15",
-          "close": 23150.0,
-          "sma60": 22250.0,
-          "sma200": 21282.0,
-          "bb_lower": 22627.0
-        },
-        {
-          "date": "2026-07-21",
-          "close": 22900.0,
-          "sma60": 22316.0,
-          "sma200": 21331.0,
-          "bb_lower": 22571.0
-        },
-        {
-          "date": "2026-07-24",
-          "close": 22840.0,
-          "sma60": 22396.0,
-          "sma200": 21381.0,
-          "bb_lower": 22583.0
-        },
-        {
-          "date": "2026-07-29",
-          "close": 23100.0,
-          "sma60": 22490.0,
-          "sma200": 21431.0,
-          "bb_lower": 22666.0
-        },
-        {
-          "date": "2026-08-03",
-          "close": 23625.0,
-          "sma60": 22591.0,
-          "sma200": 21481.0,
-          "bb_lower": 22634.0
-        },
-        {
-          "date": "2026-08-06",
-          "close": 23850.0,
-          "sma60": 22700.0,
-          "sma200": 21537.0,
-          "bb_lower": 22515.0
-        },
-        {
-          "date": "2026-08-11",
-          "close": 24055.0,
-          "sma60": 22827.0,
-          "sma200": 21592.0,
-          "bb_lower": 22495.0
-        },
-        {
-          "date": "2026-08-14",
-          "close": 24195.0,
-          "sma60": 22971.0,
-          "sma200": 21649.0,
-          "bb_lower": 22538.0
-        },
-        {
-          "date": "2026-08-20",
-          "close": 23740.0,
-          "sma60": 23076.0,
-          "sma200": 21696.0,
-          "bb_lower": 22825.0
-        },
-        {
-          "date": "2026-08-25",
-          "close": 23815.0,
-          "sma60": 23152.0,
-          "sma200": 21741.0,
-          "bb_lower": 23051.0
-        },
-        {
-          "date": "2026-08-28",
-          "close": 23605.0,
-          "sma60": 23228.0,
-          "sma200": 21789.0,
-          "bb_lower": 23445.0
-        },
-        {
-          "date": "2026-09-02",
-          "close": 23230.0,
-          "sma60": 23304.0,
-          "sma200": 21838.0,
-          "bb_lower": 23360.0
-        },
-        {
-          "date": "2026-09-07",
-          "close": 23400.0,
-          "sma60": 23366.0,
-          "sma200": 21880.0,
-          "bb_lower": 23171.0
-        },
-        {
-          "date": "2026-09-10",
-          "close": 23270.0,
-          "sma60": 23394.0,
-          "sma200": 21919.0,
-          "bb_lower": 23086.0
-        },
-        {
-          "date": "2026-09-15",
-          "close": 22810.0,
-          "sma60": 23391.0,
-          "sma200": 21961.0,
-          "bb_lower": 22861.0
-        },
-        {
-          "date": "2026-09-18",
-          "close": 23050.0,
-          "sma60": 23389.0,
-          "sma200": 22005.0,
-          "bb_lower": 22688.0
-        },
-        {
-          "date": "2026-09-23",
-          "close": 23095.0,
-          "sma60": 23396.0,
-          "sma200": 22043.0,
-          "bb_lower": 22644.0
-        },
-        {
-          "date": "2026-09-30",
-          "close": 23200.0,
-          "sma60": 23396.0,
-          "sma200": 22082.0,
-          "bb_lower": 22726.0
-        },
-        {
-          "date": "2026-10-06",
-          "close": 22905.0,
-          "sma60": 23358.0,
-          "sma200": 22113.0,
-          "bb_lower": 22620.0
-        },
-        {
-          "date": "2026-10-12",
-          "close": 22740.0,
-          "sma60": 23338.0,
-          "sma200": 22142.0,
-          "bb_lower": 22540.0
-        },
-        {
-          "date": "2026-10-15",
-          "close": 22570.0,
-          "sma60": 23319.0,
-          "sma200": 22169.0,
-          "bb_lower": 22473.0
-        },
-        {
-          "date": "2026-10-20",
-          "close": 22455.0,
-          "sma60": 23299.0,
-          "sma200": 22195.0,
-          "bb_lower": 22332.0
-        },
-        {
-          "date": "2026-10-23",
-          "close": 22245.0,
-          "sma60": 23264.0,
-          "sma200": 22217.0,
-          "bb_lower": 22165.0
-        },
-        {
-          "date": "2026-10-28",
-          "close": 22515.0,
-          "sma60": 23226.0,
-          "sma200": 22240.0,
-          "bb_lower": 22091.0
-        },
-        {
-          "date": "2026-11-02",
-          "close": 22470.0,
-          "sma60": 23182.0,
-          "sma200": 22258.0,
-          "bb_lower": 22196.0
-        },
-        {
-          "date": "2026-11-05",
-          "close": 22910.0,
-          "sma60": 23118.0,
-          "sma200": 22274.0,
-          "bb_lower": 22198.0
-        },
-        {
-          "date": "2026-11-10",
-          "close": 22995.0,
-          "sma60": 23052.0,
-          "sma200": 22287.0,
-          "bb_lower": 22163.0
-        },
-        {
-          "date": "2026-11-13",
-          "close": 23405.0,
-          "sma60": 23012.0,
-          "sma200": 22311.0,
-          "bb_lower": 21896.0
-        },
-        {
-          "date": "2026-11-18",
-          "close": 22670.0,
-          "sma60": 22972.0,
-          "sma200": 22334.0,
-          "bb_lower": 21917.0
-        },
-        {
-          "date": "2026-11-23",
-          "close": 21785.0,
-          "sma60": 22896.0,
-          "sma200": 22343.0,
-          "bb_lower": 21785.0
-        },
-        {
-          "date": "2026-11-26",
-          "close": 21900.0,
-          "sma60": 22810.0,
-          "sma200": 22350.0,
-          "bb_lower": 21574.0
-        },
-        {
-          "date": "2026-12-01",
-          "close": 22560.0,
-          "sma60": 22756.0,
-          "sma200": 22364.0,
-          "bb_lower": 21577.0
-        },
-        {
-          "date": "2026-12-04",
-          "close": 22805.0,
-          "sma60": 22729.0,
-          "sma200": 22382.0,
-          "bb_lower": 21607.0
-        },
-        {
-          "date": "2026-12-09",
-          "close": 22680.0,
-          "sma60": 22698.0,
-          "sma200": 22393.0,
-          "bb_lower": 21618.0
-        },
-        {
-          "date": "2026-12-14",
-          "close": 22230.0,
-          "sma60": 22675.0,
-          "sma200": 22401.0,
-          "bb_lower": 21729.0
-        },
-        {
-          "date": "2026-12-17",
-          "close": 22090.0,
-          "sma60": 22635.0,
-          "sma200": 22400.0,
-          "bb_lower": 21659.0
-        },
-        {
-          "date": "2026-12-21",
-          "close": 22345.0,
-          "sma60": 22609.0,
-          "sma200": 22399.0,
-          "bb_lower": 21765.0
-        }
-      ]
-    },
-    {
-      "ticker": "453870",
-      "name": "TIGER 인도니프티50",
-      "category": "인도",
-      "asset_type": "KR_ETF",
-      "currency": "KRW",
-      "data_source": "FDR",
-      "f_score": null,
-      "f_score_max": null,
-      "f_score_exempt": true,
-      "passed_fundamental": true,
-      "stale": false,
-      "as_of_date": "2026-12-21",
-      "close": 12255.0,
-      "change_1d_pct": 0.2,
-      "high_52w": 14265.0,
-      "low_52w": 10140.0,
-      "pos_52w_pct": 51.3,
-      "mdd_52w_pct": -14.09,
-      "rsi_14": 60.3,
-      "macd": {
-        "macd": 179.256,
-        "signal": 200.022,
-        "histogram": -20.766,
-        "prev_histogram": -20.228,
-        "turning_up": false,
-        "state": "BEARISH",
-        "label": "MACD 하락 우세"
-      },
-      "bb_pct_b": 0.7,
-      "disparity_60_pct": 8.23,
-      "disparity_200_pct": 2.62,
-      "vol_20d_ann_pct": 19.37,
-      "vol_60d_ann_pct": 19.53,
-      "vol_20d_peak_60d_pct": 24.46,
-      "vol_state": "CALMING_AFTER_PULLBACK",
-      "forward_pe": null,
-      "trailing_pe": null,
-      "per_discount_pct": null,
-      "target_price": null,
-      "target_upside_pct": null,
-      "score_breakdown": {
-        "drawdown_oversold": 11.7,
-        "trend_valuation": 18.1,
-        "volatility_calming": 23.2
-      },
-      "score_reasons": {
-        "drawdown_oversold": "52주 고점 대비 -14.1%, RSI(14) 60.3, 볼린저 %B 0.70",
-        "trend_valuation": "200일선 이격 +2.6% · 60일선 이격 +8.2% · 52주 저~고점 내 위치 51%",
-        "volatility_calming": "변동성 고점 대비 진정 — 20일 연변동성 19.4% (60일 평균 19.5% · 60일 고점 24.5%)"
-      },
-      "summary_reason": "고점 대비 -14.1% · 200일선 이격 +2.6% 구간이며, 현재 '변동성 고점 대비 진정' 상태입니다.",
-      "total_score": 53.0,
-      "reason_tags": [
-        "52주 고점 대비 -14.1%",
-        "변동성 고점 대비 진정",
-        "52주 고점 대비 -14.1%"
-      ],
-      "chart_1y": [
-        {
-          "date": "2025-12-10",
-          "close": 13980.0,
-          "sma60": 13677.0,
-          "sma200": null,
-          "bb_lower": 13927.0
-        },
-        {
-          "date": "2025-12-15",
-          "close": 13985.0,
-          "sma60": 13725.0,
-          "sma200": null,
-          "bb_lower": 13887.0
-        },
-        {
-          "date": "2025-12-18",
-          "close": 14054.0,
-          "sma60": 13769.0,
-          "sma200": null,
-          "bb_lower": 13847.0
-        },
-        {
-          "date": "2025-12-23",
-          "close": 14265.0,
-          "sma60": 13825.0,
-          "sma200": null,
-          "bb_lower": 13854.0
-        },
-        {
-          "date": "2025-12-29",
-          "close": 13693.0,
-          "sma60": 13869.0,
-          "sma200": null,
-          "bb_lower": 13761.0
-        },
-        {
-          "date": "2026-01-05",
-          "close": 13945.0,
-          "sma60": 13919.0,
-          "sma200": null,
-          "bb_lower": 13698.0
-        },
-        {
-          "date": "2026-01-08",
-          "close": 13812.0,
-          "sma60": 13955.0,
-          "sma200": null,
-          "bb_lower": 13662.0
-        },
-        {
-          "date": "2026-01-13",
-          "close": 13911.0,
-          "sma60": 13974.0,
-          "sma200": null,
-          "bb_lower": 13610.0
-        },
-        {
-          "date": "2026-01-16",
-          "close": 13817.0,
-          "sma60": 13980.0,
-          "sma200": null,
-          "bb_lower": 13592.0
-        },
-        {
-          "date": "2026-01-21",
-          "close": 13386.0,
-          "sma60": 13961.0,
-          "sma200": null,
-          "bb_lower": 13455.0
-        },
-        {
-          "date": "2026-01-26",
-          "close": 13060.0,
-          "sma60": 13930.0,
-          "sma200": null,
-          "bb_lower": 13247.0
-        },
-        {
-          "date": "2026-01-29",
-          "close": 12887.0,
-          "sma60": 13895.0,
-          "sma200": null,
-          "bb_lower": 12882.0
-        },
-        {
-          "date": "2026-02-03",
-          "close": 13701.0,
-          "sma60": 13870.0,
-          "sma200": null,
-          "bb_lower": 12760.0
-        },
-        {
-          "date": "2026-02-06",
-          "close": 13751.0,
-          "sma60": 13861.0,
-          "sma200": null,
-          "bb_lower": 12768.0
-        },
-        {
-          "date": "2026-02-11",
-          "close": 13736.0,
-          "sma60": 13845.0,
-          "sma200": null,
-          "bb_lower": 12782.0
-        },
-        {
-          "date": "2026-02-19",
-          "close": 13458.0,
-          "sma60": 13811.0,
-          "sma200": null,
-          "bb_lower": 12788.0
-        },
-        {
-          "date": "2026-02-24",
-          "close": 13378.0,
-          "sma60": 13767.0,
-          "sma200": null,
-          "bb_lower": 12791.0
-        },
-        {
-          "date": "2026-02-27",
-          "close": 13151.0,
-          "sma60": 13719.0,
-          "sma200": null,
-          "bb_lower": 12824.0
-        },
-        {
-          "date": "2026-03-05",
-          "close": 12982.0,
-          "sma60": 13656.0,
-          "sma200": null,
-          "bb_lower": 12802.0
-        },
-        {
-          "date": "2026-03-10",
-          "close": 12837.0,
-          "sma60": 13596.0,
-          "sma200": null,
-          "bb_lower": 12644.0
-        },
-        {
-          "date": "2026-03-13",
-          "close": 12510.0,
-          "sma60": 13526.0,
-          "sma200": null,
-          "bb_lower": 12410.0
-        },
-        {
-          "date": "2026-03-18",
-          "close": 12694.0,
-          "sma60": 13455.0,
-          "sma200": null,
-          "bb_lower": 12288.0
-        },
-        {
-          "date": "2026-03-23",
-          "close": 12050.0,
-          "sma60": 13371.0,
-          "sma200": null,
-          "bb_lower": 12064.0
-        },
-        {
-          "date": "2026-03-26",
-          "close": 12352.0,
-          "sma60": 13273.0,
-          "sma200": null,
-          "bb_lower": 11967.0
-        },
-        {
-          "date": "2026-03-31",
-          "close": 12070.0,
-          "sma60": 13181.0,
-          "sma200": null,
-          "bb_lower": 11824.0
-        },
-        {
-          "date": "2026-04-03",
-          "close": 12243.0,
-          "sma60": 13096.0,
-          "sma200": null,
-          "bb_lower": 11805.0
-        },
-        {
-          "date": "2026-04-08",
-          "close": 12659.0,
-          "sma60": 13022.0,
-          "sma200": null,
-          "bb_lower": 11838.0
-        },
-        {
-          "date": "2026-04-13",
-          "close": 12550.0,
-          "sma60": 12962.0,
-          "sma200": 13314.0,
-          "bb_lower": 11820.0
-        },
-        {
-          "date": "2026-04-16",
-          "close": 12669.0,
-          "sma60": 12902.0,
-          "sma200": 13309.0,
-          "bb_lower": 11809.0
-        },
-        {
-          "date": "2026-04-21",
-          "close": 12764.0,
-          "sma60": 12861.0,
-          "sma200": 13303.0,
-          "bb_lower": 11851.0
-        },
-        {
-          "date": "2026-04-24",
-          "close": 12446.0,
-          "sma60": 12827.0,
-          "sma200": 13292.0,
-          "bb_lower": 11901.0
-        },
-        {
-          "date": "2026-04-29",
-          "close": 12496.0,
-          "sma60": 12801.0,
-          "sma200": 13279.0,
-          "bb_lower": 12085.0
-        },
-        {
-          "date": "2026-05-06",
-          "close": 12178.0,
-          "sma60": 12752.0,
-          "sma200": 13263.0,
-          "bb_lower": 12194.0
-        },
-        {
-          "date": "2026-05-11",
-          "close": 12228.0,
-          "sma60": 12684.0,
-          "sma200": 13247.0,
-          "bb_lower": 12137.0
-        },
-        {
-          "date": "2026-05-14",
-          "close": 12133.0,
-          "sma60": 12599.0,
-          "sma200": 13228.0,
-          "bb_lower": 11962.0
-        },
-        {
-          "date": "2026-05-19",
-          "close": 12238.0,
-          "sma60": 12535.0,
-          "sma200": 13211.0,
-          "bb_lower": 11908.0
-        },
-        {
-          "date": "2026-05-22",
-          "close": 12422.0,
-          "sma60": 12477.0,
-          "sma200": 13198.0,
-          "bb_lower": 11983.0
-        },
-        {
-          "date": "2026-05-28",
-          "close": 12163.0,
-          "sma60": 12433.0,
-          "sma200": 13188.0,
-          "bb_lower": 11987.0
-        },
-        {
-          "date": "2026-06-02",
-          "close": 12203.0,
-          "sma60": 12402.0,
-          "sma200": 13179.0,
-          "bb_lower": 11993.0
-        },
-        {
-          "date": "2026-06-08",
-          "close": 12298.0,
-          "sma60": 12376.0,
-          "sma200": 13173.0,
-          "bb_lower": 11988.0
-        },
-        {
-          "date": "2026-06-11",
-          "close": 12293.0,
-          "sma60": 12359.0,
-          "sma200": 13166.0,
-          "bb_lower": 11993.0
-        },
-        {
-          "date": "2026-06-16",
-          "close": 12620.0,
-          "sma60": 12357.0,
-          "sma200": 13160.0,
-          "bb_lower": 12006.0
-        },
-        {
-          "date": "2026-06-19",
-          "close": 12814.0,
-          "sma60": 12382.0,
-          "sma200": 13153.0,
-          "bb_lower": 11997.0
-        },
-        {
-          "date": "2026-06-24",
-          "close": 12928.0,
-          "sma60": 12416.0,
-          "sma200": 13152.0,
-          "bb_lower": 11949.0
-        },
-        {
-          "date": "2026-06-29",
-          "close": 13003.0,
-          "sma60": 12464.0,
-          "sma200": 13153.0,
-          "bb_lower": 11985.0
-        },
-        {
-          "date": "2026-07-02",
-          "close": 13037.0,
-          "sma60": 12509.0,
-          "sma200": 13156.0,
-          "bb_lower": 12103.0
-        },
-        {
-          "date": "2026-07-07",
-          "close": 13018.0,
-          "sma60": 12539.0,
-          "sma200": 13157.0,
-          "bb_lower": 12321.0
-        },
-        {
-          "date": "2026-07-10",
-          "close": 12590.0,
-          "sma60": 12538.0,
-          "sma200": 13151.0,
-          "bb_lower": 12510.0
-        },
-        {
-          "date": "2026-07-15",
-          "close": 12337.0,
-          "sma60": 12526.0,
-          "sma200": 13142.0,
-          "bb_lower": 12355.0
-        },
-        {
-          "date": "2026-07-21",
-          "close": 12193.0,
-          "sma60": 12499.0,
-          "sma200": 13129.0,
-          "bb_lower": 12106.0
-        },
-        {
-          "date": "2026-07-24",
-          "close": 11870.0,
-          "sma60": 12471.0,
-          "sma200": 13114.0,
-          "bb_lower": 11829.0
-        },
-        {
-          "date": "2026-07-29",
-          "close": 12070.0,
-          "sma60": 12453.0,
-          "sma200": 13101.0,
-          "bb_lower": 11691.0
-        },
-        {
-          "date": "2026-08-03",
-          "close": 12154.0,
-          "sma60": 12443.0,
-          "sma200": 13089.0,
-          "bb_lower": 11687.0
-        },
-        {
-          "date": "2026-08-06",
-          "close": 12129.0,
-          "sma60": 12434.0,
-          "sma200": 13072.0,
-          "bb_lower": 11827.0
-        },
-        {
-          "date": "2026-08-11",
-          "close": 11995.0,
-          "sma60": 12431.0,
-          "sma200": 13049.0,
-          "bb_lower": 11881.0
-        },
-        {
-          "date": "2026-08-14",
-          "close": 11900.0,
-          "sma60": 12417.0,
-          "sma200": 13021.0,
-          "bb_lower": 11844.0
-        },
-        {
-          "date": "2026-08-20",
-          "close": 11611.0,
-          "sma60": 12387.0,
-          "sma200": 12986.0,
-          "bb_lower": 11656.0
-        },
-        {
-          "date": "2026-08-25",
-          "close": 11496.0,
-          "sma60": 12345.0,
-          "sma200": 12951.0,
-          "bb_lower": 11450.0
-        },
-        {
-          "date": "2026-08-28",
-          "close": 11471.0,
-          "sma60": 12307.0,
-          "sma200": 12920.0,
-          "bb_lower": 11325.0
-        },
-        {
-          "date": "2026-09-02",
-          "close": 11292.0,
-          "sma60": 12257.0,
-          "sma200": 12883.0,
-          "bb_lower": 11185.0
-        },
-        {
-          "date": "2026-09-07",
-          "close": 11078.0,
-          "sma60": 12205.0,
-          "sma200": 12842.0,
-          "bb_lower": 11062.0
-        },
-        {
-          "date": "2026-09-10",
-          "close": 10778.0,
-          "sma60": 12123.0,
-          "sma200": 12794.0,
-          "bb_lower": 10791.0
-        },
-        {
-          "date": "2026-09-15",
-          "close": 10827.0,
-          "sma60": 12023.0,
-          "sma200": 12742.0,
-          "bb_lower": 10626.0
-        },
-        {
-          "date": "2026-09-18",
-          "close": 11027.0,
-          "sma60": 11926.0,
-          "sma200": 12693.0,
-          "bb_lower": 10571.0
-        },
-        {
-          "date": "2026-09-23",
-          "close": 10908.0,
-          "sma60": 11823.0,
-          "sma200": 12644.0,
-          "bb_lower": 10571.0
-        },
-        {
-          "date": "2026-09-30",
-          "close": 10514.0,
-          "sma60": 11700.0,
-          "sma200": 12591.0,
-          "bb_lower": 10432.0
-        },
-        {
-          "date": "2026-10-06",
-          "close": 10365.0,
-          "sma60": 11571.0,
-          "sma200": 12536.0,
-          "bb_lower": 10302.0
-        },
-        {
-          "date": "2026-10-12",
-          "close": 10230.0,
-          "sma60": 11453.0,
-          "sma200": 12479.0,
-          "bb_lower": 10097.0
-        },
-        {
-          "date": "2026-10-15",
-          "close": 10624.0,
-          "sma60": 11356.0,
-          "sma200": 12427.0,
-          "bb_lower": 10043.0
-        },
-        {
-          "date": "2026-10-20",
-          "close": 10443.0,
-          "sma60": 11271.0,
-          "sma200": 12374.0,
-          "bb_lower": 10024.0
-        },
-        {
-          "date": "2026-10-23",
-          "close": 10244.0,
-          "sma60": 11187.0,
-          "sma200": 12317.0,
-          "bb_lower": 10078.0
-        },
-        {
-          "date": "2026-10-28",
-          "close": 10394.0,
-          "sma60": 11100.0,
-          "sma200": 12265.0,
-          "bb_lower": 10131.0
-        },
-        {
-          "date": "2026-11-02",
-          "close": 10800.0,
-          "sma60": 11026.0,
-          "sma200": 12216.0,
-          "bb_lower": 10094.0
-        },
-        {
-          "date": "2026-11-05",
-          "close": 11395.0,
-          "sma60": 10976.0,
-          "sma200": 12176.0,
-          "bb_lower": 9913.0
-        },
-        {
-          "date": "2026-11-10",
-          "close": 11845.0,
-          "sma60": 10961.0,
-          "sma200": 12144.0,
-          "bb_lower": 9740.0
-        },
-        {
-          "date": "2026-11-13",
-          "close": 11630.0,
-          "sma60": 10953.0,
-          "sma200": 12113.0,
-          "bb_lower": 9718.0
-        },
-        {
-          "date": "2026-11-18",
-          "close": 11755.0,
-          "sma60": 10959.0,
-          "sma200": 12088.0,
-          "bb_lower": 9836.0
-        },
-        {
-          "date": "2026-11-23",
-          "close": 12150.0,
-          "sma60": 10984.0,
-          "sma200": 12071.0,
-          "bb_lower": 10198.0
-        },
-        {
-          "date": "2026-11-26",
-          "close": 12320.0,
-          "sma60": 11017.0,
-          "sma200": 12060.0,
-          "bb_lower": 10692.0
-        },
-        {
-          "date": "2026-12-01",
-          "close": 12225.0,
-          "sma60": 11056.0,
-          "sma200": 12040.0,
-          "bb_lower": 11233.0
-        },
-        {
-          "date": "2026-12-04",
-          "close": 11930.0,
-          "sma60": 11092.0,
-          "sma200": 12013.0,
-          "bb_lower": 11541.0
-        },
-        {
-          "date": "2026-12-09",
-          "close": 12100.0,
-          "sma60": 11151.0,
-          "sma200": 11988.0,
-          "bb_lower": 11589.0
-        },
-        {
-          "date": "2026-12-14",
-          "close": 12120.0,
-          "sma60": 11214.0,
-          "sma200": 11968.0,
-          "bb_lower": 11739.0
-        },
-        {
-          "date": "2026-12-17",
-          "close": 12245.0,
-          "sma60": 11281.0,
-          "sma200": 11951.0,
-          "bb_lower": 11832.0
-        },
-        {
-          "date": "2026-12-21",
-          "close": 12255.0,
-          "sma60": 11323.0,
-          "sma200": 11942.0,
-          "bb_lower": 11836.0
+          "bb_lower": 7385.0
         }
       ]
     },
@@ -17568,6 +16945,662 @@
           "sma60": 255.71,
           "sma200": 249.71,
           "bb_lower": 244.52
+        }
+      ]
+    },
+    {
+      "ticker": "195930",
+      "name": "TIGER 유로스탁스50(합성 H)",
+      "category": "유럽",
+      "asset_type": "KR_ETF",
+      "currency": "KRW",
+      "data_source": "FDR",
+      "f_score": null,
+      "f_score_max": null,
+      "f_score_exempt": true,
+      "passed_fundamental": true,
+      "stale": false,
+      "as_of_date": "2026-12-21",
+      "close": 22435.0,
+      "change_1d_pct": 1.36,
+      "high_52w": 24195.0,
+      "low_52w": 19770.0,
+      "pos_52w_pct": 60.2,
+      "mdd_52w_pct": -7.27,
+      "rsi_14": 49.1,
+      "macd": {
+        "macd": -102.679,
+        "signal": -70.381,
+        "histogram": -32.298,
+        "prev_histogram": -54.666,
+        "turning_up": true,
+        "state": "REBOUND_TURN",
+        "label": "MACD 반등 전환"
+      },
+      "bb_pct_b": 0.5,
+      "disparity_60_pct": -0.78,
+      "disparity_200_pct": 0.16,
+      "vol_20d_ann_pct": 20.09,
+      "vol_60d_ann_pct": 18.21,
+      "vol_20d_peak_60d_pct": 26.04,
+      "vol_state": "CALMING_AFTER_PULLBACK",
+      "forward_pe": null,
+      "trailing_pe": null,
+      "per_discount_pct": null,
+      "target_price": null,
+      "target_upside_pct": null,
+      "score_breakdown": {
+        "drawdown_oversold": 10.8,
+        "trend_valuation": 16.6,
+        "volatility_calming": 23.6
+      },
+      "score_reasons": {
+        "drawdown_oversold": "52주 고점 대비 -7.3%, RSI(14) 49.1, 볼린저 %B 0.50",
+        "trend_valuation": "200일선 이격 +0.2% · 60일선 이격 -0.8% · 52주 저~고점 내 위치 60%",
+        "volatility_calming": "변동성 고점 대비 진정 — 20일 연변동성 20.1% (60일 평균 18.2% · 60일 고점 26.0%)"
+      },
+      "summary_reason": "고점 대비 -7.3% · 200일선 이격 +0.2% 구간이며, 현재 '변동성 고점 대비 진정' 상태입니다.",
+      "total_score": 51.0,
+      "reason_tags": [
+        "52주 고점 대비 -7.3%",
+        "변동성 고점 대비 진정",
+        "52주 고점 대비 -7.3%"
+      ],
+      "chart_1y": [
+        {
+          "date": "2025-12-10",
+          "close": 20770.0,
+          "sma60": 20282.0,
+          "sma200": null,
+          "bb_lower": 19885.0
+        },
+        {
+          "date": "2025-12-15",
+          "close": 20780.0,
+          "sma60": 20348.0,
+          "sma200": null,
+          "bb_lower": 19875.0
+        },
+        {
+          "date": "2025-12-18",
+          "close": 20640.0,
+          "sma60": 20404.0,
+          "sma200": null,
+          "bb_lower": 20012.0
+        },
+        {
+          "date": "2025-12-23",
+          "close": 20840.0,
+          "sma60": 20457.0,
+          "sma200": null,
+          "bb_lower": 20378.0
+        },
+        {
+          "date": "2025-12-29",
+          "close": 20945.0,
+          "sma60": 20515.0,
+          "sma200": null,
+          "bb_lower": 20522.0
+        },
+        {
+          "date": "2026-01-05",
+          "close": 21420.0,
+          "sma60": 20572.0,
+          "sma200": null,
+          "bb_lower": 20535.0
+        },
+        {
+          "date": "2026-01-08",
+          "close": 21480.0,
+          "sma60": 20637.0,
+          "sma200": null,
+          "bb_lower": 20408.0
+        },
+        {
+          "date": "2026-01-13",
+          "close": 21840.0,
+          "sma60": 20712.0,
+          "sma200": null,
+          "bb_lower": 20368.0
+        },
+        {
+          "date": "2026-01-16",
+          "close": 21965.0,
+          "sma60": 20789.0,
+          "sma200": null,
+          "bb_lower": 20385.0
+        },
+        {
+          "date": "2026-01-21",
+          "close": 21440.0,
+          "sma60": 20834.0,
+          "sma200": null,
+          "bb_lower": 20597.0
+        },
+        {
+          "date": "2026-01-26",
+          "close": 21365.0,
+          "sma60": 20874.0,
+          "sma200": null,
+          "bb_lower": 20825.0
+        },
+        {
+          "date": "2026-01-29",
+          "close": 21420.0,
+          "sma60": 20921.0,
+          "sma200": null,
+          "bb_lower": 21119.0
+        },
+        {
+          "date": "2026-02-03",
+          "close": 21705.0,
+          "sma60": 20977.0,
+          "sma200": null,
+          "bb_lower": 21221.0
+        },
+        {
+          "date": "2026-02-06",
+          "close": 21400.0,
+          "sma60": 21038.0,
+          "sma200": null,
+          "bb_lower": 21235.0
+        },
+        {
+          "date": "2026-02-11",
+          "close": 21990.0,
+          "sma60": 21093.0,
+          "sma200": null,
+          "bb_lower": 21209.0
+        },
+        {
+          "date": "2026-02-19",
+          "close": 22110.0,
+          "sma60": 21178.0,
+          "sma200": null,
+          "bb_lower": 21182.0
+        },
+        {
+          "date": "2026-02-24",
+          "close": 22300.0,
+          "sma60": 21281.0,
+          "sma200": null,
+          "bb_lower": 21185.0
+        },
+        {
+          "date": "2026-02-27",
+          "close": 22250.0,
+          "sma60": 21380.0,
+          "sma200": null,
+          "bb_lower": 21230.0
+        },
+        {
+          "date": "2026-03-05",
+          "close": 21160.0,
+          "sma60": 21416.0,
+          "sma200": null,
+          "bb_lower": 21017.0
+        },
+        {
+          "date": "2026-03-10",
+          "close": 20780.0,
+          "sma60": 21417.0,
+          "sma200": null,
+          "bb_lower": 20558.0
+        },
+        {
+          "date": "2026-03-13",
+          "close": 20870.0,
+          "sma60": 21425.0,
+          "sma200": null,
+          "bb_lower": 20320.0
+        },
+        {
+          "date": "2026-03-18",
+          "close": 21065.0,
+          "sma60": 21426.0,
+          "sma200": null,
+          "bb_lower": 20092.0
+        },
+        {
+          "date": "2026-03-23",
+          "close": 19875.0,
+          "sma60": 21402.0,
+          "sma200": null,
+          "bb_lower": 19700.0
+        },
+        {
+          "date": "2026-03-26",
+          "close": 20350.0,
+          "sma60": 21373.0,
+          "sma200": null,
+          "bb_lower": 19601.0
+        },
+        {
+          "date": "2026-03-31",
+          "close": 20025.0,
+          "sma60": 21327.0,
+          "sma200": null,
+          "bb_lower": 19696.0
+        },
+        {
+          "date": "2026-04-03",
+          "close": 20660.0,
+          "sma60": 21296.0,
+          "sma200": null,
+          "bb_lower": 19735.0
+        },
+        {
+          "date": "2026-04-08",
+          "close": 21330.0,
+          "sma60": 21265.0,
+          "sma200": null,
+          "bb_lower": 19717.0
+        },
+        {
+          "date": "2026-04-13",
+          "close": 21205.0,
+          "sma60": 21250.0,
+          "sma200": 20407.0,
+          "bb_lower": 19575.0
+        },
+        {
+          "date": "2026-04-16",
+          "close": 21600.0,
+          "sma60": 21237.0,
+          "sma200": 20448.0,
+          "bb_lower": 19467.0
+        },
+        {
+          "date": "2026-04-21",
+          "close": 21690.0,
+          "sma60": 21242.0,
+          "sma200": 20486.0,
+          "bb_lower": 19640.0
+        },
+        {
+          "date": "2026-04-24",
+          "close": 21405.0,
+          "sma60": 21239.0,
+          "sma200": 20520.0,
+          "bb_lower": 19914.0
+        },
+        {
+          "date": "2026-04-29",
+          "close": 21285.0,
+          "sma60": 21224.0,
+          "sma200": 20550.0,
+          "bb_lower": 20532.0
+        },
+        {
+          "date": "2026-05-06",
+          "close": 21580.0,
+          "sma60": 21219.0,
+          "sma200": 20579.0,
+          "bb_lower": 20895.0
+        },
+        {
+          "date": "2026-05-11",
+          "close": 21580.0,
+          "sma60": 21224.0,
+          "sma200": 20610.0,
+          "bb_lower": 21090.0
+        },
+        {
+          "date": "2026-05-14",
+          "close": 21560.0,
+          "sma60": 21201.0,
+          "sma200": 20639.0,
+          "bb_lower": 21120.0
+        },
+        {
+          "date": "2026-05-19",
+          "close": 21410.0,
+          "sma60": 21165.0,
+          "sma200": 20666.0,
+          "bb_lower": 21001.0
+        },
+        {
+          "date": "2026-05-22",
+          "close": 21845.0,
+          "sma60": 21145.0,
+          "sma200": 20699.0,
+          "bb_lower": 20948.0
+        },
+        {
+          "date": "2026-05-28",
+          "close": 22005.0,
+          "sma60": 21137.0,
+          "sma200": 20737.0,
+          "bb_lower": 20863.0
+        },
+        {
+          "date": "2026-06-02",
+          "close": 22370.0,
+          "sma60": 21188.0,
+          "sma200": 20782.0,
+          "bb_lower": 20985.0
+        },
+        {
+          "date": "2026-06-08",
+          "close": 21825.0,
+          "sma60": 21252.0,
+          "sma200": 20825.0,
+          "bb_lower": 21011.0
+        },
+        {
+          "date": "2026-06-11",
+          "close": 21865.0,
+          "sma60": 21311.0,
+          "sma200": 20865.0,
+          "bb_lower": 21088.0
+        },
+        {
+          "date": "2026-06-16",
+          "close": 22875.0,
+          "sma60": 21410.0,
+          "sma200": 20915.0,
+          "bb_lower": 21100.0
+        },
+        {
+          "date": "2026-06-19",
+          "close": 23070.0,
+          "sma60": 21546.0,
+          "sma200": 20963.0,
+          "bb_lower": 21513.0
+        },
+        {
+          "date": "2026-06-24",
+          "close": 22905.0,
+          "sma60": 21683.0,
+          "sma200": 21011.0,
+          "bb_lower": 21608.0
+        },
+        {
+          "date": "2026-06-29",
+          "close": 22915.0,
+          "sma60": 21829.0,
+          "sma200": 21061.0,
+          "bb_lower": 21747.0
+        },
+        {
+          "date": "2026-07-02",
+          "close": 23255.0,
+          "sma60": 21960.0,
+          "sma200": 21115.0,
+          "bb_lower": 21895.0
+        },
+        {
+          "date": "2026-07-07",
+          "close": 23470.0,
+          "sma60": 22093.0,
+          "sma200": 21177.0,
+          "bb_lower": 22128.0
+        },
+        {
+          "date": "2026-07-10",
+          "close": 23330.0,
+          "sma60": 22180.0,
+          "sma200": 21232.0,
+          "bb_lower": 22598.0
+        },
+        {
+          "date": "2026-07-15",
+          "close": 23150.0,
+          "sma60": 22250.0,
+          "sma200": 21282.0,
+          "bb_lower": 22627.0
+        },
+        {
+          "date": "2026-07-21",
+          "close": 22900.0,
+          "sma60": 22316.0,
+          "sma200": 21331.0,
+          "bb_lower": 22571.0
+        },
+        {
+          "date": "2026-07-24",
+          "close": 22840.0,
+          "sma60": 22396.0,
+          "sma200": 21381.0,
+          "bb_lower": 22583.0
+        },
+        {
+          "date": "2026-07-29",
+          "close": 23100.0,
+          "sma60": 22490.0,
+          "sma200": 21431.0,
+          "bb_lower": 22666.0
+        },
+        {
+          "date": "2026-08-03",
+          "close": 23625.0,
+          "sma60": 22591.0,
+          "sma200": 21481.0,
+          "bb_lower": 22634.0
+        },
+        {
+          "date": "2026-08-06",
+          "close": 23850.0,
+          "sma60": 22700.0,
+          "sma200": 21537.0,
+          "bb_lower": 22515.0
+        },
+        {
+          "date": "2026-08-11",
+          "close": 24055.0,
+          "sma60": 22827.0,
+          "sma200": 21592.0,
+          "bb_lower": 22495.0
+        },
+        {
+          "date": "2026-08-14",
+          "close": 24195.0,
+          "sma60": 22971.0,
+          "sma200": 21649.0,
+          "bb_lower": 22538.0
+        },
+        {
+          "date": "2026-08-20",
+          "close": 23740.0,
+          "sma60": 23076.0,
+          "sma200": 21696.0,
+          "bb_lower": 22825.0
+        },
+        {
+          "date": "2026-08-25",
+          "close": 23815.0,
+          "sma60": 23152.0,
+          "sma200": 21741.0,
+          "bb_lower": 23051.0
+        },
+        {
+          "date": "2026-08-28",
+          "close": 23605.0,
+          "sma60": 23228.0,
+          "sma200": 21789.0,
+          "bb_lower": 23445.0
+        },
+        {
+          "date": "2026-09-02",
+          "close": 23230.0,
+          "sma60": 23304.0,
+          "sma200": 21838.0,
+          "bb_lower": 23360.0
+        },
+        {
+          "date": "2026-09-07",
+          "close": 23400.0,
+          "sma60": 23366.0,
+          "sma200": 21880.0,
+          "bb_lower": 23171.0
+        },
+        {
+          "date": "2026-09-10",
+          "close": 23270.0,
+          "sma60": 23394.0,
+          "sma200": 21919.0,
+          "bb_lower": 23086.0
+        },
+        {
+          "date": "2026-09-15",
+          "close": 22810.0,
+          "sma60": 23391.0,
+          "sma200": 21961.0,
+          "bb_lower": 22861.0
+        },
+        {
+          "date": "2026-09-18",
+          "close": 23050.0,
+          "sma60": 23389.0,
+          "sma200": 22005.0,
+          "bb_lower": 22688.0
+        },
+        {
+          "date": "2026-09-23",
+          "close": 23095.0,
+          "sma60": 23396.0,
+          "sma200": 22043.0,
+          "bb_lower": 22644.0
+        },
+        {
+          "date": "2026-09-30",
+          "close": 23200.0,
+          "sma60": 23396.0,
+          "sma200": 22082.0,
+          "bb_lower": 22726.0
+        },
+        {
+          "date": "2026-10-06",
+          "close": 22905.0,
+          "sma60": 23358.0,
+          "sma200": 22113.0,
+          "bb_lower": 22620.0
+        },
+        {
+          "date": "2026-10-12",
+          "close": 22740.0,
+          "sma60": 23338.0,
+          "sma200": 22142.0,
+          "bb_lower": 22540.0
+        },
+        {
+          "date": "2026-10-15",
+          "close": 22570.0,
+          "sma60": 23319.0,
+          "sma200": 22169.0,
+          "bb_lower": 22473.0
+        },
+        {
+          "date": "2026-10-20",
+          "close": 22455.0,
+          "sma60": 23299.0,
+          "sma200": 22195.0,
+          "bb_lower": 22332.0
+        },
+        {
+          "date": "2026-10-23",
+          "close": 22245.0,
+          "sma60": 23264.0,
+          "sma200": 22217.0,
+          "bb_lower": 22165.0
+        },
+        {
+          "date": "2026-10-28",
+          "close": 22515.0,
+          "sma60": 23226.0,
+          "sma200": 22240.0,
+          "bb_lower": 22091.0
+        },
+        {
+          "date": "2026-11-02",
+          "close": 22470.0,
+          "sma60": 23182.0,
+          "sma200": 22258.0,
+          "bb_lower": 22196.0
+        },
+        {
+          "date": "2026-11-05",
+          "close": 22910.0,
+          "sma60": 23118.0,
+          "sma200": 22274.0,
+          "bb_lower": 22198.0
+        },
+        {
+          "date": "2026-11-10",
+          "close": 22995.0,
+          "sma60": 23052.0,
+          "sma200": 22287.0,
+          "bb_lower": 22163.0
+        },
+        {
+          "date": "2026-11-13",
+          "close": 23405.0,
+          "sma60": 23012.0,
+          "sma200": 22311.0,
+          "bb_lower": 21896.0
+        },
+        {
+          "date": "2026-11-18",
+          "close": 22670.0,
+          "sma60": 22972.0,
+          "sma200": 22334.0,
+          "bb_lower": 21917.0
+        },
+        {
+          "date": "2026-11-23",
+          "close": 21785.0,
+          "sma60": 22896.0,
+          "sma200": 22343.0,
+          "bb_lower": 21785.0
+        },
+        {
+          "date": "2026-11-26",
+          "close": 21900.0,
+          "sma60": 22810.0,
+          "sma200": 22350.0,
+          "bb_lower": 21574.0
+        },
+        {
+          "date": "2026-12-01",
+          "close": 22560.0,
+          "sma60": 22756.0,
+          "sma200": 22364.0,
+          "bb_lower": 21577.0
+        },
+        {
+          "date": "2026-12-04",
+          "close": 22805.0,
+          "sma60": 22729.0,
+          "sma200": 22382.0,
+          "bb_lower": 21607.0
+        },
+        {
+          "date": "2026-12-09",
+          "close": 22680.0,
+          "sma60": 22698.0,
+          "sma200": 22393.0,
+          "bb_lower": 21618.0
+        },
+        {
+          "date": "2026-12-14",
+          "close": 22230.0,
+          "sma60": 22675.0,
+          "sma200": 22401.0,
+          "bb_lower": 21729.0
+        },
+        {
+          "date": "2026-12-17",
+          "close": 22090.0,
+          "sma60": 22635.0,
+          "sma200": 22400.0,
+          "bb_lower": 21659.0
+        },
+        {
+          "date": "2026-12-21",
+          "close": 22435.0,
+          "sma60": 22610.0,
+          "sma200": 22400.0,
+          "bb_lower": 21771.0
         }
       ]
     },
@@ -19071,7 +19104,7 @@
       "chart_1y": [
         {
           "date": "2025-12-18",
-          "close": 271.24,
+          "close": 271.25,
           "sma60": 265.93,
           "sma200": null,
           "bb_lower": 266.92

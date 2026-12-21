@@ -1043,6 +1043,45 @@ function renderRadarView() {
             : ""
         }
 
+        ${(() => {
+          const ab = selectedItem.ai_briefing;
+          if (ab && ab.news_summary) {
+            const bulls = (ab.bull_points || [])
+              .map((p) => `<div>• ${escapeHtml(p)}</div>`)
+              .join("");
+            const bears = (ab.bear_points || [])
+              .map((p) => `<div>• ${escapeHtml(p)}</div>`)
+              .join("");
+            return `
+              <div class="ai-briefing-card">
+                <div class="ai-briefing-head">
+                  <div class="ai-briefing-title">✨ Gemini AI 뉴스 &amp; Bull/Bear 브리핑</div>
+                  <span class="status-dot-badge badge-ai">${escapeHtml(ab.model || "gemini-flash-latest")} · ${escapeHtml(ab.generated_date || "")}</span>
+                </div>
+                <div class="ai-briefing-summary">${escapeHtml(ab.news_summary)}</div>
+                <div class="ai-bull-bear-grid">
+                  <div class="ai-point-box bull">
+                    <div class="ai-point-label">매수 찬성 (Bull) 핵심 논거</div>
+                    ${bulls || "<div>• —</div>"}
+                  </div>
+                  <div class="ai-point-box bear">
+                    <div class="ai-point-label">주의할 리스크 (Bear)</div>
+                    ${bears || "<div>• —</div>"}
+                  </div>
+                </div>
+                <div class="ai-briefing-note">※ 정량 지표와 최신 헤드라인(${Number(ab.headlines_used || 0)}건) 기반 참고용 AI 요약이며 투자 권유가 아닙니다.</div>
+              </div>
+            `;
+          }
+          if (
+            Number(selectedItem.total_score || 0) >= 75 &&
+            selectedItem.passed_fundamental !== false
+          ) {
+            return `<div class="ai-briefing-placeholder">✨ GitHub Secrets에 <code>GEMINI_API_KEY</code>를 등록하면 75점 이상 최상위 2개 종목의 최신 뉴스 요약 및 Bull/Bear 브리핑이 자동으로 여기에 표시됩니다.</div>`;
+          }
+          return "";
+        })()}
+
         <div class="radar-detail-grid">
           <div>
             <div class="ts-chart-wrap compact">
@@ -1099,6 +1138,7 @@ function renderRadarView() {
                     ${fBadge}
                     <span class="status-dot-badge badge-muted">MDD ${item.mdd_52w_pct}%</span>
                     <span class="status-dot-badge badge-muted">RSI ${item.rsi_14 ?? "-"}</span>
+                    ${item.ai_briefing?.news_summary ? `<span class="status-dot-badge badge-ai">AI 브리핑</span>` : ""}
                     ${item.macd?.state === "BULLISH_CROSS" || item.macd?.state === "REBOUND_TURN" ? `<span class="status-dot-badge badge-normal">${escapeHtml(item.macd.label)}</span>` : ""}
                   </div>
                   <div style="display:flex;align-items:center;gap:10px;">

@@ -7,6 +7,15 @@ on:
     # Tue-Sat 07:10 KST (Mon-Fri 22:10 UTC) after US market close
     - cron: "10 22 * * 1-5"
   workflow_dispatch:
+    inputs:
+      send_test_alert:
+        description: "Send test Gmail/Discord alert immediately"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
 
 permissions:
   contents: write
@@ -35,13 +44,28 @@ jobs:
         run: python scripts/engine_core.py
 
       - name: Run Engine 2 (radar_signals.json)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python scripts/engine_radar.py
+
+      - name: Send Gmail / Discord Alert
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          ALERT_TO_EMAIL: ${{ secrets.ALERT_TO_EMAIL }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          SITE_URL: "https://kimhyungmi.github.io/etf-dca-app/"
+          FORCE_NOTIFY: ${{ github.event_name == 'workflow_dispatch' && inputs.send_test_alert == 'true' && 'true' || 'false' }}
+        run: python scripts/notify_alert.py
 
       - name: Commit and push updated market JSONs
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/data/core_market.json docs/data/radar_signals.json
+          if [ -f docs/data/alert_state.json ]; then
+            git add docs/data/alert_state.json
+          fi
           if git diff --cached --quiet; then
             echo "No changes in market JSON files"
           else
