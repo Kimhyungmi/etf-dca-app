@@ -190,14 +190,15 @@ def _esc(val: Any) -> str:
     return html.escape(str(val if val is not None else ""))
 
 
-def _signal_color(level: int) -> Tuple[str, str]:
+def _signal_color(level: int) -> Tuple[str, str, str]:
+    """Return (text_color, bg_color, border_color) for light high-contrast email badges."""
     if level >= 3:
-        return "#f87171", "rgba(248,113,113,0.16)"
+        return "#b91c1c", "#fef2f2", "#fecaca"
     if level == 2:
-        return "#fbbf24", "rgba(251,191,36,0.16)"
+        return "#b45309", "#fffbeb", "#fde68a"
     if level == 1:
-        return "#38bdf8", "rgba(56,189,248,0.16)"
-    return "#94a3b8", "rgba(148,163,184,0.14)"
+        return "#0369a1", "#f0f9ff", "#bae6fd"
+    return "#475569", "#f8fafc", "#cbd5e1"
 
 
 def build_subject(trigger_info: Dict[str, Any], today_str: str) -> str:
@@ -292,68 +293,160 @@ def build_html_email(
     macro = core_market.get("macro") or {}
     gold = core_market.get("krx_gold_premium") or {}
     hmm = longterm_ts.get("hmm_regime") or {}
+    flags = core_market.get("regime_flags") or {}
     strong_items = extract_strong_radar(radar_signals)
     new_set = set(trigger_info.get("new_strong_tickers") or [])
 
     trigger_badges_html = "".join(
-        f'<span style="display:inline-block;padding:4px 10px;margin:2px 4px 2px 0;'
-        f'border-radius:999px;background:rgba(56,189,248,0.16);color:#38bdf8;'
-        f'border:1px solid rgba(56,189,248,0.35);font-size:12px;font-weight:700;">'
+        f'<span style="display:inline-block;padding:4px 10px;margin:2px 6px 2px 0;'
+        f'border-radius:999px;background:#e0f2fe;color:#0369a1;'
+        f'border:1px solid #bae6fd;font-size:12px;font-weight:700;">'
         f"{_esc(lbl)}</span>"
         for lbl in (trigger_info.get("reason_labels") or ["시장 리포트"])
     )
 
     hmm_prob = hmm.get("crisis_prob_pct")
     hmm_alert = bool(hmm.get("crisis_alert") or (float(hmm_prob or 0) >= 60.0))
-    hmm_color = "#f87171" if hmm_alert else "#4ade80"
+    credit_alert = bool(flags.get("credit_crunch_alert"))
+    c_blocked = credit_alert or hmm_alert
 
-    def _macro_cell(label: str, value: str, badge: str, warn: bool = False) -> str:
-        b_col = "#fbbf24" if warn else "#cbd5e1"
-        b_bg = "rgba(251,191,36,0.14)" if warn else "rgba(148,163,184,0.14)"
+    # Today's 10-second takeaway hero summary
+    core_etfs = core_market.get("core_etfs") or []
+    highlighted_core = [
+        f"{e.get('short_name')}({e.get('signal_label', '기회')})"
+        for e in core_etfs
+        if int(e.get("signal_level") or 0) >= 2
+    ]
+    core_takeaway = (
+        " · ".join(highlighted_core)
+        if highlighted_core
+        else "전 종목 평시/관심 구간"
+    )
+    if c_blocked:
+        hero_bg, hero_border, hero_accent = "#fef2f2", "#fecaca", "#b91c1c"
+        plan_rec = "B안(정량 틸팅) 권장 — 거시 리스크 경보로 C안 자동 차단"
+    elif strong_items:
+        hero_bg, hero_border, hero_accent = "#f0f9ff", "#bae6fd", "#0369a1"
+        plan_rec = "B안(코어) 또는 C안(레이더 소액 분할) 검토 가능"
+    else:
+        hero_bg, hero_border, hero_accent = "#f0fdf4", "#bbf7d0", "#15803d"
+        plan_rec = "B안(정량 틸팅) 권장 — 레이더 75점+ 종목 없음"
+
+    hero_box_html = (
+        f'<table role="presentation" width="100%" cellspacing="0" cellpadding="0" '
+        f'style="background:{hero_bg};border:1px solid {hero_border};border-left:4px solid {hero_accent};'
+        f'border-radius:10px;margin-bottom:22px;">'
+        '<tr><td style="padding:14px 16px;">'
+        f'<div style="font-size:13px;font-weight:800;color:{hero_accent};margin-bottom:8px;">오늘의 10초 핵심 결론</div>'
+        '<table role="presentation" width="100%" cellspacing="0" cellpadding="0">'
+        '<tr>'
+        '<td style="padding:3px 0;font-size:13px;color:#475569;width:92px;vertical-align:top;"><strong>권장 전략</strong></td>'
+        f'<td style="padding:3px 0;font-size:13.5px;color:#0f172a;font-weight:700;line-height:1.5;">{_esc(plan_rec)}</td>'
+        '</tr>'
+        '<tr>'
+        '<td style="padding:3px 0;font-size:13px;color:#475569;vertical-align:top;"><strong>코어 신호</strong></td>'
+        f'<td style="padding:3px 0;font-size:13.5px;color:#0f172a;line-height:1.5;">{_esc(core_takeaway)}</td>'
+        '</tr>'
+        '<tr>'
+        '<td style="padding:3px 0;font-size:13px;color:#475569;vertical-align:top;"><strong>레이더</strong></td>'
+        f'<td style="padding:3px 0;font-size:13.5px;color:#0f172a;line-height:1.5;">75점 이상 강력 기회 <strong>{len(strong_items)}종</strong></td>'
+        '</tr>'
+        '</table>'
+        '</td></tr></table>'
+    )
+
+    def _status_pill(text: str, tone: str) -> str:
+        palette = {
+            "ok": ("#15803d", "#f0fdf4", "#bbf7d0"),
+            "warn": ("#b45309", "#fffbeb", "#fde68a"),
+            "danger": ("#b91c1c", "#fef2f2", "#fecaca"),
+            "info": ("#0369a1", "#f0f9ff", "#bae6fd"),
+        }
+        fg, bg, bd = palette.get(tone, palette["info"])
         return (
-            '<td style="width:50%;padding:8px;vertical-align:top;">'
-            '<div style="background:#0f172a;border:1px solid #334155;border-radius:10px;padding:10px 12px;">'
-            f'<div style="font-size:11px;color:#94a3b8;margin-bottom:3px;">{_esc(label)}</div>'
-            f'<div style="font-size:15px;font-weight:700;color:#f8fafc;margin-bottom:4px;">{_esc(value)}</div>'
-            f'<span style="display:inline-block;font-size:11px;font-weight:600;color:{b_col};'
-            f'background:{b_bg};padding:2px 8px;border-radius:6px;">{_esc(badge)}</span>'
-            "</div></td>"
+            f'<span style="display:inline-block;padding:3px 9px;border-radius:999px;'
+            f'font-size:12px;font-weight:700;color:{fg};background:{bg};border:1px solid {bd};'
+            f'white-space:nowrap;">{_esc(text)}</span>'
         )
 
-    flags = core_market.get("regime_flags") or {}
+    def _macro_row(label: str, value: str, badge: str, tone: str, alt: bool) -> str:
+        row_bg = "#f8fafc" if alt else "#ffffff"
+        return (
+            f'<tr style="background:{row_bg};">'
+            f'<td style="padding:11px 12px;border-bottom:1px solid #e2e8f0;font-size:13.5px;color:#334155;font-weight:600;">{_esc(label)}</td>'
+            f'<td style="padding:11px 12px;border-bottom:1px solid #e2e8f0;font-size:14px;color:#0f172a;font-weight:700;text-align:right;white-space:nowrap;">{_esc(value)}</td>'
+            f'<td style="padding:11px 12px;border-bottom:1px solid #e2e8f0;text-align:right;">{_status_pill(badge, tone)}</td>'
+            '</tr>'
+        )
+
+    # Format macro values clearly (Copper/Gold scaled x1000 for readability)
+    cr_val = li.get("credit_risk", {}).get("value")
+    cr_str = f"{float(cr_val):.4f}" if isinstance(cr_val, (int, float)) else "-"
+    cr_badge = str(li.get("credit_risk", {}).get("badge", "-"))
+    cr_tone = "danger" if credit_alert else ("warn" if "약세" in cr_badge or "주의" in cr_badge else "ok")
+
+    ys_val = li.get("yield_spread", {}).get("value")
+    ys_str = f"{float(ys_val):+.3f}%p" if isinstance(ys_val, (int, float)) else "-"
+    ys_badge = str(li.get("yield_spread", {}).get("badge", "-"))
+    ys_tone = "warn" if flags.get("yield_curve_caution") else "ok"
+
+    mb_val = li.get("market_breadth", {}).get("value")
+    mb_str = f"{float(mb_val):.4f}" if isinstance(mb_val, (int, float)) else "-"
+    mb_badge = str(li.get("market_breadth", {}).get("badge", "-"))
+    mb_tone = "warn" if flags.get("narrow_market_breadth") else "ok"
+
+    cg_val = li.get("copper_gold_ratio", {}).get("value")
+    cg_str = f"{float(cg_val) * 1000.0:.2f} (×1000)" if isinstance(cg_val, (int, float)) else "-"
+    cg_badge = str(li.get("copper_gold_ratio", {}).get("badge", "-"))
+    cg_tone = "warn" if flags.get("copper_gold_defensive") else "ok"
+
     krw_val = macro.get("KRW=X", {}).get("value")
     krw_str = f"{float(krw_val):,.1f}원" if isinstance(krw_val, (int, float)) else "-"
     gold_prem = gold.get("estimated_premium_pct")
     gold_str = f"{float(gold_prem):+.2f}%" if isinstance(gold_prem, (int, float)) else "-"
-    ys_val = li.get("yield_spread", {}).get("value")
-    ys_str = f"{float(ys_val):+.3f}%p" if isinstance(ys_val, (int, float)) else "-"
+    gold_badge = str(gold.get("badge", "정상"))
+    gold_tone = "danger" if flags.get("krx_gold_overheated") else "ok"
+
+    hmm_str = f"{hmm.get('dominant_label', '-')} ({hmm_prob}%)"
+    hmm_badge = "위기 경보 (C안 차단)" if hmm_alert else "안정 국면"
+    hmm_tone = "danger" if hmm_alert else "ok"
+
+    macro_rows_html = "".join([
+        _macro_row("신용 (HYG/IEF)", cr_str, cr_badge, cr_tone, False),
+        _macro_row("장단기 금리차 (10Y-3M)", ys_str, ys_badge, ys_tone, True),
+        _macro_row("시장폭 (RSP/SPY)", mb_str, mb_badge, mb_tone, False),
+        _macro_row("경기 (구리/금)", cg_str, cg_badge, cg_tone, True),
+        _macro_row("원/달러 · KRX 금 괴리", f"{krw_str} / {gold_str}", gold_badge, gold_tone, False),
+        _macro_row("HMM 3국면 판정", hmm_str, hmm_badge, hmm_tone, True),
+    ])
 
     core_rows_html = []
-    for etf in core_market.get("core_etfs") or []:
+    for idx, etf in enumerate(core_etfs):
         dom = etf.get("domestic") or {}
         bg = dom.get("buy_guide") or {}
         chg = float(dom.get("change_1d_pct") or 0.0)
-        chg_color = "#4ade80" if chg >= 0 else "#f87171"
-        sig_col, sig_bg = _signal_color(int(etf.get("signal_level") or 0))
+        chg_color = "#16a34a" if chg >= 0 else "#dc2626"
+        sig_col, sig_bg, sig_bd = _signal_color(int(etf.get("signal_level") or 0))
         guide_str = (
             f"{_fmt_krw(bg.get('limit_1atr'))} / {_fmt_krw(bg.get('s1'))}"
             if bg.get("limit_1atr")
             else "-"
         )
+        row_bg = "#f8fafc" if idx % 2 == 1 else "#ffffff"
         core_rows_html.append(
-            "<tr>"
-            f'<td style="padding:10px 8px;border-bottom:1px solid #334155;color:#f8fafc;font-size:13px;">'
-            f'<strong>{_esc(etf.get("short_name"))}</strong>'
-            f'<div style="font-size:11px;color:#94a3b8;">{_esc(etf.get("ticker"))}</div></td>'
-            f'<td style="padding:10px 8px;border-bottom:1px solid #334155;text-align:right;font-size:13px;color:#f8fafc;">'
-            f'{_fmt_krw(dom.get("close"))}'
-            f'<div style="font-size:11px;color:{chg_color};">{_fmt_pct(chg)}</div></td>'
-            f'<td style="padding:10px 8px;border-bottom:1px solid #334155;text-align:center;">'
-            f'<span style="display:inline-block;padding:3px 8px;border-radius:999px;'
-            f'font-size:11px;font-weight:700;color:{sig_col};background:{sig_bg};">'
-            f'{_esc(etf.get("signal_label", "정상"))}</span></td>'
-            f'<td style="padding:10px 8px;border-bottom:1px solid #334155;text-align:right;font-size:12px;color:#cbd5e1;">'
-            f"{_esc(guide_str)}</td>"
+            f'<tr style="background:{row_bg};">'
+            '<td style="padding:12px 10px;border-bottom:1px solid #e2e8f0;color:#0f172a;">'
+            f'<div style="font-size:14px;font-weight:700;line-height:1.3;">{_esc(etf.get("short_name"))}</div>'
+            f'<div style="font-size:12px;color:#64748b;margin-top:2px;">{_esc(etf.get("ticker"))}</div></td>'
+            '<td style="padding:12px 10px;border-bottom:1px solid #e2e8f0;text-align:right;white-space:nowrap;">'
+            f'<div style="font-size:14px;font-weight:700;color:#0f172a;">{_fmt_krw(dom.get("close"))}</div>'
+            f'<div style="font-size:12px;font-weight:600;color:{chg_color};margin-top:2px;">{_fmt_pct(chg)}</div></td>'
+            '<td style="padding:12px 10px;border-bottom:1px solid #e2e8f0;text-align:center;">'
+            f'<span style="display:inline-block;padding:4px 10px;border-radius:999px;'
+            f'font-size:12px;font-weight:700;color:{sig_col};background:{sig_bg};border:1px solid {sig_bd};'
+            f'white-space:nowrap;">{_esc(etf.get("signal_label", "평시"))}</span></td>'
+            f'<td style="padding:12px 10px;border-bottom:1px solid #e2e8f0;text-align:right;font-size:13px;'
+            f'color:#334155;font-weight:600;white-space:nowrap;">{_esc(guide_str)}</td>'
             "</tr>"
         )
 
@@ -372,8 +465,9 @@ def build_html_email(
                 else f"F-Score {item.get('f_score')}/{item.get('f_score_max', 6)}"
             )
             new_tag = (
-                '<span style="display:inline-block;margin-left:6px;padding:1px 6px;border-radius:4px;'
-                'background:rgba(52,211,153,0.2);color:#34d399;font-size:10px;font-weight:700;">NEW</span>'
+                '<span style="display:inline-block;margin-left:6px;padding:2px 7px;border-radius:4px;'
+                'background:#dcfce7;color:#15803d;border:1px solid #bbf7d0;font-size:11px;font-weight:700;'
+                'vertical-align:middle;">NEW</span>'
                 if tkr in new_set
                 else ""
             )
@@ -382,54 +476,61 @@ def build_html_email(
             ab = item.get("ai_briefing")
             if isinstance(ab, dict) and ab.get("news_summary"):
                 bulls = "".join(
-                    f'<div style="margin-top:2px;">• {_esc(p)}</div>'
+                    f'<div style="margin-top:4px;line-height:1.6;">• {_esc(p)}</div>'
                     for p in (ab.get("bull_points") or [])
                 )
                 bears = "".join(
-                    f'<div style="margin-top:2px;">• {_esc(p)}</div>'
+                    f'<div style="margin-top:4px;line-height:1.6;">• {_esc(p)}</div>'
                     for p in (ab.get("bear_points") or [])
                 )
                 ai_html = (
-                    '<div style="margin-top:10px;padding:10px;border-radius:8px;'
-                    'background:rgba(139,92,246,0.10);border:1px solid rgba(167,139,250,0.35);">'
-                    f'<div style="font-size:11px;font-weight:700;color:#c4b5fd;margin-bottom:4px;">'
-                    f'Gemini AI 브리핑 ({_esc(ab.get("model", "gemini-flash-latest"))})</div>'
-                    f'<div style="font-size:12px;color:#f1f5f9;line-height:1.5;margin-bottom:6px;">'
+                    '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" '
+                    'style="margin-top:12px;background:#f5f3ff;border:1px solid #ddd6fe;border-radius:10px;">'
+                    '<tr><td style="padding:12px 14px;">'
+                    f'<div style="font-size:12.5px;font-weight:800;color:#4c1d95;margin-bottom:6px;">'
+                    f'Gemini AI 브리핑 <span style="font-weight:500;color:#6d28d9;">({_esc(ab.get("model", "gemini-flash-lite-latest"))})</span></div>'
+                    f'<div style="font-size:13px;color:#1e293b;line-height:1.65;margin-bottom:10px;">'
                     f'{_esc(ab.get("news_summary"))}</div>'
-                    f'<div style="font-size:11px;color:#86efac;margin-bottom:4px;"><strong>Bull:</strong>{bulls}</div>'
-                    f'<div style="font-size:11px;color:#fca5a5;"><strong>Bear:</strong>{bears}</div>'
-                    "</div>"
+                    '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" '
+                    'style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;margin-bottom:8px;">'
+                    '<tr><td style="padding:9px 12px;font-size:13px;color:#14532d;">'
+                    f'<div style="font-weight:800;font-size:12.5px;color:#15803d;margin-bottom:2px;">긍정 포인트 (Bull)</div>{bulls}'
+                    '</td></tr></table>'
+                    '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" '
+                    'style="background:#fef2f2;border:1px solid #fecaca;border-radius:8px;">'
+                    '<tr><td style="padding:9px 12px;font-size:13px;color:#7f1d1d;">'
+                    f'<div style="font-weight:800;font-size:12.5px;color:#b91c1c;margin-bottom:2px;">주의 리스크 (Bear)</div>{bears}'
+                    '</td></tr></table>'
+                    '</td></tr></table>'
                 )
 
             radar_cards_html.append(
-                '<div style="background:#0f172a;border:1px solid #334155;border-radius:10px;padding:12px;margin-bottom:10px;">'
-                '<div style="display:flex;justify-content:space-between;align-items:center;">'
-                f'<div style="font-size:14px;font-weight:700;color:#f8fafc;">{_esc(item.get("name"))} '
-                f'<span style="color:#94a3b8;font-size:12px;">({_esc(tkr)})</span>{new_tag}</div>'
-                f'<div style="font-size:14px;font-weight:800;color:#38bdf8;">{_esc(item.get("total_score"))}점</div>'
-                "</div>"
-                f'<div style="font-size:12px;color:#94a3b8;margin-top:3px;">{_esc(item.get("category"))} · {price_str} · '
+                '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" '
+                'style="background:#ffffff;border:1px solid #cbd5e1;border-radius:12px;margin-bottom:14px;">'
+                '<tr><td style="padding:14px 16px;">'
+                '<table role="presentation" width="100%" cellspacing="0" cellpadding="0">'
+                '<tr>'
+                f'<td align="left" style="vertical-align:middle;font-size:15px;font-weight:800;color:#0f172a;">'
+                f'{_esc(item.get("name"))} <span style="color:#64748b;font-size:13px;font-weight:600;">({_esc(tkr)})</span>{new_tag}</td>'
+                f'<td align="right" style="vertical-align:middle;white-space:nowrap;">'
+                f'<span style="display:inline-block;padding:4px 10px;border-radius:8px;background:#e0f2fe;'
+                f'color:#0284c7;font-size:16px;font-weight:800;">{_esc(item.get("total_score"))}점</span></td>'
+                '</tr></table>'
+                f'<div style="font-size:12.5px;color:#475569;margin-top:6px;line-height:1.5;">'
+                f'{_esc(item.get("category"))} · <strong>{price_str}</strong> · '
                 f'MDD {_esc(item.get("mdd_52w_pct"))}% · RSI {_esc(item.get("rsi_14"))} · {_esc(f_badge)}</div>'
-                f'<div style="font-size:12px;color:#cbd5e1;margin-top:6px;line-height:1.5;">'
+                f'<div style="font-size:13.5px;color:#1e293b;margin-top:8px;line-height:1.65;">'
                 f'{_esc(item.get("summary_reason", ""))}</div>'
                 f"{ai_html}"
-                "</div>"
+                '</td></tr></table>'
             )
     else:
         radar_cards_html.append(
-            '<div style="background:#0f172a;border:1px dashed #334155;border-radius:10px;'
-            'padding:14px;color:#94a3b8;font-size:13px;">'
+            '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" '
+            'style="background:#f8fafc;border:1px dashed #cbd5e1;border-radius:10px;">'
+            '<tr><td style="padding:14px 16px;color:#475569;font-size:13.5px;line-height:1.6;">'
             "현재 F-Score 통과 및 75점 이상 강력 기회 종목이 없습니다. 억지 진입 없이 B안(정량 틸팅)을 권장합니다."
-            "</div>"
-        )
-
-    c_plan_notice = ""
-    if flags.get("credit_crunch_alert") or hmm_alert:
-        c_plan_notice = (
-            '<div style="background:rgba(248,113,113,0.14);border:1px solid rgba(248,113,113,0.4);'
-            'border-radius:10px;padding:10px 12px;color:#fecaca;font-size:12px;margin-bottom:14px;">'
-            "<strong>거시 리스크 경보 발동 중:</strong> 개별주·섹터 공격 진입(C안)을 차단하고 B안(정량 틸팅)을 권장합니다."
-            "</div>"
+            "</td></tr></table>"
         )
 
     return f"""<!DOCTYPE html>
@@ -439,52 +540,44 @@ def build_html_email(
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ETF 분할매수 퀀트 리포트</title>
 </head>
-<body style="margin:0;padding:0;background:#0b1220;font-family:'Apple SD Gothic Neo','Malgun Gothic',-apple-system,Segoe UI,sans-serif;color:#f8fafc;">
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#0b1220;padding:20px 10px;">
+<body style="margin:0;padding:0;background:#f1f5f9;font-family:'Apple SD Gothic Neo','Malgun Gothic',-apple-system,Segoe UI,sans-serif;color:#0f172a;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f1f5f9;padding:24px 12px;">
     <tr>
       <td align="center">
-        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:620px;background:#1e293b;border:1px solid #334155;border-radius:14px;overflow:hidden;">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:640px;background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden;">
           <tr>
-            <td style="padding:20px 22px;background:#162033;border-bottom:1px solid #334155;">
-              <div style="font-size:18px;font-weight:800;color:#f8fafc;letter-spacing:-0.01em;">ETF 분할매수 퀀트 리포트</div>
-              <div style="font-size:12px;color:#94a3b8;margin-top:4px;">기준 시각: {_esc(now_kst.strftime('%Y-%m-%d %H:%M'))} KST</div>
-              <div style="margin-top:10px;">{trigger_badges_html}</div>
+            <td style="padding:22px 24px;background:#ffffff;border-bottom:2px solid #0284c7;">
+              <div style="font-size:21px;font-weight:800;color:#0f172a;letter-spacing:-0.02em;">ETF 분할매수 퀀트 리포트</div>
+              <div style="font-size:13px;color:#64748b;margin-top:4px;">기준 시각: {_esc(now_kst.strftime('%Y-%m-%d %H:%M'))} KST</div>
+              <div style="margin-top:12px;">{trigger_badges_html}</div>
             </td>
           </tr>
           <tr>
-            <td style="padding:18px 22px;">
-              {c_plan_notice}
+            <td style="padding:22px 24px;">
+              {hero_box_html}
 
-              <div style="font-size:14px;font-weight:700;color:#f8fafc;margin-bottom:8px;">1. 거시 선행지표 &amp; HMM 레짐</div>
-              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:0 -8px 16px -8px;">
-                <tr>
-                  {_macro_cell("신용 (HYG/IEF)", str(li.get("credit_risk", {}).get("value", "-")), str(li.get("credit_risk", {}).get("badge", "-")), bool(flags.get("credit_crunch_alert")))}
-                  {_macro_cell("장단기 금리차 (10Y-3M)", ys_str, str(li.get("yield_spread", {}).get("badge", "-")), bool(flags.get("yield_curve_caution")))}
-                </tr>
-                <tr>
-                  {_macro_cell("시장폭 (RSP/SPY)", str(li.get("market_breadth", {}).get("value", "-")), str(li.get("market_breadth", {}).get("badge", "-")), bool(flags.get("narrow_market_breadth")))}
-                  {_macro_cell("경기 (구리/금)", str(li.get("copper_gold_ratio", {}).get("value", "-")), str(li.get("copper_gold_ratio", {}).get("badge", "-")), bool(flags.get("copper_gold_defensive")))}
-                </tr>
-                <tr>
-                  {_macro_cell("원/달러 환율 · KRX 금 괴리", f"{krw_str} / {gold_str}", str(gold.get("badge", "정상")), bool(flags.get("krx_gold_overheated")))}
-                  <td style="width:50%;padding:8px;vertical-align:top;">
-                    <div style="background:#0f172a;border:1px solid #334155;border-radius:10px;padding:10px 12px;">
-                      <div style="font-size:11px;color:#94a3b8;margin-bottom:3px;">HMM 3국면 판정</div>
-                      <div style="font-size:15px;font-weight:700;color:{hmm_color};margin-bottom:4px;">{_esc(hmm.get("dominant_label", "-"))} ({_esc(hmm_prob)}%)</div>
-                      <span style="display:inline-block;font-size:11px;font-weight:600;color:{hmm_color};background:rgba(148,163,184,0.12);padding:2px 8px;border-radius:6px;">{'위기 경보 (C안 차단)' if hmm_alert else '안정 국면'}</span>
-                    </div>
-                  </td>
-                </tr>
+              <div style="font-size:16px;font-weight:800;color:#0f172a;margin:0 0 10px 0;">1. 거시 선행지표 &amp; HMM 레짐</div>
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;margin-bottom:24px;">
+                <thead>
+                  <tr style="background:#f1f5f9;">
+                    <th style="padding:9px 12px;text-align:left;font-size:12px;color:#475569;border-bottom:1px solid #e2e8f0;">지표</th>
+                    <th style="padding:9px 12px;text-align:right;font-size:12px;color:#475569;border-bottom:1px solid #e2e8f0;">현재 값</th>
+                    <th style="padding:9px 12px;text-align:right;font-size:12px;color:#475569;border-bottom:1px solid #e2e8f0;">상태</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {macro_rows_html}
+                </tbody>
               </table>
 
-              <div style="font-size:14px;font-weight:700;color:#f8fafc;margin-bottom:8px;">2. 코어 5종 신호 &amp; 지정가 가이드</div>
-              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;background:#0f172a;border:1px solid #334155;border-radius:10px;overflow:hidden;margin-bottom:18px;">
+              <div style="font-size:16px;font-weight:800;color:#0f172a;margin:0 0 10px 0;">2. 코어 5종 신호 &amp; 지정가 가이드</div>
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;margin-bottom:24px;">
                 <thead>
-                  <tr style="background:#162033;">
-                    <th style="padding:8px;text-align:left;font-size:11px;color:#94a3b8;border-bottom:1px solid #334155;">종목</th>
-                    <th style="padding:8px;text-align:right;font-size:11px;color:#94a3b8;border-bottom:1px solid #334155;">현재가</th>
-                    <th style="padding:8px;text-align:center;font-size:11px;color:#94a3b8;border-bottom:1px solid #334155;">신호</th>
-                    <th style="padding:8px;text-align:right;font-size:11px;color:#94a3b8;border-bottom:1px solid #334155;">-1ATR / S1</th>
+                  <tr style="background:#f1f5f9;">
+                    <th style="padding:9px 10px;text-align:left;font-size:12px;color:#475569;border-bottom:1px solid #e2e8f0;">종목</th>
+                    <th style="padding:9px 10px;text-align:right;font-size:12px;color:#475569;border-bottom:1px solid #e2e8f0;">현재가</th>
+                    <th style="padding:9px 10px;text-align:center;font-size:12px;color:#475569;border-bottom:1px solid #e2e8f0;">신호</th>
+                    <th style="padding:9px 10px;text-align:right;font-size:12px;color:#475569;border-bottom:1px solid #e2e8f0;">-1ATR / S1</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -492,18 +585,22 @@ def build_html_email(
                 </tbody>
               </table>
 
-              <div style="font-size:14px;font-weight:700;color:#f8fafc;margin-bottom:8px;">3. 기회포착 레이더 75점+ ({len(strong_items)}종)</div>
+              <div style="font-size:16px;font-weight:800;color:#0f172a;margin:0 0 10px 0;">3. 기회포착 레이더 75점+ ({len(strong_items)}종)</div>
               {''.join(radar_cards_html)}
 
-              <div style="text-align:center;margin:20px 0 6px;">
-                <a href="{_esc(site_url)}" style="display:inline-block;padding:11px 22px;background:#38bdf8;color:#0f172a;font-size:13px;font-weight:800;text-decoration:none;border-radius:10px;">
-                  대시보드 열어 리밸런싱 계산하기 →
-                </a>
-              </div>
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:22px 0 4px;">
+                <tr>
+                  <td align="center">
+                    <a href="{_esc(site_url)}" style="display:inline-block;padding:13px 28px;background:#0284c7;color:#ffffff;font-size:14px;font-weight:700;text-decoration:none;border-radius:10px;">
+                      대시보드 열어 리밸런싱 계산하기 →
+                    </a>
+                  </td>
+                </tr>
+              </table>
             </td>
           </tr>
           <tr>
-            <td style="padding:14px 22px;background:#162033;border-top:1px solid #334155;font-size:11px;color:#94a3b8;line-height:1.5;">
+            <td style="padding:14px 24px;background:#f8fafc;border-top:1px solid #e2e8f0;font-size:12px;color:#64748b;line-height:1.55;">
               ※ 본 리포트는 GitHub Actions가 사전 정의된 정량 지표 변화를 감지해 자동 발송하는 개인 기록용 알림이며, 투자 권유가 아닙니다.
             </td>
           </tr>
