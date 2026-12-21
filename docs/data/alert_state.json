@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "last_checked_date": "2026-12-21",
+  "last_strong_tickers": [
+    "245710",
+    "UNH"
+  ],
+  "last_macro_flags": {
+    "credit_crunch_alert": false,
+    "hmm_crisis_alert": true,
+    "krx_gold_overheated": false
+  },
+  "last_regular_month": "",
+  "last_sent_at_kst": "2026-12-21T15:09:10+09:00"
+}
