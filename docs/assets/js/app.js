@@ -1940,6 +1940,7 @@ function renderNewsView() {
                         : ""
                     }
                     <div class="news-card-drawer">
+                      <div style="font-size:0.74rem;font-weight:700;color:var(--accent);">${item.summary_source === "AI_BODY" ? "AI 본문 요약" : item.summary_source === "BODY_EXCERPT" ? "기사 본문 발췌" : "핵심 요약"}</div>
                       <div>${escapeHtml(detailSummary || "상세 요약이 제공되지 않아 원문 버튼을 통해 확인하실 수 있습니다.")}</div>
                       <div style="display:flex;justify-content:flex-end;">
                         <a class="news-link-btn" href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer">원문 기사 열기 ↗</a>
@@ -2041,7 +2042,7 @@ function renderNewsView() {
                   </div>
                 </div>
                 <div class="news-card-drawer">
-                  <div style="font-size:0.75rem;font-weight:700;color:var(--accent);">핵심 요약</div>
+                  <div style="font-size:0.75rem;font-weight:700;color:var(--accent);">${a.summary_source === "AI_BODY" ? "AI 본문 요약" : a.summary_source === "BODY_EXCERPT" ? "기사 본문 발췌" : "핵심 요약"}</div>
                   <div>${escapeHtml(summaryText)}</div>
                   ${
                     a.why_it_matters && a.why_it_matters !== summaryText

@@ -1,4 +1,4 @@
-const CACHE_NAME = "etf-dca-pwa-v10";
+const CACHE_NAME = "etf-dca-pwa-v11";
 
 const SHELL_ASSETS = [
   "./",
