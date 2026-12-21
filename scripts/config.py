@@ -239,3 +239,68 @@ LEADING_THRESHOLDS: Dict[str, float] = {
     "breadth_decline_pct": -1.5,
     "copper_gold_sma_days": 60,
 }
+
+# ---------------------------------------------------------------------------
+# Phase 3 Long-Term Time-Series & Optimization (DESIGN_SPEC Section 2.4)
+# ---------------------------------------------------------------------------
+LONGTERM_TS_ASSETS: List[Dict[str, Any]] = [
+    {
+        "symbol": "^GSPC",
+        "kr_ticker": "379800",
+        "name": "미국 S&P 500",
+        "short_name": "S&P500",
+        "unit": "pt",
+        "asset_class": "EQUITY",
+    },
+    {
+        "symbol": "^NDX",
+        "kr_ticker": "379810",
+        "name": "미국 나스닥 100",
+        "short_name": "나스닥100",
+        "unit": "pt",
+        "asset_class": "EQUITY",
+    },
+    {
+        "symbol": "SCHD",
+        "kr_ticker": "458730",
+        "name": "미국 배당다우존스 (SCHD)",
+        "short_name": "배당다우(SCHD)",
+        "unit": "USD",
+        "asset_class": "EQUITY",
+    },
+    {
+        "symbol": "GLD",
+        "kr_ticker": "411060",
+        "name": "금 (GLD)",
+        "short_name": "금(GLD)",
+        "unit": "USD",
+        "asset_class": "GOLD",
+    },
+    {
+        "symbol": "IEF",
+        "kr_ticker": "0085N0",
+        "name": "미국 10년 국채 (IEF)",
+        "short_name": "미국10년국채(IEF)",
+        "unit": "USD",
+        "asset_class": "BOND",
+    },
+    {
+        "symbol": "KRW=X",
+        "kr_ticker": None,
+        "name": "원/달러 환율",
+        "short_name": "원/달러 환율",
+        "unit": "KRW",
+        "asset_class": "FX",
+    },
+]
+
+CORE_5_PROXIES: List[str] = ["^GSPC", "^NDX", "SCHD", "GLD", "IEF"]
+CORE_3_EQUITY_PROXIES: List[str] = ["^GSPC", "^NDX", "SCHD"]
+
+LONGTERM_LOOKBACK_YEARS: int = 20
+BOOTSTRAP_ITERATIONS: int = 2000
+BOOTSTRAP_BLOCK_MONTHS: int = 6
+BOOTSTRAP_SEED: int = 42
+BOOTSTRAP_HORIZON_YEARS: int = 10
+HMM_CRISIS_THRESHOLD_PCT: float = 60.0
+BACKTEST_MONTHLY_DCA_KRW: int = 500000
