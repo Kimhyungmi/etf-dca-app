@@ -1,4 +1,4 @@
-const CACHE_NAME = "etf-dca-pwa-v5";
+const CACHE_NAME = "etf-dca-pwa-v6";
 
 const SHELL_ASSETS = [
   "./",
@@ -10,6 +10,7 @@ const SHELL_ASSETS = [
   "./assets/js/firebase-config.js",
   "./assets/js/rebalancing.js",
   "./assets/js/charts.js",
+  "./assets/js/glossary.js",
   "./assets/js/app.js"
 ];
 

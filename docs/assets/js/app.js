@@ -24,6 +24,7 @@ import {
   renderHrpComparisonChart,
   renderBootstrapFanChart
 } from "./charts.js";
+import { GLOSSARY_CATEGORIES, GLOSSARY_ITEMS } from "./glossary.js";
 
 // ---------------------------------------------------------------------------
 // App State
@@ -34,6 +35,8 @@ const state = {
   radarFilter: "ALL", // ALL | US_STOCK | KR_ETF
   selectedRadarTicker: null,
   showEarningsWatch: false,
+  glossaryCategory: "ALL",
+  glossaryQuery: "",
   selectedTsAsset: "^GSPC",
   bootstrapTarget: "ASSET", // ASSET | HRP5 | HRP3
   chartSelection: { kind: "PORTFOLIO" }, // PORTFOLIO | ETF | PROXY | MACRO | GOLD_PREMIUM | LEADING
@@ -1808,6 +1811,84 @@ function closeTxModal() {
 }
 
 // ---------------------------------------------------------------------------
+// Glossary Popup Modal
+// ---------------------------------------------------------------------------
+function renderGlossaryModal() {
+  const catBar = document.getElementById("glossary-cat-bar");
+  const listEl = document.getElementById("glossary-list");
+  if (!catBar || !listEl) return;
+
+  const catLabelMap = Object.fromEntries(GLOSSARY_CATEGORIES.map((c) => [c.id, c.label]));
+
+  catBar.innerHTML = GLOSSARY_CATEGORIES.map(
+    (c) =>
+      `<button class="subtab-btn ${state.glossaryCategory === c.id ? "active" : ""}" data-glossary-cat="${c.id}">${escapeHtml(c.label)}</button>`
+  ).join("");
+
+  catBar.querySelectorAll("[data-glossary-cat]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.glossaryCategory = btn.dataset.glossaryCat;
+      renderGlossaryModal();
+    });
+  });
+
+  const q = state.glossaryQuery.trim().toLowerCase();
+  const filtered = GLOSSARY_ITEMS.filter((item) => {
+    if (state.glossaryCategory !== "ALL" && item.category !== state.glossaryCategory) {
+      return false;
+    }
+    if (!q) return true;
+    const hay = [
+      item.term,
+      item.subtitle,
+      item.meaning,
+      item.howToUse,
+      ...(item.keywords || [])
+    ]
+      .join(" ")
+      .toLowerCase();
+    return hay.includes(q);
+  });
+
+  if (filtered.length === 0) {
+    listEl.innerHTML = `<div class="reason-list" style="text-align:center;padding:24px;">검색 조건에 맞는 용어가 없습니다.</div>`;
+    return;
+  }
+
+  listEl.innerHTML = filtered
+    .map(
+      (item) => `
+      <div class="glossary-card">
+        <div class="glossary-card-head">
+          <div>
+            <div class="glossary-term">${escapeHtml(item.term)}</div>
+            <div class="glossary-sub">${escapeHtml(item.subtitle)}</div>
+          </div>
+          <span class="status-dot-badge badge-muted">${escapeHtml(catLabelMap[item.category] || item.category)}</span>
+        </div>
+        <div class="glossary-meaning">${escapeHtml(item.meaning)}</div>
+        <div class="glossary-usage"><strong>이 앱에서는:</strong> ${escapeHtml(item.howToUse)}</div>
+      </div>
+    `
+    )
+    .join("");
+}
+
+function openGlossaryModal() {
+  const modal = document.getElementById("glossary-modal");
+  if (!modal) return;
+  renderGlossaryModal();
+  modal.classList.add("open");
+  requestAnimationFrame(() => {
+    document.getElementById("glossary-search-input")?.focus();
+  });
+}
+
+function closeGlossaryModal() {
+  document.getElementById("glossary-modal")?.classList.remove("open");
+}
+
+// ---------------------------------------------------------------------------
 // Event Wiring
 // ---------------------------------------------------------------------------
 function bindEvents() {
@@ -1820,6 +1901,25 @@ function bindEvents() {
     requestAnimationFrame(() => {
       document.getElementById("pipeline-health-panel")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
+  });
+
+  // Glossary popup controls
+  document.getElementById("mobile-glossary-btn")?.addEventListener("click", openGlossaryModal);
+  document.getElementById("sidebar-glossary-btn")?.addEventListener("click", openGlossaryModal);
+  document.getElementById("home-glossary-btn")?.addEventListener("click", openGlossaryModal);
+  document.getElementById("close-glossary-modal-btn")?.addEventListener("click", closeGlossaryModal);
+  document.getElementById("glossary-modal")?.addEventListener("click", (e) => {
+    if (e.target.id === "glossary-modal") closeGlossaryModal();
+  });
+  document.getElementById("glossary-search-input")?.addEventListener("input", (e) => {
+    state.glossaryQuery = e.target.value;
+    renderGlossaryModal();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeGlossaryModal();
+      closeTxModal();
+    }
   });
 
   // Auth buttons

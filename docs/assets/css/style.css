@@ -1295,6 +1295,75 @@ input[type="range"] {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 10px;
+}
+
+/* Glossary Popup Modal */
+.glossary-modal-card {
+  max-width: 760px;
+  max-height: 85vh;
+  overflow: hidden;
+}
+
+.glossary-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.glossary-scroll {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-right: 4px;
+  max-height: calc(85vh - 185px);
+}
+
+.glossary-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.glossary-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.glossary-term {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.glossary-sub {
+  font-size: 0.76rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.glossary-meaning {
+  font-size: 0.83rem;
+  color: var(--text-sub);
+  line-height: 1.5;
+}
+
+.glossary-usage {
+  font-size: 0.79rem;
+  color: #e2e8f0;
+  background: rgba(56, 189, 248, 0.08);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  padding: 6px 10px;
+  line-height: 1.45;
 }
 
 /* Toast */
