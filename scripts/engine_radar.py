@@ -459,11 +459,70 @@ def score_asset(
         tags.append(f"52주 고점 대비 {mdd_52w_pct:.1f}%")
     tags = tags[:4]
 
+    # Clear structured Korean rationale for each score bucket + 1-sentence summary
+    dd_reason = (
+        f"52주 고점 대비 {mdd_52w_pct:.1f}%, RSI(14) {rsi_14:.1f}, 볼린저 %B {bb_pct_b:.2f}"
+        + (" (하단권 과매도)" if (rsi_14 <= 40.0 or bb_pct_b <= 0.15) else "")
+    )
+    if asset_type == "US_STOCK":
+        val_parts = [f"200일선 이격 {disp_200_pct:+.1f}%"]
+        if per_discount_pct is not None:
+            val_parts.append(
+                f"Forward PER {trailing_pe}→{forward_pe} ({per_discount_pct:+.1f}% 할인)"
+            )
+        if target_upside_pct is not None:
+            val_parts.append(f"목표주가 여력 {target_upside_pct:+.1f}%")
+        tv_reason = " · ".join(val_parts)
+    else:
+        tv_reason = (
+            f"200일선 이격 {disp_200_pct:+.1f}% · 60일선 이격 {disp_60_pct:+.1f}% · "
+            f"52주 저~고점 내 위치 {((latest - low_52w) / (high_52w - low_52w) * 100.0 if (high_52w - low_52w) > 0 else 50.0):.0f}%"
+        )
+
+    vol_reason = (
+        f"{vol_label} — 20일 연변동성 {vol20_now:.1f}% (60일 평균 {vol60_now:.1f}% · 60일 고점 {vol20_peak_60d:.1f}%)"
+    )
+    if asset_type == "US_STOCK" and target_upside_pct is not None and target_upside_pct >= 10.0:
+        summary_reason = (
+            f"고점 대비 {mdd_52w_pct:.1f}% 조정·목표주가 여력 +{target_upside_pct:.0f}% 구간이며, 현재 '{vol_label}' 상태입니다."
+        )
+    elif rsi_14 <= 40.0 or bb_pct_b <= 0.15:
+        summary_reason = (
+            f"고점 대비 {mdd_52w_pct:.1f}% 하락으로 단기 과매도(RSI {rsi_14:.0f}) 신호가 켜졌으며, 현재 '{vol_label}' 상태입니다."
+        )
+    else:
+        summary_reason = (
+            f"고점 대비 {mdd_52w_pct:.1f}% · 200일선 이격 {disp_200_pct:+.1f}% 구간이며, 현재 '{vol_label}' 상태입니다."
+        )
+
+    # Lightweight 1-year chart series (~85 points, every 3rd trading day + latest point)
+    ndig = 2 if asset_type == "US_STOCK" else 0
+    sma60_s = series.rolling(60).mean()
+    sma200_s = series.rolling(200).mean()
+    bb_low_s = series.rolling(20).mean() - 2.0 * series.rolling(20).std(ddof=1)
+    tail_len = min(len(series), config.HISTORY_1Y_DAYS)
+    start_pos = len(series) - tail_len
+    sample_positions = list(range(start_pos, len(series), 3))
+    if sample_positions[-1] != len(series) - 1:
+        sample_positions.append(len(series) - 1)
+
+    chart_1y: List[Dict[str, Any]] = []
+    for pos in sample_positions:
+        chart_1y.append(
+            {
+                "date": pd.Timestamp(series.index[pos]).strftime("%Y-%m-%d"),
+                "close": engine_core._clean_float(series.iloc[pos], ndig),
+                "sma60": engine_core._clean_float(sma60_s.iloc[pos], ndig),
+                "sma200": engine_core._clean_float(sma200_s.iloc[pos], ndig),
+                "bb_lower": engine_core._clean_float(bb_low_s.iloc[pos], ndig),
+            }
+        )
+
     return {
         "as_of_date": pd.Timestamp(series.index[-1]).strftime("%Y-%m-%d"),
-        "close": engine_core._clean_float(latest, 2 if asset_type == "US_STOCK" else 0),
+        "close": engine_core._clean_float(latest, ndig),
         "change_1d_pct": engine_core._clean_float(change_1d_pct, 2),
-        "high_52w": engine_core._clean_float(high_52w, 2 if asset_type == "US_STOCK" else 0),
+        "high_52w": engine_core._clean_float(high_52w, ndig),
         "mdd_52w_pct": engine_core._clean_float(mdd_52w_pct, 2),
         "rsi_14": engine_core._clean_float(rsi_14, 1),
         "bb_pct_b": engine_core._clean_float(bb_pct_b, 2),
@@ -483,8 +542,15 @@ def score_asset(
             "trend_valuation": trend_val_score,
             "volatility_calming": vol_calm_score,
         },
+        "score_reasons": {
+            "drawdown_oversold": dd_reason,
+            "trend_valuation": tv_reason,
+            "volatility_calming": vol_reason,
+        },
+        "summary_reason": summary_reason,
         "total_score": total_score,
         "reason_tags": tags,
+        "chart_1y": chart_1y,
     }
 
 
@@ -592,6 +658,11 @@ def build_radar_signals() -> Dict[str, Any]:
         failed_ko = [
             CRITERIA_LABELS_KO.get(k, k) for k in fund.get("failed_criteria", [])
         ]
+        f_checks = fund.get("checks", {})
+        f_score_items = [
+            {"key": k, "label": label, "passed": f_checks.get(k)}
+            for k, label in CRITERIA_LABELS_KO.items()
+        ]
 
         entry = {
             "ticker": ticker,
@@ -602,7 +673,8 @@ def build_radar_signals() -> Dict[str, Any]:
             "f_score": f_score,
             "f_score_max": 6,
             "f_score_exempt": False,
-            "f_score_checks": fund.get("checks", {}),
+            "f_score_checks": f_checks,
+            "f_score_items": f_score_items,
             "failed_criteria": fund.get("failed_criteria", []),
             "failed_criteria_ko": failed_ko,
             "passed_fundamental": passed_fundamental,

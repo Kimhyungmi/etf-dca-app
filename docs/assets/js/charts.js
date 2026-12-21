@@ -289,3 +289,336 @@ export class ChartManager {
     });
   }
 }
+
+// ---------------------------------------------------------------------------
+// Managed Chart Registry for Phase 2 Radar & Phase 3 Long-Term Timeseries
+// ---------------------------------------------------------------------------
+const managedCharts = new Map();
+
+function resetCanvasChart(canvas) {
+  if (!canvas) return null;
+  const key = canvas.id || canvas;
+  const prev = managedCharts.get(key);
+  if (prev) {
+    prev.destroy();
+    managedCharts.delete(key);
+  }
+  return canvas.getContext("2d");
+}
+
+function darkChartBase(yFormatter, extraScales = {}) {
+  return {
+    responsive: true,
+    maintainAspectRatio: false,
+    interaction: { mode: "index", intersect: false },
+    plugins: {
+      legend: {
+        labels: { color: "#e2e8f0", boxWidth: 11, font: { size: 11 } }
+      },
+      tooltip: {
+        backgroundColor: "#0f172a",
+        borderColor: "#334155",
+        borderWidth: 1,
+        titleColor: "#f8fafc",
+        bodyColor: "#cbd5e1",
+        callbacks: {
+          label: (item) => `${item.dataset.label}: ${yFormatter(item.parsed.y)}`
+        }
+      }
+    },
+    scales: {
+      x: {
+        ticks: { color: "#94a3b8", maxTicksLimit: 9, font: { size: 10.5 } },
+        grid: { color: "rgba(148, 163, 184, 0.12)" },
+        ...(extraScales.x || {})
+      },
+      y: {
+        ticks: {
+          color: "#94a3b8",
+          font: { size: 10.5 },
+          callback: (v) => yFormatter(v)
+        },
+        grid: { color: "rgba(148, 163, 184, 0.12)" },
+        ...(extraScales.y || {})
+      }
+    }
+  };
+}
+
+export function renderRadarDetailChart(canvas, item) {
+  const ctx = resetCanvasChart(canvas);
+  if (!ctx || !item?.chart_1y?.length) return;
+  const pts = item.chart_1y;
+  const isUsd = item.currency === "USD";
+  const fmt = (v) => {
+    if (v === null || v === undefined || Number.isNaN(Number(v))) return "-";
+    return isUsd
+      ? `$${Number(v).toFixed(2)}`
+      : `₩${Math.round(Number(v)).toLocaleString("ko-KR")}`;
+  };
+  const high52 = Number(item.high_52w || Math.max(...pts.map((p) => Number(p.close || 0))));
+
+  const chart = new window.Chart(ctx, {
+    type: "line",
+    data: {
+      labels: pts.map((p) => p.date.slice(2)),
+      datasets: [
+        {
+          label: `${item.ticker} 종가`,
+          data: pts.map((p) => p.close),
+          borderColor: "#38bdf8",
+          backgroundColor: "rgba(56, 189, 248, 0.14)",
+          fill: true,
+          pointRadius: 0,
+          borderWidth: 2.2,
+          tension: 0.2
+        },
+        {
+          label: "60일선",
+          data: pts.map((p) => p.sma60),
+          borderColor: "#34d399",
+          fill: false,
+          pointRadius: 0,
+          borderWidth: 1.5,
+          tension: 0.2
+        },
+        {
+          label: "200일선",
+          data: pts.map((p) => p.sma200),
+          borderColor: "#fbbf24",
+          borderDash: [5, 5],
+          fill: false,
+          pointRadius: 0,
+          borderWidth: 1.6,
+          tension: 0.2
+        },
+        {
+          label: "볼린저 하단",
+          data: pts.map((p) => p.bb_lower),
+          borderColor: "#f87171",
+          borderDash: [3, 3],
+          fill: false,
+          pointRadius: 0,
+          borderWidth: 1.4,
+          tension: 0.15
+        },
+        {
+          label: "52주 고점",
+          data: pts.map(() => high52),
+          borderColor: "rgba(148, 163, 184, 0.6)",
+          borderDash: [2, 4],
+          fill: false,
+          pointRadius: 0,
+          borderWidth: 1.2
+        }
+      ]
+    },
+    options: darkChartBase(fmt)
+  });
+  managedCharts.set(canvas.id || canvas, chart);
+}
+
+export function renderLogTrendChart(canvas, assetData) {
+  const ctx = resetCanvasChart(canvas);
+  const pts = assetData?.log_trend?.series || [];
+  if (!ctx || pts.length === 0) return;
+  const unit = assetData.unit || "";
+  const fmt = (v) => {
+    const n = Number(v);
+    if (!Number.isFinite(n)) return "-";
+    if (unit === "KRW") return `₩${Math.round(n).toLocaleString("ko-KR")}`;
+    if (unit === "USD") return `$${n.toLocaleString("ko-KR", { maximumFractionDigits: 1 })}`;
+    return n.toLocaleString("ko-KR", { maximumFractionDigits: 0 });
+  };
+
+  const chart = new window.Chart(ctx, {
+    type: "line",
+    data: {
+      labels: pts.map((p) => p.date),
+      datasets: [
+        {
+          label: `${assetData.short_name} (로그 스케일)`,
+          data: pts.map((p) => p.close),
+          borderColor: "#38bdf8",
+          borderWidth: 2,
+          pointRadius: 0,
+          fill: false,
+          tension: 0.15
+        },
+        {
+          label: "로그 추세선",
+          data: pts.map((p) => p.trend),
+          borderColor: "#f8fafc",
+          borderWidth: 1.5,
+          pointRadius: 0,
+          fill: false
+        },
+        {
+          label: "+1σ",
+          data: pts.map((p) => p.plus_1s),
+          borderColor: "rgba(56, 189, 248, 0.55)",
+          borderDash: [4, 4],
+          borderWidth: 1.2,
+          pointRadius: 0,
+          fill: false
+        },
+        {
+          label: "-1σ",
+          data: pts.map((p) => p.minus_1s),
+          borderColor: "rgba(56, 189, 248, 0.55)",
+          borderDash: [4, 4],
+          borderWidth: 1.2,
+          pointRadius: 0,
+          fill: false
+        },
+        {
+          label: "+2σ 과열",
+          data: pts.map((p) => p.plus_2s),
+          borderColor: "#f87171",
+          borderDash: [2, 4],
+          borderWidth: 1.3,
+          pointRadius: 0,
+          fill: false
+        },
+        {
+          label: "-2σ 심층저평가",
+          data: pts.map((p) => p.minus_2s),
+          borderColor: "#4ade80",
+          borderDash: [2, 4],
+          borderWidth: 1.3,
+          pointRadius: 0,
+          fill: false
+        }
+      ]
+    },
+    options: darkChartBase(fmt, { y: { type: "logarithmic" } })
+  });
+  managedCharts.set(canvas.id || canvas, chart);
+}
+
+export function renderHmmHistoryChart(canvas, hmmData) {
+  const ctx = resetCanvasChart(canvas);
+  const hist = hmmData?.history_5y || [];
+  if (!ctx || hist.length === 0) return;
+
+  const chart = new window.Chart(ctx, {
+    type: "bar",
+    data: {
+      labels: hist.map((h) => h.date),
+      datasets: [
+        {
+          label: "안정 상승",
+          data: hist.map((h) => h.stable_bull_pct),
+          backgroundColor: "rgba(74, 222, 128, 0.8)",
+          stack: "hmm"
+        },
+        {
+          label: "국면 전환",
+          data: hist.map((h) => h.transition_pct),
+          backgroundColor: "rgba(251, 191, 36, 0.85)",
+          stack: "hmm"
+        },
+        {
+          label: "고변동 위기",
+          data: hist.map((h) => h.high_vol_crisis_pct),
+          backgroundColor: "rgba(248, 113, 113, 0.9)",
+          stack: "hmm"
+        }
+      ]
+    },
+    options: darkChartBase((v) => `${Number(v).toFixed(0)}%`, {
+      x: { stacked: true, ticks: { color: "#94a3b8", maxTicksLimit: 10, font: { size: 10 } } },
+      y: { stacked: true, min: 0, max: 100 }
+    })
+  });
+  managedCharts.set(canvas.id || canvas, chart);
+}
+
+export function renderHrpComparisonChart(canvas, hrpData, profile, coreMarket) {
+  const ctx = resetCanvasChart(canvas);
+  if (!ctx || !hrpData || !coreMarket) return;
+
+  const etfs = coreMarket.core_etfs || [];
+  const labels = etfs.map((e) => e.short_name || e.ticker);
+  const userRawSum = etfs.reduce((s, e) => s + Number(profile?.targetWeights?.[e.ticker] ?? 0), 0) || 1;
+  const userPct = etfs.map((e) =>
+    Number(((Number(profile?.targetWeights?.[e.ticker] ?? 0) / userRawSum) * 100).toFixed(1))
+  );
+  const hrp5Pct = etfs.map((e) => Number(hrpData.hrp_5asset?.by_kr_ticker_pct?.[e.ticker] ?? 0));
+  const hrp3Pct = etfs.map((e) => Number(hrpData.hrp_3asset_equity?.by_kr_ticker_pct?.[e.ticker] ?? 0));
+
+  const chart = new window.Chart(ctx, {
+    type: "bar",
+    data: {
+      labels,
+      datasets: [
+        {
+          label: "내 목표 비중",
+          data: userPct,
+          backgroundColor: "rgba(56, 189, 248, 0.85)",
+          borderRadius: 5
+        },
+        {
+          label: "5자산 HRP",
+          data: hrp5Pct,
+          backgroundColor: "rgba(52, 211, 153, 0.85)",
+          borderRadius: 5
+        },
+        {
+          label: "주식 3종 HRP",
+          data: hrp3Pct,
+          backgroundColor: "rgba(251, 191, 36, 0.8)",
+          borderRadius: 5
+        }
+      ]
+    },
+    options: darkChartBase((v) => `${Number(v).toFixed(1)}%`)
+  });
+  managedCharts.set(canvas.id || canvas, chart);
+}
+
+export function renderBootstrapFanChart(canvas, bootstrapData, titleLabel) {
+  const ctx = resetCanvasChart(canvas);
+  const fan = bootstrapData?.fan_chart || [];
+  if (!ctx || fan.length === 0) return;
+
+  const chart = new window.Chart(ctx, {
+    type: "line",
+    data: {
+      labels: fan.map((f) => `${f.year}년`),
+      datasets: [
+        {
+          label: "P90 (낙관)",
+          data: fan.map((f) => f.p90),
+          borderColor: "#34d399",
+          backgroundColor: "rgba(52, 211, 153, 0.14)",
+          fill: "+2",
+          pointRadius: 2,
+          borderWidth: 1.8,
+          tension: 0.2
+        },
+        {
+          label: `${titleLabel} P50 (중립)`,
+          data: fan.map((f) => f.p50),
+          borderColor: "#38bdf8",
+          fill: false,
+          pointRadius: 2.5,
+          borderWidth: 2.4,
+          tension: 0.2
+        },
+        {
+          label: "P10 (보수)",
+          data: fan.map((f) => f.p10),
+          borderColor: "#f87171",
+          fill: false,
+          pointRadius: 2,
+          borderWidth: 1.8,
+          borderDash: [4, 4],
+          tension: 0.2
+        }
+      ]
+    },
+    options: darkChartBase((v) => `${Number(v).toFixed(0)}`)
+  });
+  managedCharts.set(canvas.id || canvas, chart);
+}

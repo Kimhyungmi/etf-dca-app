@@ -16,7 +16,14 @@ import {
   computePortfolioState,
   calculateRebalancing
 } from "./rebalancing.js";
-import { ChartManager } from "./charts.js";
+import {
+  ChartManager,
+  renderRadarDetailChart,
+  renderLogTrendChart,
+  renderHmmHistoryChart,
+  renderHrpComparisonChart,
+  renderBootstrapFanChart
+} from "./charts.js";
 
 // ---------------------------------------------------------------------------
 // App State
@@ -25,12 +32,16 @@ const state = {
   activeTab: "home", // home | radar | timeseries | settings
   selectorSubTab: "core", // core | macro
   radarFilter: "ALL", // ALL | US_STOCK | KR_ETF
+  selectedRadarTicker: null,
   showEarningsWatch: false,
+  selectedTsAsset: "^GSPC",
+  bootstrapTarget: "ASSET", // ASSET | HRP5 | HRP3
   chartSelection: { kind: "PORTFOLIO" }, // PORTFOLIO | ETF | PROXY | MACRO | GOLD_PREMIUM | LEADING
   planType: "B", // A | B | C
   calcAmountKrw: 500000,
   coreMarket: null,
   radarSignals: null,
+  longtermTs: null,
   taxRules: null,
   user: null,
   dataStore: null,
@@ -59,6 +70,16 @@ function fmtSignedKrw(n) {
 function fmtPct(n, digits = 2) {
   const v = Number(n || 0);
   return `${v >= 0 ? "+" : ""}${v.toFixed(digits)}%`;
+}
+
+function format13612w(mom) {
+  const scorePct = mom?.score_pct;
+  if (scorePct === null || scorePct === undefined || Number.isNaN(Number(scorePct))) {
+    return "-";
+  }
+  const s = Number(scorePct);
+  const weightedAvg = s / 19.0;
+  return `${s >= 0 ? "+" : ""}${s.toFixed(1)}점 (가중평균 ${weightedAvg >= 0 ? "+" : ""}${weightedAvg.toFixed(1)}%)`;
 }
 
 function escapeHtml(str) {
@@ -121,16 +142,21 @@ async function registerServiceWorker() {
 }
 
 async function fetchStaticJson() {
-  const [coreRes, taxRes, radarRes] = await Promise.all([
+  const [coreRes, taxRes, radarRes, tsRes] = await Promise.all([
     fetch("./data/core_market.json"),
     fetch("./data/tax_rules.json"),
-    fetch("./data/radar_signals.json").catch(() => null)
+    fetch("./data/radar_signals.json").catch(() => null),
+    fetch("./data/longterm_ts.json").catch(() => null)
   ]);
   if (!coreRes.ok) throw new Error("core_market.json 로드 실패");
   if (!taxRes.ok) throw new Error("tax_rules.json 로드 실패");
   state.coreMarket = await coreRes.json();
   state.taxRules = await taxRes.json();
   state.radarSignals = radarRes && radarRes.ok ? await radarRes.json() : null;
+  state.longtermTs = tsRes && tsRes.ok ? await tsRes.json() : null;
+  if (!state.selectedRadarTicker && state.radarSignals?.strong_opportunities?.[0]?.ticker) {
+    state.selectedRadarTicker = state.radarSignals.strong_opportunities[0].ticker;
+  }
 }
 
 function recomputeAndRender() {
@@ -191,6 +217,14 @@ function setActiveTab(tab) {
   document.querySelectorAll("[data-tab]").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.tab === tab);
   });
+  // Re-render charts after tab becomes visible so Chart.js measures real width/height
+  if (tab === "radar") {
+    requestAnimationFrame(() => renderRadarView());
+  } else if (tab === "timeseries") {
+    requestAnimationFrame(() => renderTimeseriesView());
+  } else if (tab === "home") {
+    requestAnimationFrame(() => renderMainChart());
+  }
 }
 
 function renderHeaderAndAuth() {
@@ -396,7 +430,7 @@ function renderMainChart() {
       <span class="metric-chip">프록시 52주 MDD <strong class="negative">${prx.mdd_52w_pct}%</strong></span>
       <span class="metric-chip">RSI(14) <strong>${prx.rsi_14 ?? "-"}</strong></span>
       <span class="metric-chip">200일 이격 <strong>${fmtPct(prx.disparity_200_pct)}</strong></span>
-      <span class="metric-chip">13612W <strong>${prx.momentum_13612w?.score_pct ?? "-"}%</strong></span>
+      <span class="metric-chip">13612W <strong>${format13612w(prx.momentum_13612w)}</strong></span>
     `;
     return;
   }
@@ -652,13 +686,18 @@ function renderRebalancingResult() {
     state.profile,
     state.coreMarket,
     state.taxRules,
-    state.radarSignals
+    state.radarSignals,
+    state.longtermTs
   );
   state.lastPlanResult = result;
 
   const container = document.getElementById("rebalancing-output");
+  const isDangerWarn = Boolean(
+    state.coreMarket?.regime_flags?.credit_crunch_alert ||
+      state.longtermTs?.hmm_regime?.crisis_alert
+  );
   const warningHtml = result.cWarning
-    ? `<div class="alert-banner ${state.coreMarket?.regime_flags?.credit_crunch_alert ? "danger" : ""}" style="margin-bottom:10px;">
+    ? `<div class="alert-banner ${isDangerWarn ? "danger" : ""}" style="margin-bottom:10px;">
          <span>⚠️ ${escapeHtml(result.cWarning)}</span>
        </div>`
     : "";
@@ -772,13 +811,130 @@ function renderRadarView() {
 
   const s = radar.summary || {};
   const mc = radar.macro_context || {};
+  const hmm = state.longtermTs?.hmm_regime || null;
+  const hmmAlert = Boolean(hmm?.crisis_alert || Number(hmm?.crisis_prob_pct ?? 0) >= 60);
+  const creditAlert = Boolean(mc.credit_crunch_alert);
+
   const filterFn = (item) =>
     state.radarFilter === "ALL" || item.asset_type === state.radarFilter;
 
+  const allRadarItems = [
+    ...(radar.strong_opportunities || []),
+    ...(radar.watchlist_candidates || []),
+    ...(radar.earnings_watch || [])
+  ];
   const strongList = (radar.strong_opportunities || []).filter(filterFn);
   const watchList = (radar.watchlist_candidates || []).filter(filterFn);
   const earningsList = (radar.earnings_watch || []).filter(filterFn);
   const acwx = mc.acwx;
+
+  const selectedItem = state.selectedRadarTicker
+    ? allRadarItems.find((i) => i.ticker === state.selectedRadarTicker) || null
+    : null;
+
+  let safetyBannerHtml = "";
+  if (creditAlert || hmmAlert) {
+    const triggers = [];
+    if (creditAlert) triggers.push(`HYG/IEF 신용경색 경보`);
+    if (hmmAlert) triggers.push(`HMM 고변동 위기 확률 ${hmm.crisis_prob_pct}% (≥60%)`);
+    safetyBannerHtml = `
+      <div class="alert-banner danger">
+        <span>🚨 <strong>${escapeHtml(triggers.join(" + "))}</strong> — 공격 진입(C안)을 차단하고 B안(정량 틸팅)을 권장합니다.</span>
+        <span class="status-dot-badge badge-alert">${escapeHtml(mc.credit_badge || "리스크 경계")}</span>
+      </div>
+    `;
+  } else if (mc.c_plan_warning) {
+    safetyBannerHtml = `
+      <div class="alert-banner">
+        <span>ℹ️ ${escapeHtml(mc.c_plan_warning)}</span>
+        <span class="status-dot-badge badge-watch">${escapeHtml(mc.credit_badge || "")}</span>
+      </div>
+    `;
+  }
+
+  let detailPanelHtml = "";
+  if (selectedItem) {
+    const bd = selectedItem.score_breakdown || {};
+    const sr = selectedItem.score_reasons || {};
+    const fItems = selectedItem.f_score_items || [];
+    const fChecklistHtml = selectedItem.f_score_exempt
+      ? `<div class="reason-box">ETF 상품은 개별 기업 재무제표 과락 필터(F-Score) 면제 대상입니다.</div>`
+      : fItems.length > 0
+        ? `<div class="fscore-checklist">
+             ${fItems
+               .map((fi) => {
+                 const icon = fi.passed === true ? "✅" : fi.passed === false ? "❌" : "➖";
+                 const color =
+                   fi.passed === true
+                     ? "var(--positive)"
+                     : fi.passed === false
+                       ? "var(--danger)"
+                       : "var(--muted)";
+                 return `<div class="fscore-item" style="color:${color};"><span>${icon}</span><span>${escapeHtml(fi.label)}</span></div>`;
+               })
+               .join("")}
+           </div>`
+        : `<div class="reason-box">F-Score 세부 항목 정보가 없습니다.</div>`;
+
+    detailPanelHtml = `
+      <div class="panel radar-detail-panel" id="radar-detail-panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">
+              📈 ${escapeHtml(selectedItem.name)} <span style="color:var(--muted);font-size:0.86rem;">(${escapeHtml(selectedItem.ticker)})</span>
+              <span class="status-dot-badge badge-accent" style="margin-left:6px;">${selectedItem.total_score}점</span>
+              ${
+                selectedItem.f_score_exempt
+                  ? `<span class="status-dot-badge badge-muted">ETF 면제</span>`
+                  : `<span class="status-dot-badge ${selectedItem.f_score >= 4 ? "badge-normal" : "badge-alert"}">F-Score ${selectedItem.f_score}/6</span>`
+              }
+            </div>
+            <div class="panel-sub" style="margin-top:3px;">
+              ${escapeHtml(selectedItem.category)} · 현재가 ${formatRadarPrice(selectedItem)}
+              (<span class="${selectedItem.change_1d_pct >= 0 ? "positive" : "negative"}">${fmtPct(selectedItem.change_1d_pct)}</span>)
+              · 기준일 ${escapeHtml(selectedItem.as_of_date)}
+            </div>
+          </div>
+          <button class="btn btn-outline btn-sm" id="close-radar-detail-btn">상세 닫기</button>
+        </div>
+
+        ${
+          selectedItem.summary_reason
+            ? `<div class="radar-summary-text" style="margin-bottom:12px;">💡 <strong>한 줄 요약:</strong> ${escapeHtml(selectedItem.summary_reason)}</div>`
+            : ""
+        }
+
+        <div class="radar-detail-grid">
+          <div>
+            <div class="ts-chart-wrap compact">
+              <canvas id="radar-detail-canvas"></canvas>
+            </div>
+            <div style="font-size:0.74rem;color:var(--muted);margin-top:6px;">
+              최근 1년 추세(약 3일 간격 경량 시계열) · 60일선(녹색) · 200일선(황색 점선) · 볼린저 하단(적색 점선) · 52주 고점(회색 점선)
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div class="reason-box">
+              <div class="reason-box-title"><span>1. 낙폭 · 과매도</span><span class="tabular-nums" style="color:var(--accent);">${bd.drawdown_oversold ?? 0} / 40점</span></div>
+              <div>${escapeHtml(sr.drawdown_oversold || `52주 고점 대비 ${selectedItem.mdd_52w_pct}%, RSI ${selectedItem.rsi_14}`)}</div>
+            </div>
+            <div class="reason-box">
+              <div class="reason-box-title"><span>2. 추세 · 밸류에이션</span><span class="tabular-nums" style="color:var(--accent);">${bd.trend_valuation ?? 0} / 35점</span></div>
+              <div>${escapeHtml(sr.trend_valuation || `200일 이격 ${fmtPct(selectedItem.disparity_200_pct)}`)}</div>
+            </div>
+            <div class="reason-box">
+              <div class="reason-box-title"><span>3. 변동성 진정 필터</span><span class="tabular-nums" style="color:var(--emerald);">${bd.volatility_calming ?? 0} / 25점</span></div>
+              <div>${escapeHtml(sr.volatility_calming || `20D 변동성 ${selectedItem.vol_20d_ann_pct}% (60D 고점 ${selectedItem.vol_20d_peak_60d_pct}%)`)}</div>
+            </div>
+            <div style="margin-top:4px;">
+              <div style="font-size:0.78rem;font-weight:700;margin-bottom:6px;">펀더멘털 F-Score 체크리스트 (4점 이상 통과)</div>
+              ${fChecklistHtml}
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
 
   const strongCardsHtml =
     strongList.length > 0
@@ -786,15 +942,12 @@ function renderRadarView() {
           ${strongList
             .map((item) => {
               const bd = item.score_breakdown || {};
+              const isSelected = state.selectedRadarTicker === item.ticker;
               const fBadge = item.f_score_exempt
                 ? `<span class="status-dot-badge badge-muted">ETF 면제</span>`
                 : `<span class="status-dot-badge badge-accent">F-Score ${item.f_score}/6</span>`;
-              const valExtra =
-                item.asset_type === "US_STOCK"
-                  ? `PER ${item.trailing_pe ?? "-"} → Fwd ${item.forward_pe ?? "-"}`
-                  : `60일 이격 ${fmtPct(item.disparity_60_pct ?? 0)}`;
               return `
-                <div class="radar-card">
+                <div class="radar-card interactive ${isSelected ? "selected" : ""}" data-radar-select="${escapeHtml(item.ticker)}">
                   <div class="radar-card-head">
                     <div>
                       <div style="font-size:0.95rem;font-weight:700;">${escapeHtml(item.name)} <span style="color:var(--muted);font-size:0.78rem;">(${escapeHtml(item.ticker)})</span></div>
@@ -802,6 +955,7 @@ function renderRadarView() {
                     </div>
                     <div class="score-pill tabular-nums">${item.total_score}점</div>
                   </div>
+                  ${item.summary_reason ? `<div class="radar-summary-text">${escapeHtml(item.summary_reason)}</div>` : ""}
                   <div class="tag-row">
                     ${fBadge}
                     <span class="status-dot-badge badge-muted">MDD ${item.mdd_52w_pct}%</span>
@@ -827,8 +981,9 @@ function renderRadarView() {
                   <div class="tag-row">
                     ${(item.reason_tags || []).map((t) => `<span class="radar-tag">${escapeHtml(t)}</span>`).join("")}
                   </div>
-                  <div style="font-size:0.74rem;color:var(--muted);border-top:1px solid var(--card-border);padding-top:8px;">
-                    200일 이격 ${fmtPct(item.disparity_200_pct)} · 20D 변동성 ${item.vol_20d_ann_pct}% (60D 고점 ${item.vol_20d_peak_60d_pct}%) · ${escapeHtml(valExtra)}
+                  <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--card-border);padding-top:8px;font-size:0.75rem;color:var(--accent);font-weight:600;">
+                    <span>200일 이격 ${fmtPct(item.disparity_200_pct)}</span>
+                    <span>${isSelected ? "상세 차트 표시 중" : "클릭하여 차트·근거 보기 →"}</span>
                   </div>
                 </div>
               `;
@@ -842,7 +997,7 @@ function renderRadarView() {
       ? watchList
           .map(
             (item) => `
-          <tr>
+          <tr class="radar-row-clickable ${state.selectedRadarTicker === item.ticker ? "selected" : ""}" data-radar-select="${escapeHtml(item.ticker)}">
             <td><strong>${escapeHtml(item.name)}</strong> <span style="color:var(--muted);">(${escapeHtml(item.ticker)})</span></td>
             <td>${escapeHtml(item.category)}</td>
             <td class="tabular-nums">${formatRadarPrice(item)}</td>
@@ -862,7 +1017,7 @@ function renderRadarView() {
       ? earningsList
           .map(
             (item) => `
-          <tr>
+          <tr class="radar-row-clickable ${state.selectedRadarTicker === item.ticker ? "selected" : ""}" data-radar-select="${escapeHtml(item.ticker)}">
             <td><strong>${escapeHtml(item.name)}</strong> (${escapeHtml(item.ticker)})</td>
             <td class="tabular-nums">${formatRadarPrice(item)}</td>
             <td class="tabular-nums negative">${item.mdd_52w_pct}%</td>
@@ -876,18 +1031,11 @@ function renderRadarView() {
 
   el.innerHTML = `
     <div class="meta-bar">
-      <span style="font-weight:700;color:var(--text);">기회포착 레이더 (F-Score 과락 필터 + 100점 정량 스코어링)</span>
+      <span style="font-weight:700;color:var(--text);">기회포착 레이더 (F-Score 과락 필터 + 100점 정량 스코어링 + 종목별 차트)</span>
       <span>기준일: ${escapeHtml(radar.generated_at_kst?.replace("T", " ").slice(0, 16) || "-")} KST</span>
     </div>
 
-    ${
-      mc.c_plan_warning
-        ? `<div class="alert-banner ${mc.credit_crunch_alert ? "danger" : ""}">
-             <span>${mc.credit_crunch_alert ? "🚨" : "ℹ️"} ${escapeHtml(mc.c_plan_warning)}</span>
-             <span class="status-dot-badge ${mc.credit_crunch_alert ? "badge-alert" : "badge-watch"}">${escapeHtml(mc.credit_badge || "")}</span>
-           </div>`
-        : ""
-    }
+    ${safetyBannerHtml}
 
     <div class="summary-grid">
       <div class="summary-card">
@@ -903,7 +1051,7 @@ function renderRadarView() {
       <div class="summary-card">
         <div class="summary-label">관찰 후보 (F-Score 통과)</div>
         <div class="summary-value tabular-nums">${s.watchlist_count ?? 0}종</div>
-        <div class="summary-sub">75점 미만 대기 목록</div>
+        <div class="summary-sub">75점 미만 대기 목록 (행 클릭 시 차트)</div>
       </div>
       <div class="summary-card">
         <div class="summary-label">실적 주의 (F-Score &lt; 4)</div>
@@ -911,6 +1059,8 @@ function renderRadarView() {
         <div class="summary-sub">추천 자동 제외 · 격리</div>
       </div>
     </div>
+
+    ${detailPanelHtml}
 
     <div class="panel">
       <div class="filter-row" style="margin-bottom:14px;">
@@ -936,7 +1086,7 @@ function renderRadarView() {
       <div class="panel-header">
         <div>
           <div class="panel-title">관찰 후보 (F-Score 통과 · 75점 미만)</div>
-          <div class="panel-sub">총점 순 정렬 · 75점 돌파 시 C안 레이더 편입 대상</div>
+          <div class="panel-sub">총점 순 정렬 · 각 종목 행을 클릭하면 상단에 1년 차트와 상세 산출 근거가 표시됩니다</div>
         </div>
       </div>
       <div class="table-wrap">
@@ -996,56 +1146,311 @@ function renderRadarView() {
     });
   });
 
+  el.querySelectorAll("[data-radar-select]").forEach((node) => {
+    node.addEventListener("click", () => {
+      state.selectedRadarTicker = node.dataset.radarSelect;
+      renderRadarView();
+      document.getElementById("radar-detail-panel")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  });
+
+  document.getElementById("close-radar-detail-btn")?.addEventListener("click", () => {
+    state.selectedRadarTicker = null;
+    renderRadarView();
+  });
+
   document.getElementById("toggle-earnings-watch-btn")?.addEventListener("click", () => {
     state.showEarningsWatch = !state.showEarningsWatch;
     renderRadarView();
   });
+
+  if (state.activeTab === "radar" && selectedItem) {
+    const canvas = document.getElementById("radar-detail-canvas");
+    if (canvas) renderRadarDetailChart(canvas, selectedItem);
+  }
+}
+
+function seasonCellBg(winRatePct) {
+  const w = Number(winRatePct || 50);
+  if (w >= 70) return "rgba(74, 222, 128, 0.24)";
+  if (w >= 60) return "rgba(52, 211, 153, 0.16)";
+  if (w >= 50) return "rgba(56, 189, 248, 0.11)";
+  if (w >= 40) return "rgba(251, 191, 36, 0.14)";
+  return "rgba(248, 113, 113, 0.22)";
+}
+
+function corrCellBg(val) {
+  const v = Number(val || 0);
+  if (v >= 0.85) return "rgba(56, 189, 248, 0.35)";
+  if (v >= 0.5) return "rgba(56, 189, 248, 0.20)";
+  if (v >= 0.15) return "rgba(148, 163, 184, 0.12)";
+  if (v <= -0.1) return "rgba(74, 222, 128, 0.24)";
+  return "rgba(251, 191, 36, 0.14)";
 }
 
 function renderTimeseriesView() {
   const el = document.getElementById("timeseries-content");
-  if (!el || !state.coreMarket) return;
-  const rows = state.coreMarket.core_etfs
-    .map(
-      (e) => `
-    <tr>
-      <td><strong>${escapeHtml(e.proxy_ticker)}</strong> (${escapeHtml(e.short_name)})</td>
-      <td class="tabular-nums">${e.proxy.close}</td>
-      <td class="tabular-nums negative">${e.proxy.mdd_52w_pct}%</td>
-      <td class="tabular-nums">${fmtPct(e.proxy.disparity_200_pct)}</td>
-      <td class="tabular-nums">${e.proxy.momentum_13612w?.score_pct ?? "-"}%</td>
-      <td><span class="status-dot-badge ${signalBadgeClass(e.signal_level)}">${e.signal_level}단계 · ${escapeHtml(e.signal_label)}</span></td>
-    </tr>
-  `
-    )
-    .join("");
+  if (!el) return;
+
+  const ts = state.longtermTs;
+  if (!ts || !ts.assets) {
+    el.innerHTML = `
+      <div class="panel">
+        <div class="panel-title">장기 시계열 분석</div>
+        <div class="panel-sub" style="margin-top:6px;">longterm_ts.json 데이터를 아직 불러오지 못했습니다.</div>
+      </div>
+    `;
+    return;
+  }
+
+  const assetOrder = ["^GSPC", "^NDX", "SCHD", "GLD", "IEF", "KRW=X"].filter(
+    (sym) => ts.assets[sym]
+  );
+  if (!ts.assets[state.selectedTsAsset]) {
+    state.selectedTsAsset = assetOrder[0];
+  }
+  const activeAsset = ts.assets[state.selectedTsAsset];
+  const lt = activeAsset.log_trend || {};
+  const seas = activeAsset.seasonality || {};
+  const metrics = activeAsset.metrics || {};
+  const hmm = ts.hmm_regime || {};
+  const probs = hmm.probabilities_pct || {};
+  const cross = hmm.leading_cross_summary || {};
+  const hrp = ts.hrp || {};
+  const corr = hrp.correlation_matrix || {};
+
+  // Bootstrap source toggle
+  const bsData =
+    state.bootstrapTarget === "HRP5"
+      ? ts.portfolios?.hrp_5asset?.bootstrap
+      : state.bootstrapTarget === "HRP3"
+        ? ts.portfolios?.hrp_3asset_equity?.bootstrap
+        : activeAsset.bootstrap;
+  const bsLabel =
+    state.bootstrapTarget === "HRP5"
+      ? "코어 5종 HRP"
+      : state.bootstrapTarget === "HRP3"
+        ? "주식 3종 HRP"
+        : activeAsset.short_name;
+
+  const zBadgeClass =
+    lt.latest_z_score <= -0.75
+      ? "badge-normal"
+      : lt.latest_z_score >= 1.5
+        ? "badge-alert"
+        : lt.latest_z_score >= 0.75
+          ? "badge-watch"
+          : "badge-accent";
+
+  const crossSeverityClass =
+    cross.severity === "ALERT" ? "danger" : cross.severity === "CAUTION" ? "" : "";
+
+  const corrSymbols = ["^GSPC", "^NDX", "SCHD", "GLD", "IEF"];
+  const corrShort = { "^GSPC": "S&P", "^NDX": "NDX", SCHD: "SCHD", GLD: "GLD", IEF: "IEF" };
 
   el.innerHTML = `
+    <div class="meta-bar">
+      <span style="font-weight:700;color:var(--text);">장기 시계열 분석 &amp; 5자산 HRP 위험 균형 (${ts.lookback_years || 20}년)</span>
+      <span>기준일: ${escapeHtml(ts.generated_at_kst?.replace("T", " ").slice(0, 16) || "-")} KST · 엔진: ${escapeHtml(hrp.backend || "HRP")}</span>
+    </div>
+
+    <!-- HMM 3-Regime Panel -->
     <div class="panel">
       <div class="panel-header">
         <div>
-          <div class="panel-title">장기 시계열 분석 (Phase 3 연동 예정)</div>
-          <div class="panel-sub">15–20년 로그 추세 채널(±1σ/±2σ) · STL 20년 계절성 히트맵 · Gaussian HMM 3국면 · 5자산 HRP · 블록 부트스트랩 팬 차트</div>
+          <div class="panel-title">Gaussian HMM 3국면 시장 탐지 (S&amp;P500 기준)</div>
+          <div class="panel-sub">일간 수익률 · 20일 실현 변동성 기반 현재 국면 확률 및 선행지표 4종 교차 판정 (${escapeHtml(hmm.as_of_date || "-")})</div>
         </div>
-        <span class="status-dot-badge badge-accent">주간 엔진(engine_timeseries.py) 대기</span>
+        <span class="status-dot-badge ${hmm.crisis_alert ? "badge-alert" : hmm.dominant_code === "STABLE_BULL" ? "badge-normal" : "badge-watch"}">
+          현재 우세: ${escapeHtml(hmm.dominant_label || "-")} (${probs[hmm.dominant_code] ?? 0}%)
+        </span>
       </div>
-      <div class="table-wrap">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>원조 프록시</th>
-              <th>현재가</th>
-              <th>52주 MDD</th>
-              <th>200일 이격도</th>
-              <th>13612W 모멘텀</th>
-              <th>현재 매수 신호</th>
-            </tr>
-          </thead>
-          <tbody>${rows}</tbody>
-        </table>
+
+      ${
+        cross.verdict
+          ? `<div class="alert-banner ${crossSeverityClass}" style="margin-bottom:10px;">
+               <span>${cross.severity === "ALERT" ? "🚨" : cross.severity === "CAUTION" ? "⚠️" : "✅"} ${escapeHtml(cross.verdict)}</span>
+               <span class="status-dot-badge ${cross.block_c_plan ? "badge-alert" : "badge-normal"}">${cross.block_c_plan ? "C안 자동 차단" : "C안 허용 가능"}</span>
+             </div>`
+          : ""
+      }
+
+      <div class="hmm-prob-bar">
+        <div class="hmm-seg bull" style="width:${probs.STABLE_BULL ?? 0}%">${(probs.STABLE_BULL ?? 0) >= 12 ? `안정 상승 ${probs.STABLE_BULL}%` : ""}</div>
+        <div class="hmm-seg trans" style="width:${probs.TRANSITION ?? 0}%">${(probs.TRANSITION ?? 0) >= 12 ? `전환 ${probs.TRANSITION}%` : ""}</div>
+        <div class="hmm-seg crisis" style="width:${probs.HIGH_VOL_CRISIS ?? 0}%">${(probs.HIGH_VOL_CRISIS ?? 0) >= 12 ? `고변동 위기 ${probs.HIGH_VOL_CRISIS}%` : ""}</div>
+      </div>
+
+      <div class="chart-metrics-row">
+        ${(hmm.regime_stats || [])
+          .map(
+            (rs) =>
+              `<span class="metric-chip">${escapeHtml(rs.label)}: 연수익 <strong>${fmtPct(rs.ann_return_pct, 1)}</strong> · 변동성 <strong>${rs.ann_vol_pct}%</strong> · 비중 ${rs.day_share_pct}%</span>`
+          )
+          .join("")}
+      </div>
+
+      <div class="ts-chart-wrap compact">
+        <canvas id="ts-hmm-canvas"></canvas>
+      </div>
+    </div>
+
+    <!-- Asset Selector & Log Trend Regression Channel -->
+    <div class="panel">
+      <div class="panel-header">
+        <div>
+          <div class="panel-title">15–20년 로그 추세 회귀 채널 (±1σ · ±2σ)</div>
+          <div class="panel-sub">${escapeHtml(activeAsset.name)} (${escapeHtml(activeAsset.symbol)}) · ${lt.start_date} ~ ${lt.end_date} (${activeAsset.years_available}년)</div>
+        </div>
+        <span class="status-dot-badge ${zBadgeClass}">Z-score ${lt.latest_z_score >= 0 ? "+" : ""}${lt.latest_z_score} · ${escapeHtml(lt.zone_label || "-")}</span>
+      </div>
+
+      <div class="ts-asset-bar" style="margin-bottom:12px;">
+        ${assetOrder
+          .map(
+            (sym) =>
+              `<button class="ts-asset-btn ${state.selectedTsAsset === sym ? "active" : ""}" data-ts-asset="${sym}">${escapeHtml(ts.assets[sym].short_name)}</button>`
+          )
+          .join("")}
+      </div>
+
+      <div class="chart-metrics-row">
+        <span class="metric-chip">추세 CAGR <strong>${fmtPct(lt.annual_trend_cagr_pct)}</strong></span>
+        <span class="metric-chip">R² 설명력 <strong>${lt.r_squared}</strong></span>
+        <span class="metric-chip">실제 CAGR <strong>${fmtPct(metrics.cagr_pct)}</strong></span>
+        <span class="metric-chip">샤프 <strong>${metrics.sharpe}</strong></span>
+        <span class="metric-chip">소르티노 <strong>${metrics.sortino}</strong></span>
+        <span class="metric-chip">역대 MDD <strong class="negative">${metrics.max_drawdown_pct}%</strong></span>
+        <span class="metric-chip">월간 승률 <strong>${metrics.win_month_pct}%</strong></span>
+      </div>
+
+      <div class="ts-chart-wrap">
+        <canvas id="ts-logtrend-canvas"></canvas>
+      </div>
+    </div>
+
+    <!-- STL & 20Y Monthly Seasonality Heatmap -->
+    <div class="panel">
+      <div class="panel-header">
+        <div>
+          <div class="panel-title">STL 분해 &amp; 월별 계절성 승률 히트맵 (${escapeHtml(activeAsset.short_name)})</div>
+          <div class="panel-sub">추세 강도 ${seas.stl?.trend_strength ?? "-"} · 계절성 강도 ${seas.stl?.seasonal_strength ?? "-"} · 파란 테두리 = 현재 월(${seas.stl?.current_month ?? "-"}월)</div>
+        </div>
+        <div class="tag-row">
+          <span class="status-dot-badge badge-normal">강세월: ${(seas.best_months || []).map((m) => `${m}월`).join(", ")}</span>
+          <span class="status-dot-badge badge-alert">약세월: ${(seas.worst_months || []).map((m) => `${m}월`).join(", ")}</span>
+        </div>
+      </div>
+
+      <div class="seasonality-grid">
+        ${(seas.months || [])
+          .map(
+            (m) => `
+          <div class="season-cell ${m.month === seas.stl?.current_month ? "current-month" : ""}" style="background:${seasonCellBg(m.win_rate_pct)};">
+            <div class="season-month">${m.label} <span style="color:var(--muted);font-weight:500;">(${m.sample_years}년)</span></div>
+            <div class="season-win tabular-nums">${m.win_rate_pct}%</div>
+            <div class="season-avg tabular-nums">평균 ${fmtPct(m.avg_return_pct)}</div>
+            <div class="season-avg tabular-nums" style="color:var(--muted);">STL ${fmtPct(m.stl_effect_pct)}</div>
+          </div>
+        `
+          )
+          .join("")}
+      </div>
+    </div>
+
+    <!-- Bottom 2-Col Grid: HRP Comparison & Block Bootstrap Fan Chart -->
+    <div class="two-col-grid">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">HRP 위험 균형 비중 비교</div>
+            <div class="panel-sub">공통 구간 ${hrp.overlap_start_date} ~ ${hrp.overlap_end_date} (${hrp.overlap_trading_days}거래일) · B안은 목표 비중 75% + HRP 25% 블렌딩</div>
+          </div>
+        </div>
+        <div class="ts-chart-wrap compact">
+          <canvas id="ts-hrp-canvas"></canvas>
+        </div>
+        <div class="table-wrap">
+          <table class="corr-table tabular-nums">
+            <thead>
+              <tr>
+                <th>상관계수</th>
+                ${corrSymbols.map((s) => `<th>${corrShort[s]}</th>`).join("")}
+              </tr>
+            </thead>
+            <tbody>
+              ${corrSymbols
+                .map(
+                  (r) => `
+                <tr>
+                  <th>${corrShort[r]}</th>
+                  ${corrSymbols
+                    .map((c) => {
+                      const val = corr[r]?.[c] ?? 0;
+                      return `<td style="background:${corrCellBg(val)};">${Number(val).toFixed(2)}</td>`;
+                    })
+                    .join("")}
+                </tr>
+              `
+                )
+                .join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">블록 부트스트랩 미래 수익 팬 차트 (10년)</div>
+            <div class="panel-sub">6개월 연속 블록 ${bsData?.iterations?.toLocaleString() || 2000}회 복원 추출 (시작 자산 100 기준)</div>
+          </div>
+          <div class="subtab-bar">
+            <button class="subtab-btn ${state.bootstrapTarget === "ASSET" ? "active" : ""}" data-bs-target="ASSET">선택 자산</button>
+            <button class="subtab-btn ${state.bootstrapTarget === "HRP5" ? "active" : ""}" data-bs-target="HRP5">5자산 HRP</button>
+            <button class="subtab-btn ${state.bootstrapTarget === "HRP3" ? "active" : ""}" data-bs-target="HRP3">주식 3종 HRP</button>
+          </div>
+        </div>
+        ${
+          bsData
+            ? `<div class="chart-metrics-row">
+                 <span class="metric-chip">5년 P10/P50/P90 CAGR: <strong>${bsData.horizon_5y.p10_cagr_pct}% / ${bsData.horizon_5y.p50_cagr_pct}% / ${bsData.horizon_5y.p90_cagr_pct}%</strong></span>
+                 <span class="metric-chip">10년 P10/P50/P90 CAGR: <strong>${bsData.horizon_10y.p10_cagr_pct}% / ${bsData.horizon_10y.p50_cagr_pct}% / ${bsData.horizon_10y.p90_cagr_pct}%</strong></span>
+                 <span class="metric-chip">10년 원금보존 확률: <strong class="positive">${bsData.horizon_10y.prob_profit_pct}%</strong></span>
+               </div>`
+            : ""
+        }
+        <div class="ts-chart-wrap compact">
+          <canvas id="ts-bootstrap-canvas"></canvas>
+        </div>
       </div>
     </div>
   `;
+
+  el.querySelectorAll("[data-ts-asset]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.selectedTsAsset = btn.dataset.tsAsset;
+      renderTimeseriesView();
+    });
+  });
+
+  el.querySelectorAll("[data-bs-target]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.bootstrapTarget = btn.dataset.bsTarget;
+      renderTimeseriesView();
+    });
+  });
+
+  if (state.activeTab === "timeseries") {
+    const hmmCanvas = document.getElementById("ts-hmm-canvas");
+    const ltCanvas = document.getElementById("ts-logtrend-canvas");
+    const hrpCanvas = document.getElementById("ts-hrp-canvas");
+    const bsCanvas = document.getElementById("ts-bootstrap-canvas");
+    if (hmmCanvas) renderHmmHistoryChart(hmmCanvas, hmm);
+    if (ltCanvas) renderLogTrendChart(ltCanvas, activeAsset);
+    if (hrpCanvas) renderHrpComparisonChart(hrpCanvas, hrp, state.profile, state.coreMarket);
+    if (bsCanvas && bsData) renderBootstrapFanChart(bsCanvas, bsData, bsLabel);
+  }
 }
 
 // ---------------------------------------------------------------------------

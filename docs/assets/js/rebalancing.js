@@ -484,20 +484,69 @@ function finalizeRouting(orders, accountBudgets, totalBudgetKrw) {
 function computePlanBWeightsAndBudgets(
   budget,
   activeEtfs,
-  planABudgets,
-  coreMarket
+  normWeights,
+  portfolioState,
+  coreMarket,
+  longtermTs = null
 ) {
   const flags = coreMarket?.regime_flags || {};
   const scores = {};
   const reasonsB = [];
 
+  // Optional 25% HRP + 75% user target gentle blend (avoids overriding user risk budget with ~69% bond HRP)
+  const equityOnlySet = new Set(["379800", "379810", "458730"]);
+  const isEquityOnly = activeEtfs.every((e) => equityOnlySet.has(e.ticker));
+  const hrpSource = longtermTs?.hrp
+    ? isEquityOnly
+      ? longtermTs.hrp.hrp_3asset_equity?.by_kr_ticker
+      : longtermTs.hrp.hrp_5asset?.by_kr_ticker
+    : null;
+
+  const baseTargetWeights = {};
+  let usedHrpBlend = false;
+  if (hrpSource) {
+    let hrpActiveSum = 0;
+    for (const e of activeEtfs) {
+      hrpActiveSum += Number(hrpSource[e.ticker] || 0);
+    }
+    if (hrpActiveSum > 0) {
+      const hrpBlendRatio = 0.25;
+      for (const e of activeEtfs) {
+        const normHrp = Number(hrpSource[e.ticker] || 0) / hrpActiveSum;
+        baseTargetWeights[e.ticker] =
+          normWeights[e.ticker] * (1 - hrpBlendRatio) + normHrp * hrpBlendRatio;
+      }
+      usedHrpBlend = true;
+    }
+  }
+  if (!usedHrpBlend) {
+    for (const e of activeEtfs) baseTargetWeights[e.ticker] = normWeights[e.ticker];
+  }
+
+  // Recompute sell-free deficit shares against blended target weights
+  const postTotalValue = portfolioState.totalValueKrw + budget;
+  const deficits = {};
+  let sumDeficits = 0;
+  for (const e of activeEtfs) {
+    const curVal = portfolioState.holdingsByTicker[e.ticker]?.valueKrw || 0;
+    const deficit = Math.max(0, postTotalValue * baseTargetWeights[e.ticker] - curVal);
+    deficits[e.ticker] = deficit;
+    sumDeficits += deficit;
+  }
+  const baseBudgets = {};
+  for (const e of activeEtfs) {
+    const share = sumDeficits > 0 ? deficits[e.ticker] / sumDeficits : baseTargetWeights[e.ticker];
+    baseBudgets[e.ticker] = budget * share;
+  }
+
   const signalBoostMap = { 0: 1.0, 1: 1.12, 2: 1.28, 3: 1.45 };
   let appliedGoldCut = false;
   let appliedFxBonus = false;
   let appliedDefensiveBoost = false;
+  const zTiltedNotes = [];
 
   for (const e of activeEtfs) {
-    const baseRatio = planABudgets[e.ticker] / budget;
+    const baseRatio = baseBudgets[e.ticker] / budget;
     let mult = 1.0;
 
     const sigLevel = Number(e.signal_level || 0);
@@ -516,6 +565,21 @@ function computePlanBWeightsAndBudgets(
     const momScore = e.proxy?.momentum_13612w?.score;
     if (typeof momScore === "number" && momScore > 0) {
       mult *= 1.04;
+    }
+
+    // Long-term log-trend Z-score tilt (Phase 3)
+    const zScore = longtermTs?.assets?.[e.proxy_ticker]?.log_trend?.latest_z_score;
+    if (typeof zScore === "number") {
+      if (zScore <= -1.0) {
+        mult *= 1.15;
+        zTiltedNotes.push(`${e.short_name}(Z=${zScore.toFixed(2)} 저평가 가점)`);
+      } else if (zScore <= -0.5) {
+        mult *= 1.07;
+        zTiltedNotes.push(`${e.short_name}(Z=${zScore.toFixed(2)} 소폭 저평가)`);
+      } else if (zScore >= 1.5) {
+        mult *= 0.88;
+        zTiltedNotes.push(`${e.short_name}(Z=${zScore.toFixed(2)} 과열 감점)`);
+      }
     }
 
     if (
@@ -543,6 +607,14 @@ function computePlanBWeightsAndBudgets(
     planBBudgets[e.ticker] = budget * (scores[e.ticker] / sumScores);
   }
 
+  if (usedHrpBlend) {
+    reasonsB.push(
+      `내 목표 비중 75% + ${isEquityOnly ? "주식 3종 HRP" : "코어 5종 HRP"} 위험균형 25%를 완만하게 블렌딩했습니다.`
+    );
+  }
+  if (zTiltedNotes.length > 0) {
+    reasonsB.push(`장기 로그 추세 Z-score 반영: ${zTiltedNotes.join(" · ")}`);
+  }
   if (appliedDefensiveBoost) {
     const triggers = [];
     if (flags.credit_crunch_alert) triggers.push("신용위험(HYG/IEF) 경보");
@@ -561,7 +633,7 @@ function computePlanBWeightsAndBudgets(
     reasonsB.push("본토 MDD 4단계 신호·Meb Faber 200일 추세 필터·13612W 모멘텀을 반영해 100% 분할 틸팅합니다.");
   }
 
-  return { planBBudgets, reasonsB };
+  return { planBBudgets, reasonsB, usedHrpBlend };
 }
 
 /**
@@ -574,7 +646,8 @@ export function calculateRebalancing(
   profile,
   coreMarket,
   taxRules,
-  radarSignals = null
+  radarSignals = null,
+  longtermTs = null
 ) {
   const mergedProfile = mergeProfile(profile);
   const budget = Math.max(0, Math.round(Number(amountKrw || 0)));
@@ -646,12 +719,14 @@ export function calculateRebalancing(
     };
   }
 
-  // Step 2: Plan B quantitative tilting
+  // Step 2: Plan B quantitative tilting (Phase 3 HRP + log-trend Z-score enabled)
   const { planBBudgets, reasonsB } = computePlanBWeightsAndBudgets(
     budget,
     activeEtfs,
-    planABudgets,
-    coreMarket
+    normWeights,
+    portfolioState,
+    coreMarket,
+    longtermTs
   );
 
   if (planType === "B") {
@@ -665,7 +740,7 @@ export function calculateRebalancing(
     );
     return {
       planType: "B",
-      title: "B안 · 정량 틸팅 (거시·선행지표 연동)",
+      title: "B안 · 정량 틸팅 (HRP·Z-score·선행지표)",
       targetBudgetsByTicker: planBBudgets,
       reasons: reasonsB,
       routing: routingB,
@@ -674,22 +749,31 @@ export function calculateRebalancing(
     };
   }
 
-  // Step 3: Plan C (Opportunity Radar + Core Plan B hybrid)
+  // Step 3: Plan C (Opportunity Radar + Core Plan B hybrid with HMM >= 60% crisis gate)
   const creditAlert = Boolean(
     coreMarket?.regime_flags?.credit_crunch_alert ||
       radarSignals?.macro_context?.credit_crunch_alert
+  );
+  const hmmCrisisProb = Number(longtermTs?.hmm_regime?.crisis_prob_pct ?? 0);
+  const hmmCrisisThreshold = Number(longtermTs?.hmm_regime?.crisis_threshold_pct ?? 60);
+  const hmmCrisisAlert = Boolean(
+    longtermTs?.hmm_regime?.crisis_alert || hmmCrisisProb >= hmmCrisisThreshold
   );
   const strongOps = (radarSignals?.strong_opportunities || []).filter(
     (item) => item?.passed_fundamental !== false && Number(item?.total_score || 0) >= 75
   );
 
-  if (!radarSignals || creditAlert || strongOps.length === 0) {
+  if (!radarSignals || creditAlert || hmmCrisisAlert || strongOps.length === 0) {
     let cWarning;
+    const riskTriggers = [];
+    if (creditAlert) riskTriggers.push("HYG/IEF 신용경색 경보");
+    if (hmmCrisisAlert) riskTriggers.push(`HMM 고변동 위기 확률 ${hmmCrisisProb.toFixed(1)}%(≥${hmmCrisisThreshold}%)`);
+
     if (!radarSignals) {
       cWarning = "기회포착 레이더(radar_signals.json) 데이터를 불러오지 못해 B안으로 표시합니다.";
-    } else if (creditAlert) {
+    } else if (riskTriggers.length > 0) {
       cWarning =
-        "HYG/IEF 신용경색 경보 발동 중 — 거시 리스크 확대로 개별주·섹터 공격 진입(C안)을 차단하고 B안을 권장합니다.";
+        `${riskTriggers.join(" + ")} 발동 중 — 거시 리스크 확대로 개별주·섹터 공격 진입(C안)을 차단하고 B안을 권장합니다.`;
     } else {
       cWarning =
         "현재 F-Score 통과 및 75점 이상 강력 기회 종목이 없어 억지 추천을 차단했습니다 → B안 권장";

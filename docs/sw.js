@@ -1,4 +1,4 @@
-const CACHE_NAME = "etf-dca-pwa-v2";
+const CACHE_NAME = "etf-dca-pwa-v3";
 
 const SHELL_ASSETS = [
   "./",
@@ -16,6 +16,7 @@ const SHELL_ASSETS = [
 const DATA_PATHS = [
   "data/core_market.json",
   "data/radar_signals.json",
+  "data/longterm_ts.json",
   "data/tax_rules.json"
 ];
 
