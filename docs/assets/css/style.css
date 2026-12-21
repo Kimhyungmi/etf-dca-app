@@ -1905,10 +1905,14 @@ button.fred-pill.active {
   border-radius: var(--radius-md);
   padding: 12px 14px;
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 14px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
   transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.news-card-clickable {
+  cursor: pointer;
 }
 
 .news-card:hover {
@@ -1916,9 +1920,88 @@ button.fred-pill.active {
   background: var(--card-hover);
 }
 
+.news-card.expanded {
+  border-color: var(--accent);
+}
+
 .news-card.is-big {
   border-left: 3px solid #f87171;
   background: rgba(239, 68, 68, 0.05);
+}
+
+.news-card-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.news-card-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.news-expand-hint {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  user-select: none;
+}
+
+.news-expand-icon {
+  display: inline-block;
+  transition: transform 0.18s ease;
+}
+
+.news-card.expanded .news-expand-icon,
+.bignews-card.expanded .news-expand-icon {
+  transform: rotate(180deg);
+}
+
+.news-card-drawer {
+  display: none;
+  margin-top: 10px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  font-size: 0.84rem;
+  color: #e2e8f0;
+  line-height: 1.6;
+}
+
+.news-card.expanded .news-card-drawer,
+.bignews-card.expanded .news-card-drawer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bignews-card.news-card-clickable {
+  cursor: pointer;
+}
+
+.radar-filter-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.radar-filter-toolbar .select-field {
+  width: auto;
+  min-width: 150px;
+}
+
+.radar-filter-toolbar .input-field {
+  width: 220px;
+  max-width: 100%;
 }
 
 .news-card-title {
@@ -1926,10 +2009,9 @@ button.fred-pill.active {
   font-weight: 700;
   color: var(--text);
   line-height: 1.45;
-  text-decoration: none;
 }
 
-.news-card-title:hover {
+.news-card:hover .news-card-title {
   color: var(--accent);
 }
 
@@ -2075,9 +2157,21 @@ button.fred-pill.active {
     max-width: 100%;
   }
 
-  .news-card {
+  .news-card-main {
     flex-direction: column;
     gap: 8px;
+  }
+
+  .news-card-actions {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .radar-filter-toolbar .select-field,
+  .radar-filter-toolbar .input-field {
+    width: 100%;
   }
 
   .home-bignews-title {

@@ -35,12 +35,15 @@ const state = {
   activeTab: "home", // home | radar | timeseries | settings
   selectorSubTab: "core", // core | macro
   radarFilter: "ALL", // ALL | US_STOCK | KR_ETF
+  radarCategory: "ALL",
+  radarQuery: "",
   selectedRadarTicker: null,
   showEarningsWatch: false,
   glossaryCategory: "ALL",
   glossaryQuery: "",
   newsCategory: "ALL",
   newsQuery: "",
+  expandedNewsIds: new Set(),
   ledgerAccountFilter: "ALL",
   ledgerTypeFilter: "ALL",
   ledgerSearchQuery: "",
@@ -1113,14 +1116,35 @@ function renderRadarView() {
   const hmmAlert = Boolean(hmm?.crisis_alert || Number(hmm?.crisis_prob_pct ?? 0) >= 60);
   const creditAlert = Boolean(mc.credit_crunch_alert);
 
-  const filterFn = (item) =>
-    state.radarFilter === "ALL" || item.asset_type === state.radarFilter;
-
   const allRadarItems = [
     ...(radar.strong_opportunities || []),
     ...(radar.watchlist_candidates || []),
     ...(radar.earnings_watch || [])
   ];
+  const usTotalCount = allRadarItems.filter((i) => i.asset_type === "US_STOCK").length;
+  const krTotalCount = allRadarItems.filter((i) => i.asset_type === "KR_ETF").length;
+
+  const typeFilteredItems = allRadarItems.filter(
+    (i) => state.radarFilter === "ALL" || i.asset_type === state.radarFilter
+  );
+  const availableCategories = Array.from(
+    new Set(typeFilteredItems.map((i) => i.category).filter(Boolean))
+  ).sort((a, b) => a.localeCompare(b, "ko"));
+  if (state.radarCategory !== "ALL" && !availableCategories.includes(state.radarCategory)) {
+    state.radarCategory = "ALL";
+  }
+
+  const rQuery = (state.radarQuery || "").trim().toLowerCase();
+  const filterFn = (item) => {
+    if (state.radarFilter !== "ALL" && item.asset_type !== state.radarFilter) return false;
+    if (state.radarCategory !== "ALL" && item.category !== state.radarCategory) return false;
+    if (rQuery) {
+      const hay = [item.ticker, item.name, item.category].join(" ").toLowerCase();
+      if (!hay.includes(rQuery)) return false;
+    }
+    return true;
+  };
+
   const strongList = (radar.strong_opportunities || []).filter(filterFn);
   const watchList = (radar.watchlist_candidates || []).filter(filterFn);
   const earningsList = (radar.earnings_watch || []).filter(filterFn);
@@ -1390,7 +1414,7 @@ function renderRadarView() {
       <div class="summary-card">
         <div class="summary-label">감시 유니버스 스캔</div>
         <div class="summary-value tabular-nums">${s.total_scanned ?? 0}종</div>
-        <div class="summary-sub">미국 우량주 20 + 글로벌·섹터 ETF 15</div>
+        <div class="summary-sub">미국 초우량주 ${usTotalCount} + 글로벌·섹터 ETF ${krTotalCount}</div>
       </div>
       <div class="summary-card">
         <div class="summary-label">강력 기회 (75점 이상)</div>
@@ -1412,11 +1436,23 @@ function renderRadarView() {
     ${detailPanelHtml}
 
     <div class="panel">
-      <div class="filter-row" style="margin-bottom:14px;">
-        <div class="subtab-bar">
-          <button class="subtab-btn ${state.radarFilter === "ALL" ? "active" : ""}" data-radar-filter="ALL">전체</button>
-          <button class="subtab-btn ${state.radarFilter === "US_STOCK" ? "active" : ""}" data-radar-filter="US_STOCK">미국 초우량주</button>
-          <button class="subtab-btn ${state.radarFilter === "KR_ETF" ? "active" : ""}" data-radar-filter="KR_ETF">글로벌·섹터 ETF</button>
+      <div class="filter-row" style="margin-bottom:14px;gap:10px;flex-wrap:wrap;">
+        <div class="radar-filter-toolbar">
+          <div class="subtab-bar">
+            <button class="subtab-btn ${state.radarFilter === "ALL" ? "active" : ""}" data-radar-filter="ALL">전체 (${allRadarItems.length})</button>
+            <button class="subtab-btn ${state.radarFilter === "US_STOCK" ? "active" : ""}" data-radar-filter="US_STOCK">미국 초우량주 (${usTotalCount})</button>
+            <button class="subtab-btn ${state.radarFilter === "KR_ETF" ? "active" : ""}" data-radar-filter="KR_ETF">글로벌·섹터 ETF (${krTotalCount})</button>
+          </div>
+          <select class="select-field" id="radar-category-select" aria-label="섹터/카테고리 필터">
+            <option value="ALL" ${state.radarCategory === "ALL" ? "selected" : ""}>전체 섹터·카테고리</option>
+            ${availableCategories
+              .map(
+                (cat) =>
+                  `<option value="${escapeHtml(cat)}" ${state.radarCategory === cat ? "selected" : ""}>${escapeHtml(cat)}</option>`
+              )
+              .join("")}
+          </select>
+          <input type="search" class="input-field" id="radar-search-input" value="${escapeHtml(state.radarQuery)}" placeholder="종목명 · 티커 · 섹터 검색" />
         </div>
         ${
           acwx
@@ -1494,6 +1530,24 @@ function renderRadarView() {
       state.radarFilter = btn.dataset.radarFilter;
       renderRadarView();
     });
+  });
+
+  document.getElementById("radar-category-select")?.addEventListener("change", (e) => {
+    state.radarCategory = e.target.value;
+    renderRadarView();
+  });
+
+  document.getElementById("radar-search-input")?.addEventListener("input", (e) => {
+    const caret = e.target.selectionStart;
+    state.radarQuery = e.target.value;
+    renderRadarView();
+    const nextInp = document.getElementById("radar-search-input");
+    if (nextInp) {
+      nextInp.focus();
+      try {
+        nextInp.setSelectionRange(caret, caret);
+      } catch {}
+    }
   });
 
   el.querySelectorAll("[data-radar-select]").forEach((node) => {
@@ -1856,17 +1910,20 @@ function renderNewsView() {
           </div>
           <div class="bignews-spotlight-grid">
             ${bigNews
-              .map((item) => {
+              .map((item, bIdx) => {
                 const lvl = item.impact_level === "CRITICAL" ? "critical" : "high";
                 const lvlLabel = lvl === "critical" ? "매우 중요 · BIG" : "주요 이슈";
                 const dm = directionMeta(item.direction);
                 const dispTitle = item.title_ko || item.title || "";
+                const bigKey = `big::${item.link || bIdx}`;
+                const isExpanded = state.expandedNewsIds.has(bigKey);
                 const origLine =
                   item.title_ko && item.title && item.title_ko !== item.title
                     ? `<div style="font-size:0.74rem;color:var(--muted);">원문: ${escapeHtml(item.title)}</div>`
                     : "";
+                const detailSummary = item.summary_ko || item.raw_summary || "";
                 return `
-                  <article class="bignews-card ${lvl}">
+                  <article class="bignews-card ${lvl} news-card-clickable ${isExpanded ? "expanded" : ""}" data-news-toggle="${escapeHtml(bigKey)}" role="button" tabindex="0" aria-expanded="${isExpanded}">
                     <div class="bignews-card-head">
                       <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                         <span class="pulse-dot ${lvl}"></span>
@@ -1882,9 +1939,18 @@ function renderNewsView() {
                         ? `<div class="bignews-impact-box"><strong>내 포트폴리오 영향:</strong> ${escapeHtml(item.why_it_matters)}</div>`
                         : ""
                     }
+                    <div class="news-card-drawer">
+                      <div>${escapeHtml(detailSummary || "상세 요약이 제공되지 않아 원문 버튼을 통해 확인하실 수 있습니다.")}</div>
+                      <div style="display:flex;justify-content:flex-end;">
+                        <a class="news-link-btn" href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer">원문 기사 열기 ↗</a>
+                      </div>
+                    </div>
                     <div class="bignews-meta">
                       <span>${escapeHtml(item.source || "")} · ${escapeHtml(formatRelativeTimeKo(item.published_at_kst))}</span>
-                      <a class="news-link-btn" href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>
+                      <div style="display:flex;align-items:center;gap:8px;">
+                        <span class="news-expand-hint">${isExpanded ? "접기" : "요약"} <span class="news-expand-icon">▾</span></span>
+                        <a class="news-link-btn" href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer">원문 ↗</a>
+                      </div>
                     </div>
                   </article>
                 `;
@@ -1940,32 +2006,52 @@ function renderNewsView() {
   const listHtml =
     filtered.length > 0
       ? filtered
-          .map((a) => {
+          .map((a, idx) => {
             const dispTitle = a.title_ko || a.title || "";
             const dm = directionMeta(a.direction);
+            const newsKey = `art::${a.link || idx}`;
+            const isExpanded = state.expandedNewsIds.has(newsKey);
+            const summaryText = a.summary_ko || a.raw_summary || "요약 내용을 불러오지 못했습니다. 원문 버튼으로 기사를 확인해 주세요.";
             return `
-              <article class="news-card ${a.is_big_news ? "is-big" : ""}">
-                <div style="min-width:0;flex:1;">
-                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
-                    ${a.is_big_news ? `<span class="big-badge ${a.impact_level === "CRITICAL" ? "critical" : "high"}">BIG</span>` : ""}
-                    <span class="status-dot-badge badge-muted">${escapeHtml(a.category_label || "")}</span>
-                    ${a.related_ticker ? `<span class="status-dot-badge badge-accent">${escapeHtml(a.related_ticker)}</span>` : ""}
-                    <span class="dir-pill ${dm.cls}">${dm.label}</span>
+              <article class="news-card news-card-clickable ${a.is_big_news ? "is-big" : ""} ${isExpanded ? "expanded" : ""}" data-news-toggle="${escapeHtml(newsKey)}" role="button" tabindex="0" aria-expanded="${isExpanded}">
+                <div class="news-card-main">
+                  <div style="min-width:0;flex:1;">
+                    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
+                      ${a.is_big_news ? `<span class="big-badge ${a.impact_level === "CRITICAL" ? "critical" : "high"}">BIG</span>` : ""}
+                      <span class="status-dot-badge badge-muted">${escapeHtml(a.category_label || "")}</span>
+                      ${a.related_ticker ? `<span class="status-dot-badge badge-accent">${escapeHtml(a.related_ticker)}</span>` : ""}
+                      <span class="dir-pill ${dm.cls}">${dm.label}</span>
+                    </div>
+                    <div class="news-card-title">${escapeHtml(dispTitle)}</div>
+                    ${
+                      a.title_ko && a.title && a.title_ko !== a.title
+                        ? `<div style="font-size:0.74rem;color:var(--muted);margin-top:2px;">${escapeHtml(a.title)}</div>`
+                        : ""
+                    }
+                    <div class="news-card-sub">
+                      <span>${escapeHtml(a.source || "")}</span>
+                      <span>·</span>
+                      <span>${escapeHtml(formatRelativeTimeKo(a.published_at_kst))}</span>
+                      ${a.lang === "en" ? `<span>· 영문 원문</span>` : ""}
+                    </div>
                   </div>
-                  <a class="news-card-title" href="${escapeHtml(a.link)}" target="_blank" rel="noopener noreferrer">${escapeHtml(dispTitle)}</a>
-                  ${
-                    a.title_ko && a.title && a.title_ko !== a.title
-                      ? `<div style="font-size:0.74rem;color:var(--muted);margin-top:2px;">${escapeHtml(a.title)}</div>`
-                      : ""
-                  }
-                  <div class="news-card-sub">
-                    <span>${escapeHtml(a.source || "")}</span>
-                    <span>·</span>
-                    <span>${escapeHtml(formatRelativeTimeKo(a.published_at_kst))}</span>
-                    ${a.lang === "en" ? `<span>· 영문 원문</span>` : ""}
+                  <div class="news-card-actions">
+                    <a class="news-link-btn" href="${escapeHtml(a.link)}" target="_blank" rel="noopener noreferrer">원문 ↗</a>
+                    <span class="news-expand-hint">${isExpanded ? "접기" : "요약 펼치기"} <span class="news-expand-icon">▾</span></span>
                   </div>
                 </div>
-                <a class="news-link-btn" href="${escapeHtml(a.link)}" target="_blank" rel="noopener noreferrer">원문 ↗</a>
+                <div class="news-card-drawer">
+                  <div style="font-size:0.75rem;font-weight:700;color:var(--accent);">핵심 요약</div>
+                  <div>${escapeHtml(summaryText)}</div>
+                  ${
+                    a.why_it_matters && a.why_it_matters !== summaryText
+                      ? `<div class="bignews-impact-box" style="margin-top:2px;"><strong>내 포트폴리오 영향:</strong> ${escapeHtml(a.why_it_matters)}</div>`
+                      : ""
+                  }
+                  <div style="display:flex;justify-content:flex-end;">
+                    <a class="news-link-btn" href="${escapeHtml(a.link)}" target="_blank" rel="noopener noreferrer">원문 기사 열기 ↗</a>
+                  </div>
+                </div>
               </article>
             `;
           })
@@ -2001,6 +2087,33 @@ function renderNewsView() {
     btn.addEventListener("click", () => {
       state.newsCategory = btn.dataset.newsCat;
       renderNewsView();
+    });
+  });
+
+  // External link buttons MUST stopPropagation so only "원문 ↗" navigates without toggling drawer
+  el.querySelectorAll(".news-link-btn").forEach((anchor) => {
+    anchor.addEventListener("click", (e) => {
+      e.stopPropagation();
+    });
+  });
+
+  // Click anywhere on card (or Enter/Space) to expand/collapse inline summary drawer
+  el.querySelectorAll("[data-news-toggle]").forEach((card) => {
+    const toggle = () => {
+      const key = card.dataset.newsToggle;
+      if (state.expandedNewsIds.has(key)) {
+        state.expandedNewsIds.delete(key);
+      } else {
+        state.expandedNewsIds.add(key);
+      }
+      renderNewsView();
+    };
+    card.addEventListener("click", toggle);
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggle();
+      }
     });
   });
 

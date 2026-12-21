@@ -1,91 +1,99 @@
 {
   "schema_version": "1.0",
-  "generated_at_kst": "2026-12-21T17:08:05+09:00",
+  "generated_at_kst": "2026-12-21T17:20:26+09:00",
   "generated_date": "2026-12-21",
   "ai_context": {
     "enabled": true,
     "model": "gemini-flash-lite-latest",
-    "briefing_generated": false
+    "briefing_generated": true
   },
   "daily_briefing": {
-    "market_lines": [],
-    "core5_impact": "",
-    "ai_generated": false
+    "market_lines": [
+      "미국 증시는 연준의 매파적 기조 속에서도 대형 기술주 중심의 선호가 이어지고 있습니다.",
+      "원/달러 환율은 강달러 압력 속에서 1330원대 후반에서 1340원대 초반 등락을 보이고 있습니다.",
+      "신용 약세 국면과 고변동 위기 속에서 안전자산과 금 및 미국 국채의 역할이 주목받고 있습니다."
+    ],
+    "core5_impact": "환율 변동성과 고변동 국면이 이어지므로, 코어 5종의 원칙적인 분할매수를 꾸준히 이어가며 리스크를 분산하는 것이 중요합니다.",
+    "ai_generated": true
   },
   "big_news": [
     {
-      "title": "환율, 1340원대 초반서 등락…유럽·日 금리 인상에도 강달러 지속",
-      "source": "뉴스투데이",
-      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBGRTdvaHhnRWNpQVRtQ2xRMXQ3YnZNcHFaNlNmSEMwRHVSaGtDSzR0UVk5UVMtOFN0U1d0NzFCWGxRVmRiTm9EMlZMZ0xHZkoyMFhhcDUtVmtLeG5OdFE?oc=5",
-      "published_at_kst": "2026-12-21T09:33:00+09:00",
-      "published_ts": 1797813180.0,
+      "title": "'매파' 연준에 달러 6주째 강세…환율 1350원대 타진하나[외환브리핑]",
+      "source": "이데일리",
+      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQSEk4aVNia1JEX094My1JSVZNeVU3bHJ4c2cwcEdqNFNXVTF0cWl2NFpKWWh4UWRCamYzdGVmeXVqTlBsOVVpR1lLNjV6UTQ1aWxyOC1BWjUyMXdzdi0yemlUMnZBMU5ESFRwSEtoVURFQmtlNzV6d0xOU095U1l0dw?oc=5",
+      "published_at_kst": "2026-12-21T08:19:16+09:00",
+      "published_ts": 1797808756.0,
       "lang": "ko",
       "category": "MACRO_FX",
       "category_label": "거시 · 금리 · 환율",
-      "impact_score": 52,
+      "impact_score": 46,
       "is_big_news": true,
       "impact_level": "HIGH",
-      "direction": "MIXED",
-      "why_it_matters": "금리·환율 변동은 환노출 미국 ETF(S&P500·나스닥·배당다우)와 국채(0085N0) 단가 및 B안 틸팅에 직접 영향을 줍니다.",
-      "title_ko": ""
+      "direction": "BEARISH",
+      "why_it_matters": "원/달러 환율 상승 압력은 달러 기반 자산 투자 시 환율 변동성에 유의하도록 만듭니다.",
+      "title_ko": "연준 매파 기조에 달러 6주째 강세",
+      "summary_ko": "연준의 매파적 기조로 인해 달러가 6주 연속 강세를 보이며 환율 추가 상승 가능성이 제기됩니다."
     },
     {
-      "title": "[경제브리핑] 미국 11월 PCE 물가, 상승세 둔화 예상. 연준의 금리인상 기조는 유지될 가능성",
-      "source": "THE NEWS",
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1vODJLdE1TQ3Q2VFBLVklDTDZtUE81TW9mbVpzb0ROaGF2WVhYUGRGTjVqNWNDN0dCdzlCMTh0UkFmcS0zQm1GS21jOThpNzZSdGNBTlI3MzJHRzh5TjFucGRVTkU3d09UVXdZ0gFvQVVfeXFMTnNOTU5KTDV5REZyUWpMb1dxeVF6dG9xdktnYy1yYXYyY0JvU0pqZ1NKNFIxMlAxaEVnZlY5ajZ6eDBRUS1lUS04VjZYamRsSUxveTFMVFZGdERvZ0VQN29lNkdlSHgyQnFQU3V5aERj?oc=5",
-      "published_at_kst": "2026-12-21T09:41:36+09:00",
-      "published_ts": 1797813696.0,
+      "title": "“나스닥100서 비기술주 덜어냈다”…우리자산운용, 기술주 집중 ETF 주목",
+      "source": "매일경제 마켓",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1NWEdjSUE3X3I3WnRLYUd2TlFqMm01Umc5S1dFS0xqaXdTd2diUjI4c0lhekE4aVQ1RjNCVDk2bS1wZUtpYXJ0RHljLUNoQ0U2UXc?oc=5",
+      "published_at_kst": "2026-12-21T15:10:41+09:00",
+      "published_ts": 1797833441.0,
       "lang": "ko",
-      "category": "MACRO_FX",
-      "category_label": "거시 · 금리 · 환율",
-      "impact_score": 48,
+      "category": "US_EQUITY",
+      "category_label": "미국 증시",
+      "impact_score": 20,
       "is_big_news": true,
       "impact_level": "HIGH",
       "direction": "BULLISH",
-      "why_it_matters": "금리·환율 변동은 환노출 미국 ETF(S&P500·나스닥·배당다우)와 국채(0085N0) 단가 및 B안 틸팅에 직접 영향을 줍니다.",
-      "title_ko": ""
+      "why_it_matters": "미국 나스닥100 지수의 구성 변화는 관련 기술주 ETF 투자 시 참고할 만한 요소입니다.",
+      "title_ko": "나스닥100 기술주 집중 ETF 주목",
+      "summary_ko": "나스닥100 지수에서 비기술주 비중을 줄이고 기술주에 집중한 ETF 상품이 주목받고 있습니다."
     }
   ],
   "category_counts": {
-    "ALL": 26,
+    "ALL": 30,
     "BIG": 2,
     "US_EQUITY": 8,
     "MACRO_FX": 8,
     "GOLD_BOND_DIV": 2,
-    "RADAR_PICKS": 8
+    "RADAR_PICKS": 12
   },
   "articles": [
     {
-      "title": "[경제브리핑] 미국 11월 PCE 물가, 상승세 둔화 예상. 연준의 금리인상 기조는 유지될 가능성",
-      "source": "THE NEWS",
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1vODJLdE1TQ3Q2VFBLVklDTDZtUE81TW9mbVpzb0ROaGF2WVhYUGRGTjVqNWNDN0dCdzlCMTh0UkFmcS0zQm1GS21jOThpNzZSdGNBTlI3MzJHRzh5TjFucGRVTkU3d09UVXdZ0gFvQVVfeXFMTnNOTU5KTDV5REZyUWpMb1dxeVF6dG9xdktnYy1yYXYyY0JvU0pqZ1NKNFIxMlAxaEVnZlY5ajZ6eDBRUS1lUS04VjZYamRsSUxveTFMVFZGdERvZ0VQN29lNkdlSHgyQnFQU3V5aERj?oc=5",
-      "published_at_kst": "2026-12-21T09:41:36+09:00",
-      "published_ts": 1797813696.0,
+      "title": "“나스닥100서 비기술주 덜어냈다”…우리자산운용, 기술주 집중 ETF 주목",
+      "source": "매일경제 마켓",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1NWEdjSUE3X3I3WnRLYUd2TlFqMm01Umc5S1dFS0xqaXdTd2diUjI4c0lhekE4aVQ1RjNCVDk2bS1wZUtpYXJ0RHljLUNoQ0U2UXc?oc=5",
+      "published_at_kst": "2026-12-21T15:10:41+09:00",
+      "published_ts": 1797833441.0,
       "lang": "ko",
-      "category": "MACRO_FX",
-      "category_label": "거시 · 금리 · 환율",
-      "impact_score": 48,
+      "category": "US_EQUITY",
+      "category_label": "미국 증시",
+      "impact_score": 20,
       "is_big_news": true,
       "impact_level": "HIGH",
       "direction": "BULLISH",
-      "why_it_matters": "금리·환율 변동은 환노출 미국 ETF(S&P500·나스닥·배당다우)와 국채(0085N0) 단가 및 B안 틸팅에 직접 영향을 줍니다.",
-      "title_ko": ""
+      "why_it_matters": "미국 나스닥100 지수의 구성 변화는 관련 기술주 ETF 투자 시 참고할 만한 요소입니다.",
+      "title_ko": "나스닥100 기술주 집중 ETF 주목",
+      "summary_ko": "나스닥100 지수에서 비기술주 비중을 줄이고 기술주에 집중한 ETF 상품이 주목받고 있습니다."
     },
     {
-      "title": "환율, 1340원대 초반서 등락…유럽·日 금리 인상에도 강달러 지속",
-      "source": "뉴스투데이",
-      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBGRTdvaHhnRWNpQVRtQ2xRMXQ3YnZNcHFaNlNmSEMwRHVSaGtDSzR0UVk5UVMtOFN0U1d0NzFCWGxRVmRiTm9EMlZMZ0xHZkoyMFhhcDUtVmtLeG5OdFE?oc=5",
-      "published_at_kst": "2026-12-21T09:33:00+09:00",
-      "published_ts": 1797813180.0,
+      "title": "'매파' 연준에 달러 6주째 강세…환율 1350원대 타진하나[외환브리핑]",
+      "source": "이데일리",
+      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQSEk4aVNia1JEX094My1JSVZNeVU3bHJ4c2cwcEdqNFNXVTF0cWl2NFpKWWh4UWRCamYzdGVmeXVqTlBsOVVpR1lLNjV6UTQ1aWxyOC1BWjUyMXdzdi0yemlUMnZBMU5ESFRwSEtoVURFQmtlNzV6d0xOU095U1l0dw?oc=5",
+      "published_at_kst": "2026-12-21T08:19:16+09:00",
+      "published_ts": 1797808756.0,
       "lang": "ko",
       "category": "MACRO_FX",
       "category_label": "거시 · 금리 · 환율",
-      "impact_score": 52,
+      "impact_score": 46,
       "is_big_news": true,
       "impact_level": "HIGH",
-      "direction": "MIXED",
-      "why_it_matters": "금리·환율 변동은 환노출 미국 ETF(S&P500·나스닥·배당다우)와 국채(0085N0) 단가 및 B안 틸팅에 직접 영향을 줍니다.",
-      "title_ko": ""
+      "direction": "BEARISH",
+      "why_it_matters": "원/달러 환율 상승 압력은 달러 기반 자산 투자 시 환율 변동성에 유의하도록 만듭니다.",
+      "title_ko": "연준 매파 기조에 달러 6주째 강세",
+      "summary_ko": "연준의 매파적 기조로 인해 달러가 6주 연속 강세를 보이며 환율 추가 상승 가능성이 제기됩니다."
     },
     {
       "title": "SC제일은행 \"내년 글로벌 증시 상승세 지속…미국 주식 선호\"",
@@ -101,23 +109,8 @@
       "impact_level": "NORMAL",
       "direction": "BULLISH",
       "why_it_matters": "",
-      "title_ko": ""
-    },
-    {
-      "title": "“나스닥100서 비기술주 덜어냈다”…우리자산운용, 기술주 집중 ETF 주목",
-      "source": "매일경제 마켓",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1NWEdjSUE3X3I3WnRLYUd2TlFqMm01Umc5S1dFS0xqaXdTd2diUjI4c0lhekE4aVQ1RjNCVDk2bS1wZUtpYXJ0RHljLUNoQ0U2UXc?oc=5",
-      "published_at_kst": "2026-12-21T15:10:41+09:00",
-      "published_ts": 1797833441.0,
-      "lang": "ko",
-      "category": "US_EQUITY",
-      "category_label": "미국 증시",
-      "impact_score": 20,
-      "is_big_news": false,
-      "impact_level": "NORMAL",
-      "direction": "MIXED",
-      "why_it_matters": "",
-      "title_ko": ""
+      "title_ko": "",
+      "summary_ko": "SC제일은행은 내년에도 글로벌 증시의 상승세가 이어지며 미국 주식이 선호될 것으로 전망했습니다."
     },
     {
       "title": "삼성액티브운용, 'KoAct 미국S&P500액티브' ETF 22일 상장",
@@ -133,7 +126,8 @@
       "impact_level": "NORMAL",
       "direction": "MIXED",
       "why_it_matters": "",
-      "title_ko": ""
+      "title_ko": "",
+      "summary_ko": "삼성액티브자산운용이 'KoAct 미국S&P500액티브' ETF를 신규 상장하며 상품 라인업을 확대합니다."
     },
     {
       "title": "원-엔화 환율, 3원 이상 하락하면서 827원 대까지 밀려…달러-엔화 환율은 미국 금리 변화 전망에 161엔 후반대로 내려서",
@@ -149,7 +143,8 @@
       "impact_level": "NORMAL",
       "direction": "BEARISH",
       "why_it_matters": "",
-      "title_ko": ""
+      "title_ko": "",
+      "summary_ko": "원/엔 환율이 하락세를 보이는 등 글로벌 외환시장에서 통화별 변동성이 나타나고 있습니다."
     },
     {
       "title": "삼성액티브자산운용, ‘KoAct 미국S&P500액티브’ 신규 상장",
@@ -165,7 +160,8 @@
       "impact_level": "NORMAL",
       "direction": "MIXED",
       "why_it_matters": "",
-      "title_ko": ""
+      "title_ko": "",
+      "summary_ko": "삼성액티브운용이 미국 S&P500 지수를 추종하는 액티브 ETF를 새롭게 선보였습니다."
     },
     {
       "title": "삼성액티브운용, 'KoAct 미국S&P500액티브' 22일 상장",
@@ -181,7 +177,8 @@
       "impact_level": "NORMAL",
       "direction": "MIXED",
       "why_it_matters": "",
-      "title_ko": ""
+      "title_ko": "",
+      "summary_ko": "삼성액티브운용의 KoAct 미국S&P500액티브 ETF 상장으로 투자자들의 선택지가 넓어졌습니다."
     },
     {
       "title": "엔화, 美 금리인상 전망에 1달러=161엔대 후반 하락 출발",
@@ -197,7 +194,8 @@
       "impact_level": "NORMAL",
       "direction": "BEARISH",
       "why_it_matters": "",
-      "title_ko": ""
+      "title_ko": "",
+      "summary_ko": "미국 금리 인상 전망에 따라 엔화 가치가 161엔대 후반으로 하락 출발했습니다."
     },
     {
       "title": "코스피, 미국 증시 훈풍에 5200선 회복",
@@ -213,7 +211,25 @@
       "impact_level": "NORMAL",
       "direction": "BULLISH",
       "why_it_matters": "",
-      "title_ko": ""
+      "title_ko": "",
+      "summary_ko": "미국 증시의 훈풍에 힘입어 국내 코스피 시장도 긍정적인 흐름을 보였습니다."
+    },
+    {
+      "title": "환율, 1340원대 초반서 등락…유럽·日 금리 인상에도 강달러 지속",
+      "source": "뉴스투데이",
+      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBGRTdvaHhnRWNpQVRtQ2xRMXQ3YnZNcHFaNlNmSEMwRHVSaGtDSzR0UVk5UVMtOFN0U1d0NzFCWGxRVmRiTm9EMlZMZ0xHZkoyMFhhcDUtVmtLeG5OdFE?oc=5",
+      "published_at_kst": "2026-12-21T09:33:00+09:00",
+      "published_ts": 1797813180.0,
+      "lang": "ko",
+      "category": "MACRO_FX",
+      "category_label": "거시 · 금리 · 환율",
+      "impact_score": 52,
+      "is_big_news": false,
+      "impact_level": "NORMAL",
+      "direction": "MIXED",
+      "why_it_matters": "",
+      "title_ko": "",
+      "summary_ko": "유럽과 일본의 금리 인상에도 불구하고 강달러가 지속되면서 원/달러 환율이 1340원대 초반에서 등락하고 있습니다."
     },
     {
       "title": "삼성액티브자산운용, 'KoAct 미국S&P500액티브' 상장",
@@ -229,7 +245,8 @@
       "impact_level": "NORMAL",
       "direction": "MIXED",
       "why_it_matters": "",
-      "title_ko": ""
+      "title_ko": "",
+      "summary_ko": "삼성액티브자산운용이 미국 주식 시장에 투자하는 액티브 ETF를 상장했습니다."
     },
     {
       "title": "삼성액티브운용, ‘KoAct 미국S&P500액티브’ 신규 상장",
@@ -245,7 +262,8 @@
       "impact_level": "NORMAL",
       "direction": "MIXED",
       "why_it_matters": "",
-      "title_ko": ""
+      "title_ko": "",
+      "summary_ko": "삼성액티브운용이 미국 S&P500 액티브 ETF를 출시하며 시장 공략에 나섰습니다."
     },
     {
       "title": "원·달러 1340원선 등락 예상…외국인 매도세 진정 여부 관건",
@@ -261,23 +279,8 @@
       "impact_level": "NORMAL",
       "direction": "MIXED",
       "why_it_matters": "",
-      "title_ko": ""
-    },
-    {
-      "title": "'매파' 연준에 달러 6주째 강세…환율 1350원대 타진하나[외환브리핑]",
-      "source": "이데일리",
-      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQSEk4aVNia1JEX094My1JSVZNeVU3bHJ4c2cwcEdqNFNXVTF0cWl2NFpKWWh4UWRCamYzdGVmeXVqTlBsOVVpR1lLNjV6UTQ1aWxyOC1BWjUyMXdzdi0yemlUMnZBMU5ESFRwSEtoVURFQmtlNzV6d0xOU095U1l0dw?oc=5",
-      "published_at_kst": "2026-12-21T08:19:16+09:00",
-      "published_ts": 1797808756.0,
-      "lang": "ko",
-      "category": "MACRO_FX",
-      "category_label": "거시 · 금리 · 환율",
-      "impact_score": 46,
-      "is_big_news": false,
-      "impact_level": "NORMAL",
-      "direction": "MIXED",
-      "why_it_matters": "",
-      "title_ko": ""
+      "title_ko": "",
+      "summary_ko": "외국인 투자자의 매도세 진정 여부가 향후 원/달러 환율 향방의 주요 변수로 꼽힙니다."
     },
     {
       "title": "[환율 전망] 탄탄한 내실, 불안한 심리",
@@ -293,7 +296,8 @@
       "impact_level": "NORMAL",
       "direction": "MIXED",
       "why_it_matters": "",
-      "title_ko": ""
+      "title_ko": "",
+      "summary_ko": "탄탄한 경제 체질에도 불구하고 심리적 불안 요인이 환율 시장에 영향을 미치고 있습니다."
     },
     {
       "title": "[주간환율전망] 환율 1330원대로…연말 달러 매도 몰린다",
@@ -309,7 +313,8 @@
       "impact_level": "NORMAL",
       "direction": "MIXED",
       "why_it_matters": "",
-      "title_ko": ""
+      "title_ko": "",
+      "summary_ko": "연말 달러 매도 물량이 출회되면서 환율이 1330원대로 안정을 찾을지 주목됩니다."
     },
     {
       "title": "5 Stocks Jim Cramer Changed His Mind About in 2026",
@@ -319,6 +324,7 @@
       "published_ts": 1797785033.0,
       "lang": "en",
       "related_ticker": "UNH",
+      "raw_summary": "The AI sell-off brought the Nasdaq-100 to the edge of a bear market on November 25, when the index briefly traded 20% below its record closing high. It recovered much of the day’s decline, but the questions behind the selling carried into D",
       "category": "RADAR_PICKS",
       "category_label": "레이더 종목",
       "impact_score": 16,
@@ -326,7 +332,44 @@
       "impact_level": "NORMAL",
       "direction": "MIXED",
       "why_it_matters": "",
-      "title_ko": ""
+      "title_ko": "짐 크레이머가 2026년에 입장을 바꾼 5가지 주식",
+      "summary_ko": "전문가들이 시장 상황 변화에 따라 투자 관점을 재조정한 주요 종목들이 조명받고 있습니다."
+    },
+    {
+      "title": "Opinion: AI Will Be “30, 40% of IT Budgets,” per Dan Ives. Microsoft Collects; Salesforce Has to Fight",
+      "source": "TIKR",
+      "link": "https://www.tikr.com/blog/opinion-ai-will-be-30-40-of-it-budgets-per-dan-ives-microsoft-collects-salesforce-has-to-fight?ref=yahoofinance&tlnk=yf-261220-r465m5vv",
+      "published_at_kst": "2026-12-20T17:09:25+09:00",
+      "published_ts": 1797754165.0,
+      "lang": "en",
+      "related_ticker": "CRM",
+      "raw_summary": "Key TakeawaysDan Ives said AI will make up 30% to 40% of IT budgets, a shift that favors AI platforms like Microsoft and Snowflake. Microsoft’s revenue rose 19% in its quarter to September, with Azure up 48%, and analysts expect about 20% g",
+      "category": "RADAR_PICKS",
+      "category_label": "레이더 종목",
+      "impact_score": 6,
+      "is_big_news": false,
+      "impact_level": "NORMAL",
+      "direction": "MIXED",
+      "why_it_matters": "",
+      "title_ko": "댄 아이브스: AI가 IT 예산의 30~40% 차지할 것",
+      "summary_ko": "AI 관련 지출이 IT 예산에서 큰 비중을 차지할 것으로 예상되며 관련 기업들의 경쟁이 치열합니다."
+    },
+    {
+      "title": "외환 전망｜1340원대 환율, 美 연속 금리인상 시험대",
+      "source": "OBC 뉴스",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBMY0FpSVJNbDFTVWx6cEpuS2ppLVBvanFUQUZHNTlidFM2Vjk4ZkJHaXp5cWwyMlhuMVlZZ051OWtyUDYzSDlGSjl4TXU0bkRKSVdEVVR4S2lqYXVNbkFRbmRJX1B1MVBsZmc?oc=5",
+      "published_at_kst": "2026-12-20T13:30:50+09:00",
+      "published_ts": 1797741050.0,
+      "lang": "ko",
+      "category": "MACRO_FX",
+      "category_label": "거시 · 금리 · 환율",
+      "impact_score": 12,
+      "is_big_news": false,
+      "impact_level": "NORMAL",
+      "direction": "MIXED",
+      "why_it_matters": "",
+      "title_ko": "",
+      "summary_ko": "1340원대 환율이 미국의 연속 금리 인상 가능성이라는 시험대에 올랐습니다."
     },
     {
       "title": "연금 4% 수익률, 어떻게 만들까… 6개 운용사의 실전 처방",
@@ -342,7 +385,8 @@
       "impact_level": "NORMAL",
       "direction": "MIXED",
       "why_it_matters": "",
-      "title_ko": ""
+      "title_ko": "",
+      "summary_ko": "조선일보 보도(금 · 채권 · 배당 · 양면성·관찰 이슈)로, \"연금 4% 수익률, 어떻게 만들까… 6개 운용사의 실전 처방\" 관련 소식입니다. 금·국채·배당 관련 이슈는 포트폴리오의 방어 코어(411060·0085N0·458730) 비중과 지정가 전략 점검 포인트입니다."
     },
     {
       "title": "How Many Shares of CVS, Cigna or UnitedHealth Pay $1,000 a Month in Dividends?",
@@ -352,6 +396,7 @@
       "published_ts": 1797709851.0,
       "lang": "en",
       "related_ticker": "UNH",
+      "raw_summary": "Key TakeawaysAt today’s prices, $1,000 a month in dividends takes about 4,512 shares of CVS Health, 1,924 shares of Cigna Group or 1,294 shares of UnitedHealth Group. CVS Health is the cheapest at about $356,500, but its dividend hasn’t gro",
       "category": "RADAR_PICKS",
       "category_label": "레이더 종목",
       "impact_score": 6,
@@ -359,7 +404,46 @@
       "impact_level": "NORMAL",
       "direction": "MIXED",
       "why_it_matters": "",
-      "title_ko": ""
+      "title_ko": "",
+      "summary_ko": "헬스케어 주요 종목들의 배당 수익률과 투자 매력도를 비교하는 분석이 나왔습니다."
+    },
+    {
+      "title": "1 Analyst Sees a Tough 2027 Ahead for Salesforce, Downgrades CRM Stock to Sell",
+      "source": "Barchart",
+      "link": "https://www.barchart.com/story/news/9364630/1-analyst-sees-a-tough-2027-ahead-for-salesforce-downgrades-crm-stock-to-sell",
+      "published_at_kst": "2026-12-20T00:17:58+09:00",
+      "published_ts": 1797693478.0,
+      "lang": "en",
+      "related_ticker": "CRM",
+      "raw_summary": "KeyBanc's downgrade highlights growing concerns that AI could disrupt Salesforce's traditional software business and slow its growth in 2027.",
+      "category": "RADAR_PICKS",
+      "category_label": "레이더 종목",
+      "impact_score": 18,
+      "is_big_news": false,
+      "impact_level": "NORMAL",
+      "direction": "BEARISH",
+      "why_it_matters": "",
+      "title_ko": "세일즈포스, 2027년 전망 어두워 매도 의견 제시",
+      "summary_ko": "일부 분석가가 세일즈포스의 향후 실적 전망에 우려를 표하며 매도 의견을 제시했습니다."
+    },
+    {
+      "title": "Opinion: “99% of the Population” Will Barely Feel AI, per Elad Gil. So Who Pays for Microsoft’s Build?",
+      "source": "TIKR",
+      "link": "https://www.tikr.com/blog/elad-gil-99-percent-ai-unaffected-microsoft-capex?ref=yahoofinance&tlnk=yf-261219-wj54m4v3",
+      "published_at_kst": "2026-12-20T00:06:30+09:00",
+      "published_ts": 1797692790.0,
+      "lang": "en",
+      "related_ticker": "CRM",
+      "raw_summary": "Key TakeawaysInvestor Elad Gil predicted on the No Priors podcast that “99% of the population will largely be unaffected by AI” over the next year or two. Microsoft (MSFT:NASDAQ) and Salesforce (CRM:NYSE) are getting a single-digit share of",
+      "category": "RADAR_PICKS",
+      "category_label": "레이더 종목",
+      "impact_score": 6,
+      "is_big_news": false,
+      "impact_level": "NORMAL",
+      "direction": "MIXED",
+      "why_it_matters": "",
+      "title_ko": "",
+      "summary_ko": "TIKR 보도(레이더 종목 · 양면성·관찰 이슈)로, \"Opinion: “99% of the Population” Will Barely Feel AI, per Elad Gil. So Who Pays for Microsoft’s Build?\" 관련 소식입니다. (원문 요약: Key TakeawaysInvestor Elad Gil predicted on the No Priors podcast that “99% of the population will largely be unaffected by AI” over the next year or two. Microsoft (MSFT:NASDAQ) and Salesforce (CRM:NYSE) are getting a single-digit share of) 레이더 포착 종목(CRM) 관련 핵심 이슈입니다. C안 분할 진입 전 펀더멘털 훼손 여부를 확인하세요."
     },
     {
       "title": "금(금값, 금시세) 11월 9일, 순금 18K 등 가격은?",
@@ -375,7 +459,8 @@
       "impact_level": "NORMAL",
       "direction": "MIXED",
       "why_it_matters": "",
-      "title_ko": ""
+      "title_ko": "",
+      "summary_ko": "CBC뉴스 보도(금 · 채권 · 배당 · 양면성·관찰 이슈)로, \"금(금값, 금시세) 11월 9일, 순금 18K 등 가격은?\" 관련 소식입니다. 금·국채·배당 관련 이슈는 포트폴리오의 방어 코어(411060·0085N0·458730) 비중과 지정가 전략 점검 포인트입니다."
     },
     {
       "title": "UnitedHealth Sees 2027 EPS Above $23.50 as It Plans to Shrink Membership",
@@ -385,6 +470,7 @@
       "published_ts": 1797662849.0,
       "lang": "en",
       "related_ticker": "UNH",
+      "raw_summary": "Key TakeawaysUnitedHealth guided 2027 adjusted EPS above $23. 50, two cents over the Street, but its $457 billion revenue floor fell short of estimates.",
       "category": "RADAR_PICKS",
       "category_label": "레이더 종목",
       "impact_score": 18,
@@ -392,7 +478,27 @@
       "impact_level": "NORMAL",
       "direction": "MIXED",
       "why_it_matters": "",
-      "title_ko": ""
+      "title_ko": "유나이티드헬스, 회원 수 축소 계획 속 2027년 주당순이익 전망 상향",
+      "summary_ko": "유나이티드헬스는 회원 수를 줄이는 대신 수익성을 개선하여 2027년 주당순이익 목표를 높였습니다."
+    },
+    {
+      "title": "Morgan Stanley just picked a side in software's budget war",
+      "source": "TheStreet",
+      "link": "https://www.thestreet.com/investing/crowdstrike-salesforce-servicenow-software-budget-war-morgan-stanley",
+      "published_at_kst": "2026-12-19T10:37:00+09:00",
+      "published_ts": 1797644220.0,
+      "lang": "en",
+      "related_ticker": "CRM",
+      "raw_summary": "Security bills are eating into money companies would otherwise spend on apps. One cyber name wins, and two big software stocks feel it.",
+      "category": "RADAR_PICKS",
+      "category_label": "레이더 종목",
+      "impact_score": 6,
+      "is_big_news": false,
+      "impact_level": "NORMAL",
+      "direction": "MIXED",
+      "why_it_matters": "",
+      "title_ko": "",
+      "summary_ko": "TheStreet 보도(레이더 종목 · 양면성·관찰 이슈)로, \"Morgan Stanley just picked a side in software's budget war\" 관련 소식입니다. (원문 요약: Security bills are eating into money companies would otherwise spend on apps. One cyber name wins, and two big software stocks feel it.) 레이더 포착 종목(CRM) 관련 핵심 이슈입니다. C안 분할 진입 전 펀더멘털 훼손 여부를 확인하세요."
     },
     {
       "title": "What Does UnitedHealth Group (UNH) Pharmacy Reshuffle Say About Its Growth Plans?",
@@ -402,6 +508,7 @@
       "published_ts": 1797624478.0,
       "lang": "en",
       "related_ticker": "UNH",
+      "raw_summary": "UnitedHealth Group (NYSE:UNH) is restructuring its pharmacy operations, folding its specialty pharmacy unit into Optum Health. The business will keep Optum Rx as a standalone pharmacy benefit manager while integrating specialty drug service",
       "category": "RADAR_PICKS",
       "category_label": "레이더 종목",
       "impact_score": 18,
@@ -409,7 +516,8 @@
       "impact_level": "NORMAL",
       "direction": "MIXED",
       "why_it_matters": "",
-      "title_ko": ""
+      "title_ko": "유나이티드헬스의 약국 사업 재편이 성장 계획에 시사하는 바는?",
+      "summary_ko": "유나이티드헬스의 약국 사업 개편이 향후 성장 전략에 미칠 영향에 관심이 쏠립니다."
     },
     {
       "title": "18일 VN지수 -0.32% “대형주가 발목 잡고 중소형주가 웃었다, 시장 양극화 뚜렷” 外人 3일만 순매수 전환 [대니얼오의 베트남증시]",
@@ -426,7 +534,8 @@
       "impact_level": "NORMAL",
       "direction": "MIXED",
       "why_it_matters": "",
-      "title_ko": ""
+      "title_ko": "",
+      "summary_ko": "시티타임스 CityTimes 보도(레이더 종목 · 양면성·관찰 이슈)로, \"18일 VN지수 -0.32% “대형주가 발목 잡고 중소형주가 웃었다, 시장 양극화 뚜렷” 外人 3일만 순매수 전환 [대니얼오의 베트남증시]\" 관련 소식입니다. 레이더 포착 종목(245710) 관련 핵심 이슈입니다. C안 분할 진입 전 펀더멘털 훼손 여부를 확인하세요."
     },
     {
       "title": "12월 16일 주식 시장 동향: 우량주는 여전히 저항에 직면해 있으며, 자금은 중소형주로 유입되고 있습니다.",
@@ -443,7 +552,8 @@
       "impact_level": "NORMAL",
       "direction": "MIXED",
       "why_it_matters": "",
-      "title_ko": ""
+      "title_ko": "12월 16일 주식 시장 동향: 우량주 저항 속 중소형주 자금 유입",
+      "summary_ko": "우량주가 저항에 부딪힌 가운데 중소형주를 중심으로 자금 유입이 관찰되고 있습니다."
     },
     {
       "title": "12월 16일 증시, 블루칩 매도 압력 지속… 중·소형주로 자금 이동, VN-지수 소폭 하락",
@@ -460,7 +570,8 @@
       "impact_level": "NORMAL",
       "direction": "BEARISH",
       "why_it_matters": "",
-      "title_ko": ""
+      "title_ko": "12월 16일 증시, 블루칩 매도 압력 속 중소형주로 자금 이동",
+      "summary_ko": "블루칩 매도세가 이어지며 증시 자금이 중소형주로 이동하는 모습입니다."
     },
     {
       "title": "12월 15일 증시, 중·소형주 상한가 속출에도 VIC 하락으로 VN지수 약보합 마감",
@@ -477,7 +588,8 @@
       "impact_level": "NORMAL",
       "direction": "BEARISH",
       "why_it_matters": "",
-      "title_ko": ""
+      "title_ko": "",
+      "summary_ko": "굿모닝베트남미디어 보도(레이더 종목 · 부담(악재) 요인)로, \"12월 15일 증시, 중·소형주 상한가 속출에도 VIC 하락으로 VN지수 약보합 마감\" 관련 소식입니다. 레이더 포착 종목(245710) 관련 핵심 이슈입니다. C안 분할 진입 전 펀더멘털 훼손 여부를 확인하세요."
     }
   ]
 }

@@ -821,9 +821,9 @@ def build_radar_signals() -> Dict[str, Any]:
             except Exception as exc:
                 print(f"[WARN] KR radar ETF fetch failed for {sym}: {exc}", file=sys.stderr)
 
-    # 3. Fetch US fundamentals concurrently
+    # 3. Fetch US fundamentals concurrently (conservative pool size for 40 US stocks)
     us_fundamentals_map: Dict[str, Dict[str, Any]] = {}
-    with ThreadPoolExecutor(max_workers=4) as pool:
+    with ThreadPoolExecutor(max_workers=3) as pool:
         future_map = {
             pool.submit(fetch_us_fundamentals, item["ticker"]): item["ticker"]
             for item in us_list

@@ -253,6 +253,14 @@ def fetch_yf_news_items(ticker: str, max_items: int = 4) -> List[Dict[str, Any]]
                 except Exception:
                     pass
 
+            raw_summary = (
+                item.get("summary")
+                or content.get("summary")
+                or content.get("description")
+                or ""
+            )
+            raw_summary = " ".join(re.sub(r"<[^>]+>", " ", str(raw_summary)).split()).strip()[:240]
+
             out.append(
                 {
                     "title": title,
@@ -262,6 +270,7 @@ def fetch_yf_news_items(ticker: str, max_items: int = 4) -> List[Dict[str, Any]]
                     "published_ts": pub_ts,
                     "lang": "en",
                     "related_ticker": ticker,
+                    "raw_summary": raw_summary,
                 }
             )
             if len(out) >= max_items:
@@ -339,6 +348,20 @@ def _rule_why_it_matters(article: Dict[str, Any]) -> str:
     return "미국 대표 지수(S&P500·나스닥100) 흐름에 영향을 줄 수 있는 주요 헤드라인입니다. 장기 분할매수 원칙을 유지하세요."
 
 
+def _build_rule_summary_ko(article: Dict[str, Any]) -> str:
+    """Clean 2-sentence Korean fallback summary when Gemini API is unavailable."""
+    src = str(article.get("source") or "언론사")
+    cat_lbl = str(article.get("category_label") or "시장")
+    d = str(article.get("direction") or "MIXED").upper()
+    dir_txt = "긍정적(호재) 흐름" if d == "BULLISH" else ("부담(악재) 요인" if d == "BEARISH" else "양면성·관찰 이슈")
+    t_disp = str(article.get("title_ko") or article.get("title") or "").strip()
+    lead = f"{src} 보도({cat_lbl} · {dir_txt})로, \"{t_disp}\" 관련 소식입니다."
+    if article.get("raw_summary"):
+        lead += f" (원문 요약: {article['raw_summary']})"
+    checkpoint = _rule_why_it_matters(article)
+    return f"{lead} {checkpoint}"
+
+
 def _parse_gemini_news_json(text: str) -> Optional[Dict[str, Any]]:
     if not isinstance(text, str):
         return None
@@ -403,9 +426,11 @@ def enrich_news_with_gemini(
         '      "why_it_matters": "내 ETF 포트폴리오에 미치는 영향 1문장"\n'
         "    }\n"
         "  ],\n"
-        '  "translated_titles": { "영문기사인덱스문자열": "자연스러운 한글 제목" }\n'
+        '  "translated_titles": { "영문기사인덱스문자열": "자연스러운 한글 제목" },\n'
+        '  "article_summaries": { "0": "기사 핵심 쟁점과 투자자 체크포인트 1~2문장 한국어 요약", "1": "..." }\n'
         "}\n"
-        "규칙: big_news는 가장 파급력이 큰 서로 다른 주제의 기사 2~3개만 선정하세요."
+        "규칙: big_news는 가장 파급력이 큰 서로 다른 주제의 기사 2~3개만 선정하세요. "
+        "article_summaries는 목록에 있는 최대한 많은 기사(최대 24개)를 각 1~2문장으로 간결히 요약하세요."
     )
 
     candidates_models = [model]
@@ -419,7 +444,7 @@ def enrich_news_with_gemini(
         "generationConfig": {
             "responseMimeType": "application/json",
             "temperature": 0.25,
-            "maxOutputTokens": 1400,
+            "maxOutputTokens": 2400,
         },
     }
 
@@ -531,6 +556,7 @@ def build_market_news() -> Dict[str, Any]:
         art["direction"] = _infer_direction(art.get("title", ""))
         art["why_it_matters"] = ""
         art["title_ko"] = ""
+        art["summary_ko"] = ""
 
     # Prioritize high-impact & recent items for Gemini context window
     deduped.sort(key=lambda a: (a.get("impact_score", 0), a.get("published_ts", 0.0)), reverse=True)
@@ -566,6 +592,16 @@ def build_market_news() -> Dict[str, Any]:
                     idx = int(k)
                     if 0 <= idx < len(deduped) and isinstance(v, str) and v.strip():
                         deduped[idx]["title_ko"] = v.strip()
+                except (TypeError, ValueError):
+                    continue
+
+        art_sums = ai_data.get("article_summaries") or {}
+        if isinstance(art_sums, dict):
+            for k, v in art_sums.items():
+                try:
+                    idx = int(k)
+                    if 0 <= idx < len(deduped) and isinstance(v, str) and v.strip():
+                        deduped[idx]["summary_ko"] = v.strip()
                 except (TypeError, ValueError):
                     continue
 
@@ -607,6 +643,14 @@ def build_market_news() -> Dict[str, Any]:
             art["impact_level"] = level
             art["why_it_matters"] = _rule_why_it_matters(art)
             big_news_out.append(dict(art))
+
+    # Ensure EVERY article (and big_news item) has a non-empty summary_ko for accordion expand UX
+    for art in deduped:
+        if not str(art.get("summary_ko") or "").strip():
+            art["summary_ko"] = _build_rule_summary_ko(art)
+    for bn in big_news_out:
+        if not str(bn.get("summary_ko") or "").strip():
+            bn["summary_ko"] = _build_rule_summary_ko(bn)
 
     # Final article ordering: Big News first, then newest first
     deduped.sort(
