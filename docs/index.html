@@ -67,7 +67,10 @@
       <section class="view-section active" id="view-home">
         <div class="meta-bar">
           <span style="font-weight:700;color:var(--text);">포트폴리오 &amp; 정량 리밸런싱 대시보드</span>
-          <span id="market-updated-at">시세 기준: 불러오는 중...</span>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <button class="health-pill ok" id="home-health-pill" title="파이프라인 상태 보기">● 파이프라인 확인 중</button>
+            <span id="market-updated-at">시세 기준: 불러오는 중...</span>
+          </div>
         </div>
 
         <div id="home-banners" style="display:flex;flex-direction:column;gap:8px;"></div>
@@ -264,6 +267,9 @@
             </div>
           </div>
         </div>
+
+        <!-- 3-Engine Pipeline Health Monitor -->
+        <div class="panel" id="pipeline-health-panel"></div>
 
         <!-- Transaction Ledger CRUD -->
         <div class="panel">

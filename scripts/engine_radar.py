@@ -497,6 +497,12 @@ def score_asset(
 
     # Lightweight 1-year chart series (~85 points, every 3rd trading day + latest point)
     ndig = 2 if asset_type == "US_STOCK" else 0
+    pos_52w_pct = (
+        max(0.0, min(100.0, ((latest - low_52w) / (high_52w - low_52w)) * 100.0))
+        if (high_52w - low_52w) > 0
+        else 50.0
+    )
+    macd_info = engine_core.compute_macd(series)
     sma60_s = series.rolling(60).mean()
     sma200_s = series.rolling(200).mean()
     bb_low_s = series.rolling(20).mean() - 2.0 * series.rolling(20).std(ddof=1)
@@ -523,8 +529,11 @@ def score_asset(
         "close": engine_core._clean_float(latest, ndig),
         "change_1d_pct": engine_core._clean_float(change_1d_pct, 2),
         "high_52w": engine_core._clean_float(high_52w, ndig),
+        "low_52w": engine_core._clean_float(low_52w, ndig),
+        "pos_52w_pct": engine_core._clean_float(pos_52w_pct, 1),
         "mdd_52w_pct": engine_core._clean_float(mdd_52w_pct, 2),
         "rsi_14": engine_core._clean_float(rsi_14, 1),
+        "macd": macd_info,
         "bb_pct_b": engine_core._clean_float(bb_pct_b, 2),
         "disparity_60_pct": engine_core._clean_float(disp_60_pct, 2),
         "disparity_200_pct": engine_core._clean_float(disp_200_pct, 2),

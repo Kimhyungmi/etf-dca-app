@@ -82,6 +82,101 @@ function format13612w(mom) {
   return `${s >= 0 ? "+" : ""}${s.toFixed(1)}점 (가중평균 ${weightedAvg >= 0 ? "+" : ""}${weightedAvg.toFixed(1)}%)`;
 }
 
+function renderSparklineSvg(rawValues, width = 76, height = 24) {
+  const vals = (rawValues || [])
+    .map((v) => Number(v))
+    .filter((v) => Number.isFinite(v));
+  if (vals.length < 2) return "";
+  const min = Math.min(...vals);
+  const max = Math.max(...vals);
+  const span = max - min;
+  const pad = 2;
+  const innerW = width - pad * 2;
+  const innerH = height - pad * 2;
+  const isUp = vals[vals.length - 1] >= vals[0];
+  const color = isUp ? "#4ade80" : "#f87171";
+
+  const pts = vals.map((v, i) => {
+    const x = pad + (i / (vals.length - 1)) * innerW;
+    const y = span > 0 ? pad + innerH - ((v - min) / span) * innerH : height / 2;
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  });
+
+  const lastPt = pts[pts.length - 1].split(",");
+  return `
+    <svg class="sparkline-svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" aria-hidden="true">
+      <polyline fill="none" stroke="${color}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" points="${pts.join(" ")}" />
+      <circle cx="${lastPt[0]}" cy="${lastPt[1]}" r="2.1" fill="${color}" />
+    </svg>
+  `;
+}
+
+function renderRangeBarHtml(posPct) {
+  if (posPct === null || posPct === undefined || Number.isNaN(Number(posPct))) return "";
+  const clamped = Math.max(0, Math.min(100, Number(posPct)));
+  return `
+    <div class="range-bar-wrap" title="52주 저점(0%)~고점(100%) 내 현재 위치">
+      <span>저</span>
+      <div class="range-bar-track">
+        <div class="range-bar-fill" style="width:${clamped.toFixed(1)}%"></div>
+        <div class="range-bar-dot" style="left:${clamped.toFixed(1)}%"></div>
+      </div>
+      <span>고 (${clamped.toFixed(0)}%)</span>
+    </div>
+  `;
+}
+
+function evaluatePipelineHealth() {
+  const nowMs = Date.now();
+  const checkEngine = (name, data, maxDays, countFn, staleFn) => {
+    if (!data) {
+      return { name, ok: false, statusText: "데이터 없음", updatedAt: "-", ageText: "-", detail: "JSON 로드 실패", staleCount: 0 };
+    }
+    const iso = data.generated_at_kst || (data.generated_date ? `${data.generated_date}T00:00:00+09:00` : null);
+    const ts = iso ? Date.parse(iso) : NaN;
+    const ageDays = Number.isFinite(ts) ? Math.max(0, (nowMs - ts) / 86400000) : 999;
+    const staleCount = staleFn ? staleFn(data) : 0;
+    const ok = ageDays <= maxDays && staleCount === 0;
+    const ageText = ageDays < 1 ? "오늘 갱신" : `${Math.floor(ageDays)}일 전`;
+    return {
+      name,
+      ok,
+      statusText: !Number.isFinite(ts) ? "날짜 불명" : ageDays > maxDays ? "갱신 지연" : staleCount > 0 ? `캐시 ${staleCount}건` : "정상",
+      updatedAt: iso ? iso.replace("T", " ").slice(0, 16) + " KST" : "-",
+      ageText,
+      detail: countFn(data),
+      staleCount
+    };
+  };
+
+  const engines = [
+    checkEngine(
+      "엔진 ① 코어 5종 · 선행지표",
+      state.coreMarket,
+      4,
+      (d) => `코어 ${(d.core_etfs || []).length}종 · 선행 4종`,
+      (d) => (d.core_etfs || []).filter((e) => e.stale).length
+    ),
+    checkEngine(
+      "엔진 ② 기회포착 레이더",
+      state.radarSignals,
+      4,
+      (d) => `스캔 ${d.summary?.total_scanned ?? 0}종 · 강력 ${d.summary?.strong_count ?? 0}종`,
+      (d) =>
+        [...(d.strong_opportunities || []), ...(d.watchlist_candidates || []), ...(d.earnings_watch || [])].filter((i) => i.stale).length
+    ),
+    checkEngine(
+      "엔진 ③ 장기 시계열 · HRP",
+      state.longtermTs,
+      10,
+      (d) => `자산 ${Object.keys(d.assets || {}).length}종 · HMM ${d.hmm_regime?.dominant_label || "-"}`,
+      () => 0
+    )
+  ];
+  const allOk = engines.every((e) => e.ok);
+  return { allOk, engines };
+}
+
 function escapeHtml(str) {
   return String(str ?? "")
     .replaceAll("&", "&amp;")
@@ -266,6 +361,13 @@ function renderHeaderAndAuth() {
     const dt = state.coreMarket.generated_at_kst?.replace("T", " ").slice(0, 16) || "-";
     syncTimeEl.textContent = `시세 기준: ${dt} KST`;
   }
+
+  const healthPill = document.getElementById("home-health-pill");
+  if (healthPill) {
+    const health = evaluatePipelineHealth();
+    healthPill.className = `health-pill ${health.allOk ? "ok" : "warn"}`;
+    healthPill.textContent = health.allOk ? "● 파이프라인 정상" : "▲ 파이프라인 점검";
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -425,12 +527,20 @@ function renderMainChart() {
       decimals: 0
     });
     const prx = etf.proxy;
+    const bg = etf.domestic.buy_guide || {};
+    const macd = prx.macd || {};
+    const buyGuideChips =
+      bg.limit_1atr && bg.limit_2atr
+        ? `<span class="metric-chip" style="border-color:rgba(56,189,248,0.35);">지정가 참고: -1ATR <strong>${fmtKrw(bg.limit_1atr)}</strong> · -2ATR <strong>${fmtKrw(bg.limit_2atr)}</strong>${bg.s1 ? ` · 지지 S1 <strong>${fmtKrw(bg.s1)}</strong>` : ""}${bg.s2 ? ` / S2 <strong>${fmtKrw(bg.s2)}</strong>` : ""}</span>`
+        : "";
     metricsEl.innerHTML = `
       <span class="metric-chip">국내 종가 <strong>${fmtKrw(etf.domestic.close)}</strong> (${etf.domestic.as_of_date})</span>
       <span class="metric-chip">프록시 52주 MDD <strong class="negative">${prx.mdd_52w_pct}%</strong></span>
       <span class="metric-chip">RSI(14) <strong>${prx.rsi_14 ?? "-"}</strong></span>
       <span class="metric-chip">200일 이격 <strong>${fmtPct(prx.disparity_200_pct)}</strong></span>
       <span class="metric-chip">13612W <strong>${format13612w(prx.momentum_13612w)}</strong></span>
+      ${macd.label ? `<span class="metric-chip">${escapeHtml(macd.label)}</span>` : ""}
+      ${buyGuideChips}
     `;
     return;
   }
@@ -542,9 +652,15 @@ function renderSelectorList() {
           );
         }
 
+        const sparkVals = (etf.domestic.history_1y || []).slice(-63).map((pt) => pt.close);
+        const macdInfo = etf.proxy.macd;
+        if (macdInfo && (macdInfo.state === "BULLISH_CROSS" || macdInfo.state === "REBOUND_TURN")) {
+          extraBadges.push(`<span class="status-dot-badge badge-normal">${escapeHtml(macdInfo.label)}</span>`);
+        }
+
         return `
           <button class="selector-row ${isActive ? "active" : ""}" data-select-kind="ETF" data-select-id="${etf.ticker}">
-            <div class="selector-left">
+            <div class="selector-left" style="flex:1;">
               <div class="selector-name-line">
                 <span class="selector-title">${escapeHtml(etf.name)}</span>
                 <span class="selector-ticker">${etf.ticker} · 목표 ${targetW}% / 보유 ${heldWeight}</span>
@@ -554,10 +670,14 @@ function renderSelectorList() {
                 <span class="status-dot-badge badge-muted">본토 MDD ${etf.proxy.mdd_52w_pct}%</span>
                 ${extraBadges.join("")}
               </div>
+              ${renderRangeBarHtml(etf.domestic.pos_52w_pct)}
             </div>
-            <div class="selector-right tabular-nums">
-              <div class="selector-price">${fmtKrw(etf.domestic.close)}</div>
-              <div class="selector-sub ${dayCls}">${fmtPct(etf.domestic.change_1d_pct)}</div>
+            <div style="display:flex;align-items:center;gap:10px;flex-shrink:0;">
+              <div class="spark-wrap">${renderSparklineSvg(sparkVals, 68, 24)}</div>
+              <div class="selector-right tabular-nums">
+                <div class="selector-price">${fmtKrw(etf.domestic.close)}</div>
+                <div class="selector-sub ${dayCls}">${fmtPct(etf.domestic.change_1d_pct)}</div>
+              </div>
             </div>
           </button>
         `;
@@ -717,8 +837,16 @@ function renderRebalancingResult() {
             <span class="tabular-nums text-sub">${fmtKrw(g.spentKrw)} <span style="color:var(--muted);font-weight:500;">(예정 ${fmtKrw(g.plannedBudgetKrw)})</span></span>
           </div>
           ${g.items
-            .map(
-              (item) => `
+            .map((item) => {
+              const coreMatch = !item.isRadarPick
+                ? state.coreMarket?.core_etfs?.find((e) => e.ticker === item.ticker)
+                : null;
+              const bg = coreMatch?.domestic?.buy_guide;
+              const guideLine =
+                bg && bg.limit_1atr
+                  ? `<div class="order-guide-line tabular-nums">지정가 참고: -1ATR ${fmtKrw(bg.limit_1atr)} · -2ATR ${fmtKrw(bg.limit_2atr)}${bg.s1 ? ` · 지지 S1 ${fmtKrw(bg.s1)}` : ""}</div>`
+                  : "";
+              return `
             <div class="order-item">
               <span>
                 <strong>${escapeHtml(item.shortName)}</strong>
@@ -729,8 +857,9 @@ function renderRebalancingResult() {
                 <strong>${item.shares}주</strong> × ${item.priceUsd ? `$${item.priceUsd.toFixed(2)} (약 ${fmtKrw(item.price)})` : fmtKrw(item.price)} = ${fmtKrw(item.amountKrw)}
               </span>
             </div>
-          `
-            )
+            ${guideLine}
+          `;
+            })
             .join("")}
         </div>
       `
@@ -888,6 +1017,11 @@ function renderRadarView() {
                   ? `<span class="status-dot-badge badge-muted">ETF 면제</span>`
                   : `<span class="status-dot-badge ${selectedItem.f_score >= 4 ? "badge-normal" : "badge-alert"}">F-Score ${selectedItem.f_score}/6</span>`
               }
+              ${
+                selectedItem.macd?.label
+                  ? `<span class="status-dot-badge ${selectedItem.macd.state === "BULLISH_CROSS" || selectedItem.macd.state === "REBOUND_TURN" ? "badge-normal" : "badge-muted"}">${escapeHtml(selectedItem.macd.label)}</span>`
+                  : ""
+              }
             </div>
             <div class="panel-sub" style="margin-top:3px;">
               ${escapeHtml(selectedItem.category)} · 현재가 ${formatRadarPrice(selectedItem)}
@@ -960,6 +1094,11 @@ function renderRadarView() {
                     ${fBadge}
                     <span class="status-dot-badge badge-muted">MDD ${item.mdd_52w_pct}%</span>
                     <span class="status-dot-badge badge-muted">RSI ${item.rsi_14 ?? "-"}</span>
+                    ${item.macd?.state === "BULLISH_CROSS" || item.macd?.state === "REBOUND_TURN" ? `<span class="status-dot-badge badge-normal">${escapeHtml(item.macd.label)}</span>` : ""}
+                  </div>
+                  <div style="display:flex;align-items:center;gap:10px;">
+                    <div style="flex:1;">${renderRangeBarHtml(item.pos_52w_pct)}</div>
+                    <div class="spark-wrap">${renderSparklineSvg((item.chart_1y || []).slice(-22).map((p) => p.close), 74, 24)}</div>
                   </div>
                   <div class="score-bars">
                     <div class="score-bar-row">
@@ -1001,6 +1140,7 @@ function renderRadarView() {
             <td><strong>${escapeHtml(item.name)}</strong> <span style="color:var(--muted);">(${escapeHtml(item.ticker)})</span></td>
             <td>${escapeHtml(item.category)}</td>
             <td class="tabular-nums">${formatRadarPrice(item)}</td>
+            <td>${renderSparklineSvg((item.chart_1y || []).slice(-22).map((p) => p.close), 62, 20)}</td>
             <td class="tabular-nums"><strong style="color:${item.total_score >= 60 ? "var(--accent)" : "var(--text)"};">${item.total_score}</strong>/100</td>
             <td>${item.f_score_exempt ? `<span class="status-dot-badge badge-muted">ETF 면제</span>` : `<span class="status-dot-badge badge-accent">${item.f_score}/6</span>`}</td>
             <td class="tabular-nums negative">${item.mdd_52w_pct}%</td>
@@ -1010,7 +1150,7 @@ function renderRadarView() {
         `
           )
           .join("")
-      : `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:16px;">해당 분류의 관찰 후보가 없습니다.</td></tr>`;
+      : `<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:16px;">해당 분류의 관찰 후보가 없습니다.</td></tr>`;
 
   const earningsHtml =
     earningsList.length > 0
@@ -1096,6 +1236,7 @@ function renderRadarView() {
               <th>종목</th>
               <th>분류</th>
               <th>현재가</th>
+              <th>90일 추세</th>
               <th>총점</th>
               <th>F-Score</th>
               <th>52주 MDD</th>
@@ -1461,6 +1602,37 @@ function renderSettingsView() {
   const coreEtfs = state.coreMarket?.core_etfs || [];
   const parking = state.coreMarket?.parking_etf;
 
+  // Pipeline Health Monitor Panel (Priority 2)
+  const healthPanel = document.getElementById("pipeline-health-panel");
+  if (healthPanel) {
+    const health = evaluatePipelineHealth();
+    healthPanel.innerHTML = `
+      <div class="panel-header">
+        <div>
+          <div class="panel-title">데이터 파이프라인 헬스 모니터</div>
+          <div class="panel-sub">GitHub Actions 배치 갱신 신선도 및 캐시(stale) 대체 여부를 점검합니다</div>
+        </div>
+        <span class="health-pill ${health.allOk ? "ok" : "warn"}">${health.allOk ? "● 전체 정상" : "▲ 점검 필요"}</span>
+      </div>
+      <div class="health-grid">
+        ${health.engines
+          .map(
+            (eng) => `
+          <div class="health-card">
+            <div class="health-card-head">
+              <span>${escapeHtml(eng.name)}</span>
+              <span class="status-dot-badge ${eng.ok ? "badge-normal" : "badge-watch"}">${escapeHtml(eng.statusText)}</span>
+            </div>
+            <div style="font-size:0.76rem;color:var(--text-sub);" class="tabular-nums">${escapeHtml(eng.updatedAt)} (${escapeHtml(eng.ageText)})</div>
+            <div style="font-size:0.74rem;color:var(--muted);">${escapeHtml(eng.detail)}</div>
+          </div>
+        `
+          )
+          .join("")}
+      </div>
+    `;
+  }
+
   // Profile form values
   document.getElementById("set-income-bracket").value = profile.incomeBracket;
   document.getElementById("set-isa-type").value = profile.isaType;
@@ -1640,6 +1812,12 @@ function bindEvents() {
   // Navigation
   document.querySelectorAll("[data-tab]").forEach((btn) => {
     btn.addEventListener("click", () => setActiveTab(btn.dataset.tab));
+  });
+  document.getElementById("home-health-pill")?.addEventListener("click", () => {
+    setActiveTab("settings");
+    requestAnimationFrame(() => {
+      document.getElementById("pipeline-health-panel")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
   });
 
   // Auth buttons

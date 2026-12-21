@@ -206,6 +206,73 @@ def fetch_kr_etf_series(
     )
 
 
+def _extract_ohlc_df(df: pd.DataFrame) -> pd.DataFrame:
+    if df is None or df.empty:
+        return pd.DataFrame(columns=["High", "Low", "Close"])
+    if isinstance(df.columns, pd.MultiIndex):
+        lvl0 = df.columns.get_level_values(0)
+        close_col = _normalize_close_series(df["Close"]) if "Close" in lvl0 else _normalize_close_series(df.iloc[:, 0])
+        high_col = _normalize_close_series(df["High"]) if "High" in lvl0 else close_col
+        low_col = _normalize_close_series(df["Low"]) if "Low" in lvl0 else close_col
+    else:
+        close_col = _extract_close_column(df)
+        high_col = _normalize_close_series(df["High"]) if "High" in df.columns else close_col
+        low_col = _normalize_close_series(df["Low"]) if "Low" in df.columns else close_col
+    out = pd.DataFrame({"High": high_col, "Low": low_col, "Close": close_col}).dropna(subset=["Close"])
+    out["High"] = out["High"].fillna(out["Close"])
+    out["Low"] = out["Low"].fillna(out["Close"])
+    return out.sort_index()
+
+
+def fetch_kr_etf_ohlc(
+    ticker: str, start_str: str, end_str: str
+) -> Tuple[pd.DataFrame, str]:
+    """Fetch domestic KRX ETF OHLC (High/Low/Close) with Naver/yfinance fallbacks."""
+    attempts: List[Tuple[str, Any]] = [
+        ("FDR", lambda: fdr.DataReader(ticker, start_str, end_str)),
+        ("FDR_NAVER", lambda: fdr.DataReader(f"NAVER:{ticker}", start_str, end_str)),
+        (
+            "YFINANCE",
+            lambda: yf.download(
+                f"{ticker}.KS",
+                start=start_str,
+                end=end_str,
+                auto_adjust=True,
+                progress=False,
+                threads=False,
+            ),
+        ),
+    ]
+    errors: List[str] = []
+    for source_name, loader in attempts:
+        try:
+            df = loader()
+            ohlc = _extract_ohlc_df(df)
+            if not ohlc.empty:
+                return ohlc, source_name
+            errors.append(f"{source_name}: empty")
+        except Exception as exc:
+            errors.append(f"{source_name}: {exc}")
+
+    raise RuntimeError(
+        f"Failed to fetch domestic ETF OHLC {ticker} ({'; '.join(errors)})"
+    )
+
+
+def _round_krx_tick(price: Any) -> Optional[float]:
+    if price is None:
+        return None
+    try:
+        p = float(price)
+    except (TypeError, ValueError):
+        return None
+    if not math.isfinite(p) or p <= 0:
+        return None
+    if p >= 2000:
+        return float(round(p / 5.0) * 5.0)
+    return float(round(p))
+
+
 # ---------------------------------------------------------------------------
 # Quantitative Calculations
 # ---------------------------------------------------------------------------
@@ -221,6 +288,124 @@ def compute_rsi_14(series: pd.Series, period: int = 14) -> pd.Series:
     rsi = rsi.where(avg_loss != 0.0, 100.0)
     rsi = rsi.where(~((avg_gain == 0.0) & (avg_loss == 0.0)), 50.0)
     return rsi
+
+
+def compute_macd(
+    series: pd.Series, fast: int = 12, slow: int = 26, signal: int = 9
+) -> Dict[str, Any]:
+    """Compute TradingView-style MACD(12, 26, 9) summary."""
+    if series is None or len(series) < slow + signal:
+        return {
+            "macd": None,
+            "signal": None,
+            "histogram": None,
+            "prev_histogram": None,
+            "turning_up": None,
+            "state": "UNKNOWN",
+            "label": "MACD 데이터 부족",
+        }
+    ema_fast = series.ewm(span=fast, adjust=False).mean()
+    ema_slow = series.ewm(span=slow, adjust=False).mean()
+    macd_line = ema_fast - ema_slow
+    signal_line = macd_line.ewm(span=signal, adjust=False).mean()
+    hist = macd_line - signal_line
+
+    m_now = float(macd_line.iloc[-1])
+    s_now = float(signal_line.iloc[-1])
+    h_now = float(hist.iloc[-1])
+    h_prev = float(hist.iloc[-2])
+    turning_up = bool(h_now > h_prev)
+
+    if h_prev <= 0.0 and h_now > 0.0:
+        state = "BULLISH_CROSS"
+        label = "MACD 골든크로스"
+    elif h_now < 0.0 and turning_up:
+        state = "REBOUND_TURN"
+        label = "MACD 반등 전환"
+    elif h_now >= 0.0:
+        state = "BULLISH"
+        label = "MACD 상승 우세"
+    else:
+        state = "BEARISH"
+        label = "MACD 하락 우세"
+
+    return {
+        "macd": _clean_float(m_now, 3),
+        "signal": _clean_float(s_now, 3),
+        "histogram": _clean_float(h_now, 3),
+        "prev_histogram": _clean_float(h_prev, 3),
+        "turning_up": turning_up,
+        "state": state,
+        "label": label,
+    }
+
+
+def compute_atr_14(ohlc_df: pd.DataFrame, period: int = 14) -> Dict[str, Any]:
+    """Compute Wilder-smoothed ATR(14) and brokerage limit-buy reference prices."""
+    if ohlc_df is None or len(ohlc_df) < period + 1:
+        return {
+            "atr_14": None,
+            "atr_pct": None,
+            "limit_1atr": None,
+            "limit_2atr": None,
+        }
+    high = ohlc_df["High"].astype("float64")
+    low = ohlc_df["Low"].astype("float64")
+    close = ohlc_df["Close"].astype("float64")
+    prev_close = close.shift(1)
+
+    tr = pd.concat(
+        [
+            (high - low).abs(),
+            (high - prev_close).abs(),
+            (low - prev_close).abs(),
+        ],
+        axis=1,
+    ).max(axis=1)
+    atr_series = tr.ewm(alpha=1.0 / period, min_periods=period, adjust=False).mean()
+    atr_now = float(atr_series.iloc[-1])
+    latest_close = float(close.iloc[-1])
+    atr_pct = (atr_now / latest_close * 100.0) if latest_close > 0 else None
+
+    return {
+        "atr_14": _round_krx_tick(atr_now),
+        "atr_pct": _clean_float(atr_pct, 2),
+        "limit_1atr": _round_krx_tick(max(5.0, latest_close - atr_now)),
+        "limit_2atr": _round_krx_tick(max(5.0, latest_close - 2.0 * atr_now)),
+    }
+
+
+def compute_monthly_pivots(ohlc_df: pd.DataFrame) -> Dict[str, Any]:
+    """Compute standard Monthly Pivot Points (P, S1, S2, R1) from last completed month."""
+    if ohlc_df is None or ohlc_df.empty:
+        return {"pivot_month": None, "pivot": None, "s1": None, "s2": None, "r1": None}
+
+    cur_period = pd.Timestamp(ohlc_df.index[-1]).to_period("M")
+    prev_period = cur_period - 1
+    prev_df = ohlc_df[ohlc_df.index.to_period("M") == prev_period]
+
+    if prev_df.empty or len(prev_df) < 5:
+        prev_df = ohlc_df.iloc[-min(len(ohlc_df), 21) :]
+        pivot_label = "최근 21거래일"
+    else:
+        pivot_label = str(prev_period)
+
+    h = float(prev_df["High"].max())
+    l = float(prev_df["Low"].min())
+    c = float(prev_df["Close"].iloc[-1])
+
+    p = (h + l + c) / 3.0
+    s1 = 2.0 * p - h
+    s2 = p - (h - l)
+    r1 = 2.0 * p - l
+
+    return {
+        "pivot_month": pivot_label,
+        "pivot": _round_krx_tick(p),
+        "s1": _round_krx_tick(max(5.0, s1)),
+        "s2": _round_krx_tick(max(5.0, s2)),
+        "r1": _round_krx_tick(r1),
+    }
 
 
 def compute_13612w(series: pd.Series) -> Dict[str, Any]:
@@ -267,8 +452,9 @@ def _evaluate_four_stage_signal(
     ret_5d_pct: Optional[float],
     vol_expanding: Optional[bool],
     momentum_score: Optional[float],
+    macd_turning_up: Optional[bool] = None,
 ) -> Dict[str, Any]:
-    """Meb Faber 200D trend filter + 4-stage buy signal (0..3)."""
+    """Meb Faber 200D trend filter + MACD confirmation + 4-stage buy signal (0..3)."""
     thresholds = config.MDD_THRESHOLDS_BY_CLASS.get(
         asset_class, config.MDD_THRESHOLDS_BY_CLASS["EQUITY"]
     )
@@ -295,6 +481,7 @@ def _evaluate_four_stage_signal(
         and rsi_5d_ago is not None
         and rsi_14 > rsi_5d_ago
         and rsi_14 <= 50.0
+        and macd_turning_up is not False
     ):
         trend_regime = "BELOW_200D_REBOUND"
     else:
@@ -354,6 +541,8 @@ def _evaluate_four_stage_signal(
         reasons.append(f"52주 고점 대비 {mdd_52w_pct:.1f}%")
     if rsi_14 is not None and rsi_14 <= 35.0:
         reasons.append(f"RSI(14) 과매도({rsi_14:.1f})")
+    if trend_regime == "BELOW_200D_REBOUND" and macd_turning_up is True:
+        reasons.append("MACD 히스토그램 상승 전환 확인")
 
     return {
         "level": int(level),
@@ -374,7 +563,13 @@ def compute_proxy_metrics(
 
     win_52w = series.iloc[-min(len(series), config.HISTORY_1Y_DAYS) :]
     high_52w = float(win_52w.max())
+    low_52w = float(win_52w.min())
     mdd_52w_pct = ((latest / high_52w) - 1.0) * 100.0 if high_52w > 0 else 0.0
+    pos_52w_pct = (
+        max(0.0, min(100.0, ((latest - low_52w) / (high_52w - low_52w)) * 100.0))
+        if (high_52w - low_52w) > 0
+        else 50.0
+    )
 
     sma_60 = float(series.iloc[-60:].mean()) if len(series) >= 60 else None
     sma_200 = float(series.iloc[-200:].mean()) if len(series) >= 200 else None
@@ -413,6 +608,7 @@ def compute_proxy_metrics(
     )
 
     momentum = compute_13612w(series)
+    macd = compute_macd(series)
     signal = _evaluate_four_stage_signal(
         asset_class=asset_class,
         latest=latest,
@@ -423,6 +619,7 @@ def compute_proxy_metrics(
         ret_5d_pct=ret_5d_pct,
         vol_expanding=vol_expanding,
         momentum_score=momentum["score"],
+        macd_turning_up=macd.get("turning_up"),
     )
 
     return {
@@ -430,8 +627,11 @@ def compute_proxy_metrics(
         "close": _clean_float(latest, ndigits),
         "change_1d_pct": _clean_float(change_1d_pct, 2),
         "high_52w": _clean_float(high_52w, ndigits),
+        "low_52w": _clean_float(low_52w, ndigits),
+        "pos_52w_pct": _clean_float(pos_52w_pct, 1),
         "mdd_52w_pct": _clean_float(mdd_52w_pct, 2),
         "rsi_14": rsi_14,
+        "macd": macd,
         "sma_60": _clean_float(sma_60, ndigits),
         "sma_200": _clean_float(sma_200, ndigits),
         "disparity_60_pct": _clean_float(disparity_60_pct, 2),
@@ -445,21 +645,39 @@ def compute_proxy_metrics(
     }
 
 
-def compute_domestic_metrics(series: pd.Series) -> Dict[str, Any]:
+def compute_domestic_metrics(
+    series: pd.Series, ohlc_df: Optional[pd.DataFrame] = None
+) -> Dict[str, Any]:
     latest = float(series.iloc[-1])
     prev = float(series.iloc[-2]) if len(series) >= 2 else latest
     change_1d_pct = ((latest / prev) - 1.0) * 100.0 if prev > 0 else 0.0
     win_52w = series.iloc[-min(len(series), config.HISTORY_1Y_DAYS) :]
     high_52w = float(win_52w.max())
+    low_52w = float(win_52w.min())
     mdd_52w_pct = ((latest / high_52w) - 1.0) * 100.0 if high_52w > 0 else 0.0
+    pos_52w_pct = (
+        max(0.0, min(100.0, ((latest - low_52w) / (high_52w - low_52w)) * 100.0))
+        if (high_52w - low_52w) > 0
+        else 50.0
+    )
+
+    buy_guide: Optional[Dict[str, Any]] = None
+    if ohlc_df is not None and not ohlc_df.empty:
+        atr_info = compute_atr_14(ohlc_df)
+        pivots = compute_monthly_pivots(ohlc_df)
+        buy_guide = {**atr_info, **pivots}
+
     return {
         "as_of_date": pd.Timestamp(series.index[-1]).strftime("%Y-%m-%d"),
         "close": _clean_int_or_float(latest, 0),
         "prev_close": _clean_int_or_float(prev, 0),
         "change_1d_pct": _clean_float(change_1d_pct, 2),
         "high_52w": _clean_int_or_float(high_52w, 0),
+        "low_52w": _clean_int_or_float(low_52w, 0),
+        "pos_52w_pct": _clean_float(pos_52w_pct, 1),
         "mdd_52w_pct": _clean_float(mdd_52w_pct, 2),
         "trading_days_available": int(len(series)),
+        "buy_guide": buy_guide,
         "history_1y": _series_to_history(series, days=config.HISTORY_1Y_DAYS, ndigits=0),
     }
 
@@ -839,8 +1057,9 @@ def build_core_market() -> Dict[str, Any]:
         stale = False
 
         try:
-            dom_series, dom_source = fetch_kr_etf_series(ticker, start_str, end_str)
-            dom_metrics = compute_domestic_metrics(dom_series)
+            dom_ohlc, dom_source = fetch_kr_etf_ohlc(ticker, start_str, end_str)
+            dom_series = dom_ohlc["Close"]
+            dom_metrics = compute_domestic_metrics(dom_series, ohlc_df=dom_ohlc)
             if ticker == "411060":
                 krx_gold_series = dom_series
         except Exception as exc:
