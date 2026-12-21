@@ -182,36 +182,51 @@ export class ChartManager {
       return { emptyPortfolio: true };
     }
 
+    const firstActiveIdx = valuations.findIndex((v, i) => v > 0 || principals[i] > 0);
+    const startIdx = firstActiveIdx >= 0 ? firstActiveIdx : 0;
+    const activeDates = dates.slice(startIdx);
+    const activeValuations = valuations.slice(startIdx);
+    const activePrincipals = principals.slice(startIdx);
+
+    const opts = this._baseOptions(fmtKrw);
+    opts.scales.y.beginAtZero = false;
+    opts.scales.y.grace = "10%";
+    const ptRadius = activeDates.length <= 3 ? 4 : 0;
+
     this.chart = new window.Chart(this.canvas.getContext("2d"), {
       type: "line",
       data: {
-        labels: dates.map((d) => d.slice(5)),
+        labels: activeDates.map((d) => d.slice(5)),
         datasets: [
           {
             label: "내 총 평가자산",
-            data: valuations,
+            data: activeValuations,
             borderColor: "#38bdf8",
             backgroundColor: "rgba(56, 189, 248, 0.16)",
             fill: true,
-            pointRadius: 0,
+            pointRadius: ptRadius,
             borderWidth: 2.2,
             tension: 0.25
           },
           {
             label: "누적 투입 원금",
-            data: principals,
+            data: activePrincipals,
             borderColor: "#fbbf24",
             borderDash: [5, 5],
             fill: false,
-            pointRadius: 0,
+            pointRadius: ptRadius,
             borderWidth: 1.8,
             tension: 0
           }
         ]
       },
-      options: this._baseOptions(fmtKrw)
+      options: opts
     });
-    return { emptyPortfolio: false };
+    return {
+      emptyPortfolio: false,
+      startDate: activeDates[0],
+      endDate: activeDates[activeDates.length - 1]
+    };
   }
 
   renderSeries({ label, history, unit = "", showHigh52w = true, decimals = 2 }) {

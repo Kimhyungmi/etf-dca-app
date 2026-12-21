@@ -504,8 +504,10 @@ function renderMainChart() {
 
   if (sel.kind === "PORTFOLIO") {
     backBtn.style.visibility = "hidden";
-    titleEl.textContent = "내 재산 변동 그래프 (1년)";
     const res = chartManager.renderPortfolio(state.transactions, state.coreMarket);
+    titleEl.textContent = res.emptyPortfolio
+      ? "내 재산 변동 그래프 (1년 참고 시세)"
+      : `내 재산 변동 그래프 (${res.startDate} ~ ${res.endDate})`;
     metricsEl.innerHTML = res.emptyPortfolio
       ? `<span class="metric-chip">거래 이력이 비어 있어 대표 지수(KODEX 미국S&P500)를 임시 표시합니다. 우측 또는 <strong>+ 빠른 매수 기록</strong>으로 초기 잔고를 입력해 보세요.</span>`
       : `<span class="metric-chip">총 평가자산 <strong class="tabular-nums">${fmtKrw(state.portfolio.totalValueKrw)}</strong></span>
