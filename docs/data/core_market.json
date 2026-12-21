@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at_kst": "2026-12-21T15:08:55+09:00",
+  "generated_at_kst": "2026-12-21T15:17:21+09:00",
   "generated_date": "2026-12-21",
   "core_etfs": [
     {
@@ -21,19 +21,19 @@
       "stale": false,
       "domestic": {
         "as_of_date": "2026-12-21",
-        "close": 21975.0,
+        "close": 21960.0,
         "prev_close": 21575.0,
-        "change_1d_pct": 1.85,
+        "change_1d_pct": 1.78,
         "high_52w": 26049.0,
         "low_52w": 20935.0,
-        "pos_52w_pct": 20.3,
-        "mdd_52w_pct": -15.64,
+        "pos_52w_pct": 20.0,
+        "mdd_52w_pct": -15.7,
         "trading_days_available": 370,
         "buy_guide": {
           "atr_14": 340.0,
           "atr_pct": 1.55,
-          "limit_1atr": 21635.0,
-          "limit_2atr": 21295.0,
+          "limit_1atr": 21620.0,
+          "limit_2atr": 21280.0,
           "pivot_month": "2026-11",
           "pivot": 22115.0,
           "s1": 21005.0,
@@ -1047,7 +1047,7 @@
           },
           {
             "date": "2026-12-21",
-            "close": 21975.0
+            "close": 21960.0
           }
         ]
       },
@@ -2134,19 +2134,19 @@
       "stale": false,
       "domestic": {
         "as_of_date": "2026-12-21",
-        "close": 24690.0,
+        "close": 24660.0,
         "prev_close": 24005.0,
-        "change_1d_pct": 2.85,
+        "change_1d_pct": 2.73,
         "high_52w": 30923.0,
         "low_52w": 22590.0,
-        "pos_52w_pct": 25.2,
-        "mdd_52w_pct": -20.16,
+        "pos_52w_pct": 24.8,
+        "mdd_52w_pct": -20.25,
         "trading_days_available": 370,
         "buy_guide": {
           "atr_14": 519.0,
           "atr_pct": 2.1,
-          "limit_1atr": 24170.0,
-          "limit_2atr": 23650.0,
+          "limit_1atr": 24140.0,
+          "limit_2atr": 23620.0,
           "pivot_month": "2026-11",
           "pivot": 23985.0,
           "s1": 22475.0,
@@ -3160,7 +3160,7 @@
           },
           {
             "date": "2026-12-21",
-            "close": 24690.0
+            "close": 24660.0
           }
         ]
       },
@@ -4247,19 +4247,19 @@
       "stale": false,
       "domestic": {
         "as_of_date": "2026-12-21",
-        "close": 14470.0,
+        "close": 14465.0,
         "prev_close": 14405.0,
-        "change_1d_pct": 0.45,
+        "change_1d_pct": 0.42,
         "high_52w": 15658.0,
         "low_52w": 12349.0,
-        "pos_52w_pct": 64.1,
-        "mdd_52w_pct": -7.59,
+        "pos_52w_pct": 63.9,
+        "mdd_52w_pct": -7.62,
         "trading_days_available": 370,
         "buy_guide": {
           "atr_14": 182.0,
           "atr_pct": 1.26,
-          "limit_1atr": 14290.0,
-          "limit_2atr": 14105.0,
+          "limit_1atr": 14285.0,
+          "limit_2atr": 14100.0,
           "pivot_month": "2026-11",
           "pivot": 14905.0,
           "s1": 14420.0,
@@ -5273,7 +5273,7 @@
           },
           {
             "date": "2026-12-21",
-            "close": 14470.0
+            "close": 14465.0
           }
         ]
       },
@@ -6359,19 +6359,19 @@
       "stale": false,
       "domestic": {
         "as_of_date": "2026-12-21",
-        "close": 21660.0,
+        "close": 21765.0,
         "prev_close": 22150.0,
-        "change_1d_pct": -2.21,
+        "change_1d_pct": -1.74,
         "high_52w": 37890.0,
         "low_52w": 21170.0,
-        "pos_52w_pct": 2.9,
-        "mdd_52w_pct": -42.83,
+        "pos_52w_pct": 3.6,
+        "mdd_52w_pct": -42.56,
         "trading_days_available": 370,
         "buy_guide": {
           "atr_14": 488.0,
-          "atr_pct": 2.25,
-          "limit_1atr": 21170.0,
-          "limit_2atr": 20685.0,
+          "atr_pct": 2.24,
+          "limit_1atr": 21275.0,
+          "limit_2atr": 20790.0,
           "pivot_month": "2026-11",
           "pivot": 22645.0,
           "s1": 20105.0,
@@ -7385,7 +7385,7 @@
           },
           {
             "date": "2026-12-21",
-            "close": 21660.0
+            "close": 21765.0
           }
         ]
       },
@@ -8453,7 +8453,7 @@
         "강력"
       ],
       "krx_gold_premium_overheated": false,
-      "krx_gold_premium_pct": -0.92
+      "krx_gold_premium_pct": -0.27
     },
     {
       "ticker": "0085N0",
@@ -8473,19 +8473,19 @@
       "stale": false,
       "domestic": {
         "as_of_date": "2026-12-21",
-        "close": 9620.0,
+        "close": 9615.0,
         "prev_close": 9615.0,
-        "change_1d_pct": 0.05,
+        "change_1d_pct": 0.0,
         "high_52w": 9964.0,
         "low_52w": 9321.0,
-        "pos_52w_pct": 46.5,
-        "mdd_52w_pct": -3.45,
+        "pos_52w_pct": 45.7,
+        "mdd_52w_pct": -3.5,
         "trading_days_available": 347,
         "buy_guide": {
           "atr_14": 37.0,
           "atr_pct": 0.38,
-          "limit_1atr": 9585.0,
-          "limit_2atr": 9545.0,
+          "limit_1atr": 9580.0,
+          "limit_2atr": 9540.0,
           "pivot_month": "2026-11",
           "pivot": 9585.0,
           "s1": 9505.0,
@@ -9499,7 +9499,7 @@
           },
           {
             "date": "2026-12-21",
-            "close": 9620.0
+            "close": 9615.0
           }
         ]
       },
@@ -10093,7 +10093,7 @@
           },
           {
             "date": "2026-07-07",
-            "close": 91.76
+            "close": 91.77
           },
           {
             "date": "2026-07-08",
@@ -10575,7 +10575,7 @@
     "asset_class": "CASH",
     "irp_asset_class": "SAFE",
     "data_source": "FDR",
-    "close": 58362.0,
+    "close": 58360.0,
     "change_1d_pct": -0.01,
     "as_of_date": "2026-12-21"
   },
@@ -10584,17 +10584,17 @@
     "krx_as_of_date": "2026-12-21",
     "intl_as_of_date": "2026-12-21",
     "krw_as_of_date": "2026-12-21",
-    "gc_usd_per_oz": 3676.8,
-    "krw_per_usd": 1333.38,
-    "intl_gold_krw_per_gram": 157621.0,
-    "krx_etf_close": 21660.0,
-    "estimated_premium_pct": -0.92,
-    "spread_20d_pct": -0.56,
-    "zscore": -0.69,
+    "gc_usd_per_oz": 3673.0,
+    "krw_per_usd": 1332.48,
+    "intl_gold_krw_per_gram": 157352.0,
+    "krx_etf_close": 21765.0,
+    "estimated_premium_pct": -0.27,
+    "spread_20d_pct": 0.09,
+    "zscore": -0.21,
     "overheated": false,
     "status": "NORMAL",
     "badge": "괴리율 정상",
-    "message": "국제 금 시세 대비 KRX 금현물 상대 괴리율 -0.92% (정상 범위)",
+    "message": "국제 금 시세 대비 KRX 금현물 상대 괴리율 -0.27% (정상 범위)",
     "history_1y": [
       {
         "date": "2025-12-10",
@@ -11602,7 +11602,7 @@
       },
       {
         "date": "2026-12-21",
-        "close": -0.92
+        "close": -0.27
       }
     ]
   },
@@ -11612,9 +11612,9 @@
       "name": "원/달러 환율",
       "unit": "KRW",
       "as_of_date": "2026-12-21",
-      "value": 1333.38,
-      "change_1d_pct": -0.4,
-      "sma_60": 1335.95,
+      "value": 1332.48,
+      "change_1d_pct": -0.47,
+      "sma_60": 1335.94,
       "sma_200": 1425.8,
       "below_200d": true,
       "history_1y": [
@@ -12624,7 +12624,7 @@
         },
         {
           "date": "2026-12-21",
-          "close": 1333.38
+          "close": 1332.48
         }
       ]
     },
@@ -18790,11 +18790,11 @@
         "HG=F": "2026-12-21",
         "GC=F": "2026-12-21"
       },
-      "value": 0.001501,
-      "value_x1000": 1.5012,
+      "value": 0.0015,
+      "value_x1000": 1.4999,
       "sma_60": 0.001543,
       "sma_60_x1000": 1.5433,
-      "disparity_60_pct": -2.73,
+      "disparity_60_pct": -2.82,
       "regime": "RISK_OFF",
       "defensive_tilt": true,
       "status": "DEFENSIVE",
@@ -19806,7 +19806,7 @@
         },
         {
           "date": "2026-12-21",
-          "close": 1.5012
+          "close": 1.4999
         }
       ]
     }
