@@ -3,15 +3,17 @@
   "last_checked_date": "2026-12-22",
   "last_strong_tickers": [
     "CRM",
-    "NOW",
     "245710",
-    "UNH",
+    "NOW",
     "ETN",
     "TSM",
     "ASML",
+    "UNH",
+    "466940",
     "GS",
     "AMAT",
-    "CAT"
+    "CAT",
+    "161510"
   ],
   "last_macro_flags": {
     "credit_crunch_alert": false,
@@ -19,5 +21,5 @@
     "krx_gold_overheated": false
   },
   "last_regular_month": "",
-  "last_sent_at_kst": "2026-12-22T01:51:00+09:00"
+  "last_sent_at_kst": "2026-12-22T12:20:48+09:00"
 }
