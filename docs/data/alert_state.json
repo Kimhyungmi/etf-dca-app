@@ -4,21 +4,24 @@
   "last_strong_tickers": [
     "CRM",
     "NOW",
+    "AMAT",
     "245710",
-    "ETN",
     "TSM",
     "ASML",
+    "ETN",
     "UNH",
+    "192090",
+    "NVDA",
     "GS",
     "473490",
-    "AMAT",
-    "192090",
+    "ORCL",
+    "CAT",
+    "241180",
     "390390",
     "091160",
-    "241180",
-    "CAT",
-    "445290",
-    "381180"
+    "AMD",
+    "381180",
+    "445290"
   ],
   "last_macro_flags": {
     "credit_crunch_alert": false,
@@ -26,5 +29,5 @@
     "krx_gold_overheated": false
   },
   "last_regular_month": "",
-  "last_sent_at_kst": "2026-12-23T11:17:48+09:00"
+  "last_sent_at_kst": "2026-12-23T23:50:27+09:00"
 }
