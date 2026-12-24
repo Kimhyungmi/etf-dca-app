@@ -5,20 +5,20 @@
     "CRM",
     "245710",
     "NOW",
-    "UNH",
     "AMAT",
     "TSM",
-    "ETN",
     "ASML",
+    "ETN",
+    "UNH",
     "192090",
-    "NVDA",
     "GS",
+    "NVDA",
+    "305720",
     "473490",
     "ORCL",
     "091160",
     "CAT",
     "241180",
-    "AMD",
     "390390"
   ],
   "last_macro_flags": {
@@ -27,5 +27,5 @@
     "krx_gold_overheated": false
   },
   "last_regular_month": "",
-  "last_sent_at_kst": "2026-12-23T23:50:27+09:00"
+  "last_sent_at_kst": "2026-12-24T23:51:37+09:00"
 }
