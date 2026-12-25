@@ -4,13 +4,13 @@
   "last_strong_tickers": [
     "CRM",
     "245710",
+    "AMAT",
     "NOW",
     "TSM",
-    "AMAT",
-    "UNH",
     "ASML",
     "ETN",
     "192090",
+    "UNH",
     "GS",
     "NVDA",
     "305720",
@@ -19,6 +19,7 @@
     "091160",
     "CAT",
     "241180",
+    "AMD",
     "390390"
   ],
   "last_macro_flags": {
@@ -27,5 +28,5 @@
     "krx_gold_overheated": false
   },
   "last_regular_month": "",
-  "last_sent_at_kst": "2026-12-24T23:51:37+09:00"
+  "last_sent_at_kst": "2026-12-25T23:44:51+09:00"
 }
