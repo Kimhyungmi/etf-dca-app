@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "generated_at_kst": "2026-12-25T23:42:09+09:00",
-  "generated_date": "2026-12-25",
+  "generated_at_kst": "2026-12-26T11:17:58+09:00",
+  "generated_date": "2026-12-26",
   "summary": {
     "total_scanned": 70,
     "strong_count": 19,
@@ -728,17 +728,17 @@
         }
       ],
       "ai_briefing": {
-        "model": "gemini-4-hydrogen",
-        "generated_date": "2026-12-25",
+        "model": "gemini-flash-lite-latest",
+        "generated_date": "2026-12-26",
         "headlines_used": 5,
-        "news_summary": "최근 Salesforce는 AI 사업 호조로 연간 매출 전망을 상향했음에도, 소프트웨어 산업 파괴(Disruption) 우려가 부각되며 주가가 큰 폭으로 조정받았습니다. 동종 소프트웨어 섹터 전반의 약세와 함께 향후 방향성에 대한 시장의 시각이 엇갈리며 투자 심리가 위축된 상태입니다.",
+        "news_summary": "세일즈포스는 최근 주가 급락과 소프트웨어 업계 전반의 우려로 변동성이 커진 한 해를 보냈습니다. 최대 실적 발표 직후에도 주가는 약세를 보였으며, 단기 실적 둔화 우려와 긍정적인 장기 전망이 엇갈리고 있습니다.",
         "bull_points": [
-          "AI 사업 성과에 기반한 연간 매출 전망치 상향 및 F-Score 6/6의 탄탄한 재무 기초",
-          "고점 대비 -41.7% 조정에 따른 선행 PER 9.73배(30.3% 할인) 진입 및 변동성 진정 신호"
+          "52주 고점 대비 -40.6% 조정을 받아 밸류에이션 매력이 높아진 구간입니다.",
+          "F-Score 만점(6/6)과 목표주가 대비 상승 여력(+53.6%)으로 펀더멘털은 견조합니다."
         ],
         "bear_points": [
-          "기존 소프트웨어 사업 모델의 구조적 파괴 우려로 인한 투자 의견 철회 및 섹터 동반 약세",
-          "200일선 이격도 -21.1% 및 RSI 22.6 수준의 하락 추세 지속으로 바닥 확인 과정 필요"
+          "소프트웨어 섹터 전반의 업황 둔화 및 변동성 확대 리스크가 존재합니다.",
+          "일부 전문가들은 실적 불확실성을 이유로 투자의견을 철회하기도 했습니다."
         ]
       }
     },
@@ -1399,17 +1399,17 @@
         }
       ],
       "ai_briefing": {
-        "model": "gemini-4-hydrogen",
-        "generated_date": "2026-12-25",
-        "headlines_used": 0,
-        "news_summary": "최근 수집된 주요 뉴스 헤드라인은 없으며, 정량 지표상 52주 고점 대비 -27.3% 하락해 52주 저점 부근(위치 0%)까지 조정을 받은 상태입니다. 200일 이동평균선 대비 이격도가 -17.0%까지 벌어졌으나, 최근 20일 변동성(14.5%)은 60일 평균(15.8%) 대비 진정되는 흐름을 보이고 있습니다.",
+        "model": "gemini-helium",
+        "generated_date": "2026-12-26",
+        "headlines_used": 5,
+        "news_summary": "베트남 증시는 빈그룹의 약세로 대형주 중심의 투매 압력이 확대되며 하락세를 이어가고 있습니다. VN지수는 고점 대비 16% 급락해 9개월 만의 최저치이자 1,600포인트 부근까지 밀렸으며, 외국인 투자자도 약 5천억 VND 규모의 순매도를 기록했습니다. 연말 산타 랠리가 무산되며 투자 심리가 위축된 국면입니다.",
         "bull_points": [
-          "RSI(14) 31.7과 볼린저 %B -0.02로 단기 과매도 구간에 진입했으며, 레이더 총점 91.1점으로 장기 분할 접근 시 가격 부담이 완화된 구간입니다.",
-          "20일 연변동성이 14.5%로 60일 고점(18.3%) 대비 낮아지며 단기 변동성 확대 국면에서 점차 진정되는 모습을 보이고 있습니다."
+          "고점 대비 -27.3% 낙폭과 RSI(14) 31.7, 볼린저 %B -0.02로 기술적 과매도 구간에 진입했습니다.",
+          "20일 연변동성(14.5%)이 60일 평균(15.8%) 및 고점(18.3%) 대비 낮아져 변동성이 진정되는 흐름입니다."
         ],
         "bear_points": [
-          "60일선(-7.6%)과 200일선(-17.0%)을 모두 하회하며 52주 최저점 수준에 머물러 있어 중기 하락 추세가 이어질 가능성에 주의해야 합니다.",
-          "최근 수집된 뉴스 헤드라인이 없어 하락 배경의 펀더멘털 해소 여부를 확인하기 어렵고, 합성 ETF 및 신흥국 지수 특성상 추가 조정 위험을 염두에 두어야 합니다."
+          "빈그룹 부진에 따른 대형주 투매 압력과 외국인 순매도(약 5천억 VND) 등 수급 부담이 이어질 수 있습니다.",
+          "52주 가격 범위 최하단(위치 0%) 및 200일선(-17.0%) 하회 등 하락 추세가 지속돼 추가 조정 위험을 유의해야 합니다."
         ]
       }
     },
@@ -2191,9 +2191,9 @@
       "vol_60d_ann_pct": 69.43,
       "vol_20d_peak_60d_pct": 107.71,
       "vol_state": "CALMING_AFTER_PULLBACK",
-      "forward_pe": 16.7,
+      "forward_pe": 16.77,
       "trailing_pe": 57.74,
-      "per_discount_pct": 71.1,
+      "per_discount_pct": 71.0,
       "target_price": 147.78,
       "target_upside_pct": 84.1,
       "score_breakdown": {
@@ -2203,7 +2203,7 @@
       },
       "score_reasons": {
         "drawdown_oversold": "52주 고점 대비 -49.5%, RSI(14) 37.3, 볼린저 %B 0.39 (하단권 과매도)",
-        "trend_valuation": "200일선 이격 -27.3% · Forward PER 57.74→16.7 (+71.1% 할인) · 목표주가 여력 +84.1%",
+        "trend_valuation": "200일선 이격 -27.3% · Forward PER 57.74→16.77 (+71.0% 할인) · 목표주가 여력 +84.1%",
         "volatility_calming": "변동성 고점 대비 진정 — 20일 연변동성 41.9% (60일 평균 69.4% · 60일 고점 107.7%)"
       },
       "summary_reason": "고점 대비 -49.5% 조정·목표주가 여력 +84% 구간이며, 현재 '변동성 고점 대비 진정' 상태입니다.",
@@ -3591,11 +3591,11 @@
       "vol_60d_ann_pct": 54.67,
       "vol_20d_peak_60d_pct": 73.48,
       "vol_state": "CALMING_AFTER_PULLBACK",
-      "forward_pe": 21.0,
-      "trailing_pe": 33.18,
-      "per_discount_pct": 36.7,
-      "target_price": 1971.88,
-      "target_upside_pct": 46.7,
+      "forward_pe": 20.99,
+      "trailing_pe": 33.08,
+      "per_discount_pct": 36.5,
+      "target_price": 1969.89,
+      "target_upside_pct": 46.5,
       "score_breakdown": {
         "drawdown_oversold": 24.1,
         "trend_valuation": 33.7,
@@ -3603,7 +3603,7 @@
       },
       "score_reasons": {
         "drawdown_oversold": "52주 고점 대비 -32.2%, RSI(14) 47.2, 볼린저 %B 0.56",
-        "trend_valuation": "200일선 이격 -15.3% · Forward PER 33.18→21.0 (+36.7% 할인) · 목표주가 여력 +46.7%",
+        "trend_valuation": "200일선 이격 -15.3% · Forward PER 33.08→20.99 (+36.5% 할인) · 목표주가 여력 +46.5%",
         "volatility_calming": "변동성 고점 대비 진정 — 20일 연변동성 48.5% (60일 평균 54.7% · 60일 고점 73.5%)"
       },
       "summary_reason": "고점 대비 -32.2% 조정·목표주가 여력 +47% 구간이며, 현재 '변동성 고점 대비 진정' 상태입니다.",
@@ -6358,9 +6358,9 @@
       "vol_60d_ann_pct": 33.87,
       "vol_20d_peak_60d_pct": 48.71,
       "vol_state": "CALMING_AFTER_PULLBACK",
-      "forward_pe": 11.04,
+      "forward_pe": 11.02,
       "trailing_pe": 11.78,
-      "per_discount_pct": 6.3,
+      "per_discount_pct": 6.5,
       "target_price": 1010.52,
       "target_upside_pct": 23.4,
       "score_breakdown": {
@@ -6370,7 +6370,7 @@
       },
       "score_reasons": {
         "drawdown_oversold": "52주 고점 대비 -28.1%, RSI(14) 48.5, 볼린저 %B 0.59",
-        "trend_valuation": "200일선 이격 -12.5% · Forward PER 11.78→11.04 (+6.3% 할인) · 목표주가 여력 +23.4%",
+        "trend_valuation": "200일선 이격 -12.5% · Forward PER 11.78→11.02 (+6.5% 할인) · 목표주가 여력 +23.4%",
         "volatility_calming": "변동성 고점 대비 진정 — 20일 연변동성 27.2% (60일 평균 33.9% · 60일 고점 48.7%)"
       },
       "summary_reason": "고점 대비 -28.1% 조정·목표주가 여력 +23% 구간이며, 현재 '변동성 고점 대비 진정' 상태입니다.",
@@ -10481,7 +10481,7 @@
         },
         {
           "date": "2026-01-05",
-          "close": 610.91,
+          "close": 610.9,
           "sma60": 558.94,
           "sma200": null,
           "bb_lower": 551.41
@@ -11798,9 +11798,9 @@
       "vol_60d_ann_pct": 97.33,
       "vol_20d_peak_60d_pct": 134.88,
       "vol_state": "CALMING_AFTER_PULLBACK",
-      "forward_pe": 27.27,
+      "forward_pe": 27.33,
       "trailing_pe": 102.8,
-      "per_discount_pct": 73.5,
+      "per_discount_pct": 73.4,
       "target_price": 643.33,
       "target_upside_pct": 33.7,
       "score_breakdown": {
@@ -11810,7 +11810,7 @@
       },
       "score_reasons": {
         "drawdown_oversold": "52주 고점 대비 -25.9%, RSI(14) 52.0, 볼린저 %B 0.70",
-        "trend_valuation": "200일선 이격 +5.0% · Forward PER 102.8→27.27 (+73.5% 할인) · 목표주가 여력 +33.7%",
+        "trend_valuation": "200일선 이격 +5.0% · Forward PER 102.8→27.33 (+73.4% 할인) · 목표주가 여력 +33.7%",
         "volatility_calming": "변동성 고점 대비 진정 — 20일 연변동성 87.3% (60일 평균 97.3% · 60일 고점 134.9%)"
       },
       "summary_reason": "고점 대비 -25.9% 조정·목표주가 여력 +34% 구간이며, 현재 '변동성 고점 대비 진정' 상태입니다.",
@@ -15829,8 +15829,8 @@
       "vol_20d_peak_60d_pct": 59.16,
       "vol_state": "CALMING_AFTER_PULLBACK",
       "forward_pe": 18.94,
-      "trailing_pe": 15.31,
-      "per_discount_pct": -23.7,
+      "trailing_pe": 15.3,
+      "per_discount_pct": -23.8,
       "target_price": 391.76,
       "target_upside_pct": 33.7,
       "score_breakdown": {
@@ -15840,7 +15840,7 @@
       },
       "score_reasons": {
         "drawdown_oversold": "52주 고점 대비 -27.1%, RSI(14) 56.0, 볼린저 %B 0.74",
-        "trend_valuation": "200일선 이격 -12.2% · Forward PER 15.31→18.94 (-23.7% 할인) · 목표주가 여력 +33.7%",
+        "trend_valuation": "200일선 이격 -12.2% · Forward PER 15.3→18.94 (-23.8% 할인) · 목표주가 여력 +33.7%",
         "volatility_calming": "변동성 고점 대비 진정 — 20일 연변동성 40.9% (60일 평균 43.2% · 60일 고점 59.2%)"
       },
       "summary_reason": "고점 대비 -27.1% 조정·목표주가 여력 +34% 구간이며, 현재 '변동성 고점 대비 진정' 상태입니다.",
@@ -21823,7 +21823,7 @@
       "vol_60d_ann_pct": 37.38,
       "vol_20d_peak_60d_pct": 51.75,
       "vol_state": "CALMING_AFTER_PULLBACK",
-      "forward_pe": 35.15,
+      "forward_pe": 35.13,
       "trailing_pe": 53.0,
       "per_discount_pct": 33.7,
       "target_price": 488.62,
@@ -21835,7 +21835,7 @@
       },
       "score_reasons": {
         "drawdown_oversold": "52주 고점 대비 -26.1%, RSI(14) 58.9, 볼린저 %B 0.92",
-        "trend_valuation": "200일선 이격 +4.6% · Forward PER 53.0→35.15 (+33.7% 할인) · 목표주가 여력 +11.5%",
+        "trend_valuation": "200일선 이격 +4.6% · Forward PER 53.0→35.13 (+33.7% 할인) · 목표주가 여력 +11.5%",
         "volatility_calming": "변동성 고점 대비 진정 — 20일 연변동성 28.5% (60일 평균 37.4% · 60일 고점 51.7%)"
       },
       "summary_reason": "고점 대비 -26.1% 조정·목표주가 여력 +11% 구간이며, 현재 '변동성 고점 대비 진정' 상태입니다.",
@@ -30019,7 +30019,7 @@
         },
         {
           "date": "2026-05-06",
-          "close": 423.21,
+          "close": 423.22,
           "sma60": 349.22,
           "sma200": 339.31,
           "bb_lower": 362.68
@@ -33822,704 +33822,6 @@
       ]
     },
     {
-      "ticker": "WMT",
-      "name": "Walmart",
-      "category": "필수소비재",
-      "asset_type": "US_STOCK",
-      "currency": "USD",
-      "f_score": 6,
-      "f_score_max": 6,
-      "f_score_exempt": false,
-      "f_score_checks": {
-        "net_income_positive": true,
-        "ocf_positive": true,
-        "ocf_gt_ni": true,
-        "leverage_ok": true,
-        "gross_margin_ok": true,
-        "no_dilution": true
-      },
-      "f_score_items": [
-        {
-          "key": "net_income_positive",
-          "label": "순이익 흑자",
-          "passed": true
-        },
-        {
-          "key": "ocf_positive",
-          "label": "영업현금흐름 흑자",
-          "passed": true
-        },
-        {
-          "key": "ocf_gt_ni",
-          "label": "OCF > 순이익(이익의 질)",
-          "passed": true
-        },
-        {
-          "key": "leverage_ok",
-          "label": "부채비율 개선·저부채",
-          "passed": true
-        },
-        {
-          "key": "gross_margin_ok",
-          "label": "매출총이익률 유지",
-          "passed": true
-        },
-        {
-          "key": "no_dilution",
-          "label": "주식수 희석 없음",
-          "passed": true
-        }
-      ],
-      "failed_criteria": [],
-      "failed_criteria_ko": [],
-      "passed_fundamental": true,
-      "fundamental_stale": false,
-      "stale": false,
-      "as_of_date": "2026-12-24",
-      "close": 124.71,
-      "change_1d_pct": 1.1,
-      "high_52w": 133.61,
-      "low_52w": 102.43,
-      "pos_52w_pct": 71.5,
-      "mdd_52w_pct": -6.66,
-      "rsi_14": 52.9,
-      "macd": {
-        "macd": -0.626,
-        "signal": -0.441,
-        "histogram": -0.184,
-        "prev_histogram": -0.428,
-        "turning_up": true,
-        "state": "REBOUND_TURN",
-        "label": "MACD 반등 전환"
-      },
-      "bb_pct_b": 0.51,
-      "disparity_60_pct": 2.41,
-      "disparity_200_pct": 5.34,
-      "vol_20d_ann_pct": 17.35,
-      "vol_60d_ann_pct": 21.69,
-      "vol_20d_peak_60d_pct": 28.42,
-      "vol_state": "CALMING_AFTER_PULLBACK",
-      "forward_pe": 38.65,
-      "trailing_pe": 47.42,
-      "per_discount_pct": 18.5,
-      "target_price": 136.52,
-      "target_upside_pct": 9.5,
-      "score_breakdown": {
-        "drawdown_oversold": 9.0,
-        "trend_valuation": 20.6,
-        "volatility_calming": 25.0
-      },
-      "score_reasons": {
-        "drawdown_oversold": "52주 고점 대비 -6.7%, RSI(14) 52.9, 볼린저 %B 0.51",
-        "trend_valuation": "200일선 이격 +5.3% · Forward PER 47.42→38.65 (+18.5% 할인) · 목표주가 여력 +9.5%",
-        "volatility_calming": "변동성 고점 대비 진정 — 20일 연변동성 17.3% (60일 평균 21.7% · 60일 고점 28.4%)"
-      },
-      "summary_reason": "고점 대비 -6.7% · 200일선 이격 +5.3% 구간이며, 현재 '변동성 고점 대비 진정' 상태입니다.",
-      "total_score": 54.6,
-      "reason_tags": [
-        "52주 고점 대비 -6.7%",
-        "Forward PER 18% 할인",
-        "변동성 고점 대비 진정"
-      ],
-      "chart_1y": [
-        {
-          "date": "2025-12-24",
-          "close": 110.68,
-          "sma60": 106.0,
-          "sma200": null,
-          "bb_lower": 108.32
-        },
-        {
-          "date": "2025-12-30",
-          "close": 110.99,
-          "sma60": 106.51,
-          "sma200": null,
-          "bb_lower": 109.47
-        },
-        {
-          "date": "2026-01-05",
-          "close": 111.77,
-          "sma60": 106.99,
-          "sma200": null,
-          "bb_lower": 109.14
-        },
-        {
-          "date": "2026-01-08",
-          "close": 112.13,
-          "sma60": 107.56,
-          "sma200": null,
-          "bb_lower": 109.04
-        },
-        {
-          "date": "2026-01-13",
-          "close": 119.36,
-          "sma60": 108.07,
-          "sma200": null,
-          "bb_lower": 108.17
-        },
-        {
-          "date": "2026-01-16",
-          "close": 118.71,
-          "sma60": 108.71,
-          "sma200": null,
-          "bb_lower": 107.24
-        },
-        {
-          "date": "2026-01-22",
-          "close": 116.85,
-          "sma60": 109.31,
-          "sma200": null,
-          "bb_lower": 107.31
-        },
-        {
-          "date": "2026-01-27",
-          "close": 115.97,
-          "sma60": 110.02,
-          "sma200": null,
-          "bb_lower": 108.89
-        },
-        {
-          "date": "2026-01-30",
-          "close": 118.15,
-          "sma60": 110.83,
-          "sma200": null,
-          "bb_lower": 110.74
-        },
-        {
-          "date": "2026-02-04",
-          "close": 126.94,
-          "sma60": 112.07,
-          "sma200": null,
-          "bb_lower": 110.08
-        },
-        {
-          "date": "2026-02-09",
-          "close": 127.95,
-          "sma60": 113.38,
-          "sma200": null,
-          "bb_lower": 111.02
-        },
-        {
-          "date": "2026-02-12",
-          "close": 132.53,
-          "sma60": 114.72,
-          "sma200": null,
-          "bb_lower": 110.73
-        },
-        {
-          "date": "2026-02-18",
-          "close": 125.57,
-          "sma60": 116.13,
-          "sma200": null,
-          "bb_lower": 111.55
-        },
-        {
-          "date": "2026-02-23",
-          "close": 124.77,
-          "sma60": 117.08,
-          "sma200": null,
-          "bb_lower": 113.64
-        },
-        {
-          "date": "2026-02-26",
-          "close": 123.39,
-          "sma60": 117.92,
-          "sma200": null,
-          "bb_lower": 117.55
-        },
-        {
-          "date": "2026-03-03",
-          "close": 126.85,
-          "sma60": 118.67,
-          "sma200": null,
-          "bb_lower": 121.25
-        },
-        {
-          "date": "2026-03-06",
-          "close": 122.77,
-          "sma60": 119.2,
-          "sma200": null,
-          "bb_lower": 120.3
-        },
-        {
-          "date": "2026-03-11",
-          "close": 122.46,
-          "sma60": 119.7,
-          "sma200": null,
-          "bb_lower": 119.58
-        },
-        {
-          "date": "2026-03-16",
-          "close": 124.94,
-          "sma60": 120.18,
-          "sma200": null,
-          "bb_lower": 121.31
-        },
-        {
-          "date": "2026-03-19",
-          "close": 120.08,
-          "sma60": 120.56,
-          "sma200": null,
-          "bb_lower": 120.21
-        },
-        {
-          "date": "2026-03-24",
-          "close": 121.28,
-          "sma60": 121.01,
-          "sma200": null,
-          "bb_lower": 118.54
-        },
-        {
-          "date": "2026-03-27",
-          "close": 122.12,
-          "sma60": 121.55,
-          "sma200": null,
-          "bb_lower": 118.31
-        },
-        {
-          "date": "2026-04-01",
-          "close": 123.96,
-          "sma60": 122.16,
-          "sma200": null,
-          "bb_lower": 118.89
-        },
-        {
-          "date": "2026-04-07",
-          "close": 121.72,
-          "sma60": 122.75,
-          "sma200": null,
-          "bb_lower": 118.64
-        },
-        {
-          "date": "2026-04-10",
-          "close": 125.98,
-          "sma60": 123.26,
-          "sma200": 108.96,
-          "bb_lower": 118.08
-        },
-        {
-          "date": "2026-04-15",
-          "close": 123.98,
-          "sma60": 123.53,
-          "sma200": 109.38,
-          "bb_lower": 118.1
-        },
-        {
-          "date": "2026-04-20",
-          "close": 127.12,
-          "sma60": 123.94,
-          "sma200": 109.82,
-          "bb_lower": 119.57
-        },
-        {
-          "date": "2026-04-23",
-          "close": 131.2,
-          "sma60": 124.61,
-          "sma200": 110.31,
-          "bb_lower": 119.98
-        },
-        {
-          "date": "2026-04-28",
-          "close": 126.79,
-          "sma60": 125.15,
-          "sma200": 110.82,
-          "bb_lower": 121.36
-        },
-        {
-          "date": "2026-05-01",
-          "close": 130.77,
-          "sma60": 125.36,
-          "sma200": 111.35,
-          "bb_lower": 121.75
-        },
-        {
-          "date": "2026-05-06",
-          "close": 129.26,
-          "sma60": 125.44,
-          "sma200": 111.88,
-          "bb_lower": 122.87
-        },
-        {
-          "date": "2026-05-11",
-          "close": 127.03,
-          "sma60": 125.44,
-          "sma200": 112.39,
-          "bb_lower": 123.6
-        },
-        {
-          "date": "2026-05-14",
-          "close": 131.88,
-          "sma60": 125.55,
-          "sma200": 112.9,
-          "bb_lower": 125.79
-        },
-        {
-          "date": "2026-05-19",
-          "close": 133.61,
-          "sma60": 125.99,
-          "sma200": 113.44,
-          "bb_lower": 126.05
-        },
-        {
-          "date": "2026-05-22",
-          "close": 119.74,
-          "sma60": 125.95,
-          "sma200": 113.8,
-          "bb_lower": 121.92
-        },
-        {
-          "date": "2026-05-28",
-          "close": 118.38,
-          "sma60": 125.52,
-          "sma200": 114.04,
-          "bb_lower": 117.0
-        },
-        {
-          "date": "2026-06-02",
-          "close": 112.57,
-          "sma60": 125.02,
-          "sma200": 114.24,
-          "bb_lower": 111.01
-        },
-        {
-          "date": "2026-06-05",
-          "close": 118.36,
-          "sma60": 124.73,
-          "sma200": 114.51,
-          "bb_lower": 108.75
-        },
-        {
-          "date": "2026-06-10",
-          "close": 120.06,
-          "sma60": 124.44,
-          "sma200": 114.82,
-          "bb_lower": 107.97
-        },
-        {
-          "date": "2026-06-15",
-          "close": 120.29,
-          "sma60": 124.37,
-          "sma200": 115.2,
-          "bb_lower": 108.93
-        },
-        {
-          "date": "2026-06-18",
-          "close": 116.67,
-          "sma60": 124.29,
-          "sma200": 115.53,
-          "bb_lower": 113.61
-        },
-        {
-          "date": "2026-06-24",
-          "close": 118.48,
-          "sma60": 124.1,
-          "sma200": 115.82,
-          "bb_lower": 113.57
-        },
-        {
-          "date": "2026-06-29",
-          "close": 114.1,
-          "sma60": 123.67,
-          "sma200": 116.03,
-          "bb_lower": 112.79
-        },
-        {
-          "date": "2026-07-02",
-          "close": 111.35,
-          "sma60": 123.0,
-          "sma200": 116.16,
-          "bb_lower": 110.37
-        },
-        {
-          "date": "2026-07-08",
-          "close": 112.61,
-          "sma60": 122.22,
-          "sma200": 116.29,
-          "bb_lower": 108.26
-        },
-        {
-          "date": "2026-07-13",
-          "close": 114.28,
-          "sma60": 121.67,
-          "sma200": 116.46,
-          "bb_lower": 107.73
-        },
-        {
-          "date": "2026-07-16",
-          "close": 114.45,
-          "sma60": 121.04,
-          "sma200": 116.63,
-          "bb_lower": 108.29
-        },
-        {
-          "date": "2026-07-21",
-          "close": 109.91,
-          "sma60": 120.14,
-          "sma200": 116.78,
-          "bb_lower": 107.9
-        },
-        {
-          "date": "2026-07-24",
-          "close": 108.99,
-          "sma60": 119.19,
-          "sma200": 116.9,
-          "bb_lower": 107.43
-        },
-        {
-          "date": "2026-07-29",
-          "close": 113.72,
-          "sma60": 118.33,
-          "sma200": 117.06,
-          "bb_lower": 107.56
-        },
-        {
-          "date": "2026-08-03",
-          "close": 110.23,
-          "sma60": 117.38,
-          "sma200": 117.18,
-          "bb_lower": 107.89
-        },
-        {
-          "date": "2026-08-06",
-          "close": 111.58,
-          "sma60": 116.52,
-          "sma200": 117.25,
-          "bb_lower": 107.87
-        },
-        {
-          "date": "2026-08-11",
-          "close": 112.76,
-          "sma60": 115.58,
-          "sma200": 117.35,
-          "bb_lower": 108.01
-        },
-        {
-          "date": "2026-08-14",
-          "close": 114.77,
-          "sma60": 114.72,
-          "sma200": 117.5,
-          "bb_lower": 107.53
-        },
-        {
-          "date": "2026-08-19",
-          "close": 113.8,
-          "sma60": 114.24,
-          "sma200": 117.69,
-          "bb_lower": 108.09
-        },
-        {
-          "date": "2026-08-24",
-          "close": 106.28,
-          "sma60": 113.55,
-          "sma200": 117.75,
-          "bb_lower": 104.52
-        },
-        {
-          "date": "2026-08-27",
-          "close": 102.43,
-          "sma60": 113.05,
-          "sma200": 117.79,
-          "bb_lower": 101.43
-        },
-        {
-          "date": "2026-09-01",
-          "close": 105.71,
-          "sma60": 112.4,
-          "sma200": 117.83,
-          "bb_lower": 99.51
-        },
-        {
-          "date": "2026-09-04",
-          "close": 106.93,
-          "sma60": 111.79,
-          "sma200": 117.91,
-          "bb_lower": 98.9
-        },
-        {
-          "date": "2026-09-10",
-          "close": 105.52,
-          "sma60": 111.06,
-          "sma200": 117.97,
-          "bb_lower": 98.63
-        },
-        {
-          "date": "2026-09-15",
-          "close": 107.87,
-          "sma60": 110.54,
-          "sma200": 118.02,
-          "bb_lower": 100.03
-        },
-        {
-          "date": "2026-09-18",
-          "close": 106.52,
-          "sma60": 109.98,
-          "sma200": 117.98,
-          "bb_lower": 102.43
-        },
-        {
-          "date": "2026-09-23",
-          "close": 110.31,
-          "sma60": 109.7,
-          "sma200": 117.93,
-          "bb_lower": 102.37
-        },
-        {
-          "date": "2026-09-28",
-          "close": 108.51,
-          "sma60": 109.55,
-          "sma200": 117.85,
-          "bb_lower": 104.21
-        },
-        {
-          "date": "2026-10-01",
-          "close": 104.05,
-          "sma60": 109.23,
-          "sma200": 117.71,
-          "bb_lower": 103.72
-        },
-        {
-          "date": "2026-10-06",
-          "close": 106.99,
-          "sma60": 108.83,
-          "sma200": 117.56,
-          "bb_lower": 103.17
-        },
-        {
-          "date": "2026-10-09",
-          "close": 111.13,
-          "sma60": 108.66,
-          "sma200": 117.51,
-          "bb_lower": 103.14
-        },
-        {
-          "date": "2026-10-14",
-          "close": 115.93,
-          "sma60": 108.75,
-          "sma200": 117.56,
-          "bb_lower": 101.84
-        },
-        {
-          "date": "2026-10-19",
-          "close": 118.46,
-          "sma60": 109.24,
-          "sma200": 117.67,
-          "bb_lower": 100.46
-        },
-        {
-          "date": "2026-10-22",
-          "close": 120.88,
-          "sma60": 109.54,
-          "sma200": 117.76,
-          "bb_lower": 99.98
-        },
-        {
-          "date": "2026-10-27",
-          "close": 119.08,
-          "sma60": 110.0,
-          "sma200": 117.87,
-          "bb_lower": 100.93
-        },
-        {
-          "date": "2026-10-30",
-          "close": 123.26,
-          "sma60": 110.47,
-          "sma200": 117.91,
-          "bb_lower": 105.28
-        },
-        {
-          "date": "2026-11-04",
-          "close": 128.91,
-          "sma60": 111.21,
-          "sma200": 118.04,
-          "bb_lower": 108.87
-        },
-        {
-          "date": "2026-11-09",
-          "close": 125.41,
-          "sma60": 111.76,
-          "sma200": 118.17,
-          "bb_lower": 112.18
-        },
-        {
-          "date": "2026-11-12",
-          "close": 125.94,
-          "sma60": 112.33,
-          "sma200": 118.31,
-          "bb_lower": 115.04
-        },
-        {
-          "date": "2026-11-17",
-          "close": 127.27,
-          "sma60": 113.5,
-          "sma200": 118.44,
-          "bb_lower": 116.68
-        },
-        {
-          "date": "2026-11-20",
-          "close": 127.7,
-          "sma60": 114.65,
-          "sma200": 118.45,
-          "bb_lower": 118.85
-        },
-        {
-          "date": "2026-11-25",
-          "close": 131.68,
-          "sma60": 115.98,
-          "sma200": 118.49,
-          "bb_lower": 121.66
-        },
-        {
-          "date": "2026-12-01",
-          "close": 127.1,
-          "sma60": 117.12,
-          "sma200": 118.48,
-          "bb_lower": 122.95
-        },
-        {
-          "date": "2026-12-04",
-          "close": 126.51,
-          "sma60": 118.15,
-          "sma200": 118.48,
-          "bb_lower": 122.93
-        },
-        {
-          "date": "2026-12-09",
-          "close": 125.97,
-          "sma60": 119.05,
-          "sma200": 118.51,
-          "bb_lower": 123.15
-        },
-        {
-          "date": "2026-12-14",
-          "close": 122.6,
-          "sma60": 119.89,
-          "sma200": 118.49,
-          "bb_lower": 121.94
-        },
-        {
-          "date": "2026-12-17",
-          "close": 120.12,
-          "sma60": 120.44,
-          "sma200": 118.39,
-          "bb_lower": 118.6
-        },
-        {
-          "date": "2026-12-22",
-          "close": 122.94,
-          "sma60": 121.15,
-          "sma200": 118.38,
-          "bb_lower": 117.45
-        },
-        {
-          "date": "2026-12-24",
-          "close": 124.71,
-          "sma60": 121.78,
-          "sma200": 118.39,
-          "bb_lower": 118.01
-        }
-      ]
-    },
-    {
       "ticker": "MSFT",
       "name": "Microsoft",
       "category": "빅테크",
@@ -34597,9 +33899,9 @@
       "vol_60d_ann_pct": 33.04,
       "vol_20d_peak_60d_pct": 39.08,
       "vol_state": "ELEVATED",
-      "forward_pe": 19.28,
+      "forward_pe": 19.26,
       "trailing_pe": 24.35,
-      "per_discount_pct": 20.8,
+      "per_discount_pct": 20.9,
       "target_price": 635.32,
       "target_upside_pct": 36.2,
       "score_breakdown": {
@@ -34609,7 +33911,7 @@
       },
       "score_reasons": {
         "drawdown_oversold": "52주 고점 대비 -15.9%, RSI(14) 49.8, 볼린저 %B 0.62",
-        "trend_valuation": "200일선 이격 +3.9% · Forward PER 24.35→19.28 (+20.8% 할인) · 목표주가 여력 +36.2%",
+        "trend_valuation": "200일선 이격 +3.9% · Forward PER 24.35→19.26 (+20.9% 할인) · 목표주가 여력 +36.2%",
         "volatility_calming": "변동성 다소 확대 — 20일 연변동성 38.2% (60일 평균 33.0% · 60일 고점 39.1%)"
       },
       "summary_reason": "고점 대비 -15.9% 조정·목표주가 여력 +36% 구간이며, 현재 '변동성 다소 확대' 상태입니다.",
@@ -35215,6 +34517,704 @@
           "sma60": 500.63,
           "sma200": 449.08,
           "bb_lower": 416.4
+        }
+      ]
+    },
+    {
+      "ticker": "WMT",
+      "name": "Walmart",
+      "category": "필수소비재",
+      "asset_type": "US_STOCK",
+      "currency": "USD",
+      "f_score": 6,
+      "f_score_max": 6,
+      "f_score_exempt": false,
+      "f_score_checks": {
+        "net_income_positive": true,
+        "ocf_positive": true,
+        "ocf_gt_ni": true,
+        "leverage_ok": true,
+        "gross_margin_ok": true,
+        "no_dilution": true
+      },
+      "f_score_items": [
+        {
+          "key": "net_income_positive",
+          "label": "순이익 흑자",
+          "passed": true
+        },
+        {
+          "key": "ocf_positive",
+          "label": "영업현금흐름 흑자",
+          "passed": true
+        },
+        {
+          "key": "ocf_gt_ni",
+          "label": "OCF > 순이익(이익의 질)",
+          "passed": true
+        },
+        {
+          "key": "leverage_ok",
+          "label": "부채비율 개선·저부채",
+          "passed": true
+        },
+        {
+          "key": "gross_margin_ok",
+          "label": "매출총이익률 유지",
+          "passed": true
+        },
+        {
+          "key": "no_dilution",
+          "label": "주식수 희석 없음",
+          "passed": true
+        }
+      ],
+      "failed_criteria": [],
+      "failed_criteria_ko": [],
+      "passed_fundamental": true,
+      "fundamental_stale": false,
+      "stale": false,
+      "as_of_date": "2026-12-24",
+      "close": 124.71,
+      "change_1d_pct": 1.1,
+      "high_52w": 133.61,
+      "low_52w": 102.43,
+      "pos_52w_pct": 71.5,
+      "mdd_52w_pct": -6.66,
+      "rsi_14": 52.9,
+      "macd": {
+        "macd": -0.626,
+        "signal": -0.441,
+        "histogram": -0.184,
+        "prev_histogram": -0.428,
+        "turning_up": true,
+        "state": "REBOUND_TURN",
+        "label": "MACD 반등 전환"
+      },
+      "bb_pct_b": 0.51,
+      "disparity_60_pct": 2.41,
+      "disparity_200_pct": 5.34,
+      "vol_20d_ann_pct": 17.35,
+      "vol_60d_ann_pct": 21.69,
+      "vol_20d_peak_60d_pct": 28.42,
+      "vol_state": "CALMING_AFTER_PULLBACK",
+      "forward_pe": 38.63,
+      "trailing_pe": 45.18,
+      "per_discount_pct": 14.5,
+      "target_price": 136.52,
+      "target_upside_pct": 9.5,
+      "score_breakdown": {
+        "drawdown_oversold": 9.0,
+        "trend_valuation": 19.8,
+        "volatility_calming": 25.0
+      },
+      "score_reasons": {
+        "drawdown_oversold": "52주 고점 대비 -6.7%, RSI(14) 52.9, 볼린저 %B 0.51",
+        "trend_valuation": "200일선 이격 +5.3% · Forward PER 45.18→38.63 (+14.5% 할인) · 목표주가 여력 +9.5%",
+        "volatility_calming": "변동성 고점 대비 진정 — 20일 연변동성 17.3% (60일 평균 21.7% · 60일 고점 28.4%)"
+      },
+      "summary_reason": "고점 대비 -6.7% · 200일선 이격 +5.3% 구간이며, 현재 '변동성 고점 대비 진정' 상태입니다.",
+      "total_score": 53.8,
+      "reason_tags": [
+        "52주 고점 대비 -6.7%",
+        "Forward PER 14% 할인",
+        "변동성 고점 대비 진정"
+      ],
+      "chart_1y": [
+        {
+          "date": "2025-12-24",
+          "close": 110.68,
+          "sma60": 106.0,
+          "sma200": null,
+          "bb_lower": 108.32
+        },
+        {
+          "date": "2025-12-30",
+          "close": 110.99,
+          "sma60": 106.51,
+          "sma200": null,
+          "bb_lower": 109.47
+        },
+        {
+          "date": "2026-01-05",
+          "close": 111.77,
+          "sma60": 106.99,
+          "sma200": null,
+          "bb_lower": 109.14
+        },
+        {
+          "date": "2026-01-08",
+          "close": 112.13,
+          "sma60": 107.56,
+          "sma200": null,
+          "bb_lower": 109.04
+        },
+        {
+          "date": "2026-01-13",
+          "close": 119.36,
+          "sma60": 108.07,
+          "sma200": null,
+          "bb_lower": 108.17
+        },
+        {
+          "date": "2026-01-16",
+          "close": 118.71,
+          "sma60": 108.71,
+          "sma200": null,
+          "bb_lower": 107.24
+        },
+        {
+          "date": "2026-01-22",
+          "close": 116.85,
+          "sma60": 109.31,
+          "sma200": null,
+          "bb_lower": 107.31
+        },
+        {
+          "date": "2026-01-27",
+          "close": 115.97,
+          "sma60": 110.02,
+          "sma200": null,
+          "bb_lower": 108.89
+        },
+        {
+          "date": "2026-01-30",
+          "close": 118.15,
+          "sma60": 110.83,
+          "sma200": null,
+          "bb_lower": 110.74
+        },
+        {
+          "date": "2026-02-04",
+          "close": 126.94,
+          "sma60": 112.07,
+          "sma200": null,
+          "bb_lower": 110.08
+        },
+        {
+          "date": "2026-02-09",
+          "close": 127.95,
+          "sma60": 113.38,
+          "sma200": null,
+          "bb_lower": 111.02
+        },
+        {
+          "date": "2026-02-12",
+          "close": 132.53,
+          "sma60": 114.72,
+          "sma200": null,
+          "bb_lower": 110.73
+        },
+        {
+          "date": "2026-02-18",
+          "close": 125.57,
+          "sma60": 116.13,
+          "sma200": null,
+          "bb_lower": 111.55
+        },
+        {
+          "date": "2026-02-23",
+          "close": 124.77,
+          "sma60": 117.08,
+          "sma200": null,
+          "bb_lower": 113.64
+        },
+        {
+          "date": "2026-02-26",
+          "close": 123.39,
+          "sma60": 117.92,
+          "sma200": null,
+          "bb_lower": 117.55
+        },
+        {
+          "date": "2026-03-03",
+          "close": 126.85,
+          "sma60": 118.67,
+          "sma200": null,
+          "bb_lower": 121.25
+        },
+        {
+          "date": "2026-03-06",
+          "close": 122.77,
+          "sma60": 119.2,
+          "sma200": null,
+          "bb_lower": 120.3
+        },
+        {
+          "date": "2026-03-11",
+          "close": 122.46,
+          "sma60": 119.7,
+          "sma200": null,
+          "bb_lower": 119.58
+        },
+        {
+          "date": "2026-03-16",
+          "close": 124.94,
+          "sma60": 120.18,
+          "sma200": null,
+          "bb_lower": 121.31
+        },
+        {
+          "date": "2026-03-19",
+          "close": 120.08,
+          "sma60": 120.56,
+          "sma200": null,
+          "bb_lower": 120.21
+        },
+        {
+          "date": "2026-03-24",
+          "close": 121.28,
+          "sma60": 121.01,
+          "sma200": null,
+          "bb_lower": 118.54
+        },
+        {
+          "date": "2026-03-27",
+          "close": 122.12,
+          "sma60": 121.55,
+          "sma200": null,
+          "bb_lower": 118.31
+        },
+        {
+          "date": "2026-04-01",
+          "close": 123.96,
+          "sma60": 122.16,
+          "sma200": null,
+          "bb_lower": 118.89
+        },
+        {
+          "date": "2026-04-07",
+          "close": 121.72,
+          "sma60": 122.75,
+          "sma200": null,
+          "bb_lower": 118.64
+        },
+        {
+          "date": "2026-04-10",
+          "close": 125.98,
+          "sma60": 123.26,
+          "sma200": 108.96,
+          "bb_lower": 118.08
+        },
+        {
+          "date": "2026-04-15",
+          "close": 123.98,
+          "sma60": 123.53,
+          "sma200": 109.38,
+          "bb_lower": 118.1
+        },
+        {
+          "date": "2026-04-20",
+          "close": 127.12,
+          "sma60": 123.94,
+          "sma200": 109.82,
+          "bb_lower": 119.57
+        },
+        {
+          "date": "2026-04-23",
+          "close": 131.2,
+          "sma60": 124.61,
+          "sma200": 110.31,
+          "bb_lower": 119.98
+        },
+        {
+          "date": "2026-04-28",
+          "close": 126.79,
+          "sma60": 125.15,
+          "sma200": 110.82,
+          "bb_lower": 121.36
+        },
+        {
+          "date": "2026-05-01",
+          "close": 130.77,
+          "sma60": 125.36,
+          "sma200": 111.35,
+          "bb_lower": 121.75
+        },
+        {
+          "date": "2026-05-06",
+          "close": 129.26,
+          "sma60": 125.44,
+          "sma200": 111.88,
+          "bb_lower": 122.87
+        },
+        {
+          "date": "2026-05-11",
+          "close": 127.03,
+          "sma60": 125.44,
+          "sma200": 112.39,
+          "bb_lower": 123.6
+        },
+        {
+          "date": "2026-05-14",
+          "close": 131.88,
+          "sma60": 125.55,
+          "sma200": 112.9,
+          "bb_lower": 125.79
+        },
+        {
+          "date": "2026-05-19",
+          "close": 133.61,
+          "sma60": 125.99,
+          "sma200": 113.44,
+          "bb_lower": 126.05
+        },
+        {
+          "date": "2026-05-22",
+          "close": 119.74,
+          "sma60": 125.95,
+          "sma200": 113.8,
+          "bb_lower": 121.92
+        },
+        {
+          "date": "2026-05-28",
+          "close": 118.38,
+          "sma60": 125.52,
+          "sma200": 114.04,
+          "bb_lower": 117.0
+        },
+        {
+          "date": "2026-06-02",
+          "close": 112.57,
+          "sma60": 125.02,
+          "sma200": 114.24,
+          "bb_lower": 111.01
+        },
+        {
+          "date": "2026-06-05",
+          "close": 118.36,
+          "sma60": 124.73,
+          "sma200": 114.51,
+          "bb_lower": 108.75
+        },
+        {
+          "date": "2026-06-10",
+          "close": 120.06,
+          "sma60": 124.44,
+          "sma200": 114.82,
+          "bb_lower": 107.97
+        },
+        {
+          "date": "2026-06-15",
+          "close": 120.29,
+          "sma60": 124.37,
+          "sma200": 115.2,
+          "bb_lower": 108.93
+        },
+        {
+          "date": "2026-06-18",
+          "close": 116.67,
+          "sma60": 124.29,
+          "sma200": 115.53,
+          "bb_lower": 113.61
+        },
+        {
+          "date": "2026-06-24",
+          "close": 118.48,
+          "sma60": 124.1,
+          "sma200": 115.82,
+          "bb_lower": 113.57
+        },
+        {
+          "date": "2026-06-29",
+          "close": 114.1,
+          "sma60": 123.67,
+          "sma200": 116.03,
+          "bb_lower": 112.79
+        },
+        {
+          "date": "2026-07-02",
+          "close": 111.35,
+          "sma60": 123.0,
+          "sma200": 116.16,
+          "bb_lower": 110.37
+        },
+        {
+          "date": "2026-07-08",
+          "close": 112.61,
+          "sma60": 122.22,
+          "sma200": 116.29,
+          "bb_lower": 108.26
+        },
+        {
+          "date": "2026-07-13",
+          "close": 114.28,
+          "sma60": 121.67,
+          "sma200": 116.46,
+          "bb_lower": 107.73
+        },
+        {
+          "date": "2026-07-16",
+          "close": 114.45,
+          "sma60": 121.04,
+          "sma200": 116.63,
+          "bb_lower": 108.29
+        },
+        {
+          "date": "2026-07-21",
+          "close": 109.91,
+          "sma60": 120.14,
+          "sma200": 116.78,
+          "bb_lower": 107.9
+        },
+        {
+          "date": "2026-07-24",
+          "close": 108.99,
+          "sma60": 119.19,
+          "sma200": 116.9,
+          "bb_lower": 107.43
+        },
+        {
+          "date": "2026-07-29",
+          "close": 113.72,
+          "sma60": 118.33,
+          "sma200": 117.06,
+          "bb_lower": 107.56
+        },
+        {
+          "date": "2026-08-03",
+          "close": 110.23,
+          "sma60": 117.38,
+          "sma200": 117.18,
+          "bb_lower": 107.89
+        },
+        {
+          "date": "2026-08-06",
+          "close": 111.58,
+          "sma60": 116.52,
+          "sma200": 117.25,
+          "bb_lower": 107.87
+        },
+        {
+          "date": "2026-08-11",
+          "close": 112.76,
+          "sma60": 115.58,
+          "sma200": 117.35,
+          "bb_lower": 108.01
+        },
+        {
+          "date": "2026-08-14",
+          "close": 114.77,
+          "sma60": 114.72,
+          "sma200": 117.5,
+          "bb_lower": 107.53
+        },
+        {
+          "date": "2026-08-19",
+          "close": 113.8,
+          "sma60": 114.24,
+          "sma200": 117.69,
+          "bb_lower": 108.09
+        },
+        {
+          "date": "2026-08-24",
+          "close": 106.28,
+          "sma60": 113.55,
+          "sma200": 117.75,
+          "bb_lower": 104.52
+        },
+        {
+          "date": "2026-08-27",
+          "close": 102.43,
+          "sma60": 113.05,
+          "sma200": 117.79,
+          "bb_lower": 101.43
+        },
+        {
+          "date": "2026-09-01",
+          "close": 105.71,
+          "sma60": 112.4,
+          "sma200": 117.83,
+          "bb_lower": 99.51
+        },
+        {
+          "date": "2026-09-04",
+          "close": 106.93,
+          "sma60": 111.79,
+          "sma200": 117.91,
+          "bb_lower": 98.9
+        },
+        {
+          "date": "2026-09-10",
+          "close": 105.52,
+          "sma60": 111.06,
+          "sma200": 117.97,
+          "bb_lower": 98.63
+        },
+        {
+          "date": "2026-09-15",
+          "close": 107.87,
+          "sma60": 110.54,
+          "sma200": 118.02,
+          "bb_lower": 100.03
+        },
+        {
+          "date": "2026-09-18",
+          "close": 106.52,
+          "sma60": 109.98,
+          "sma200": 117.98,
+          "bb_lower": 102.43
+        },
+        {
+          "date": "2026-09-23",
+          "close": 110.31,
+          "sma60": 109.7,
+          "sma200": 117.93,
+          "bb_lower": 102.37
+        },
+        {
+          "date": "2026-09-28",
+          "close": 108.51,
+          "sma60": 109.55,
+          "sma200": 117.85,
+          "bb_lower": 104.21
+        },
+        {
+          "date": "2026-10-01",
+          "close": 104.05,
+          "sma60": 109.23,
+          "sma200": 117.71,
+          "bb_lower": 103.72
+        },
+        {
+          "date": "2026-10-06",
+          "close": 106.99,
+          "sma60": 108.83,
+          "sma200": 117.56,
+          "bb_lower": 103.17
+        },
+        {
+          "date": "2026-10-09",
+          "close": 111.13,
+          "sma60": 108.66,
+          "sma200": 117.51,
+          "bb_lower": 103.14
+        },
+        {
+          "date": "2026-10-14",
+          "close": 115.93,
+          "sma60": 108.75,
+          "sma200": 117.56,
+          "bb_lower": 101.84
+        },
+        {
+          "date": "2026-10-19",
+          "close": 118.46,
+          "sma60": 109.24,
+          "sma200": 117.67,
+          "bb_lower": 100.46
+        },
+        {
+          "date": "2026-10-22",
+          "close": 120.88,
+          "sma60": 109.54,
+          "sma200": 117.76,
+          "bb_lower": 99.98
+        },
+        {
+          "date": "2026-10-27",
+          "close": 119.08,
+          "sma60": 110.0,
+          "sma200": 117.87,
+          "bb_lower": 100.93
+        },
+        {
+          "date": "2026-10-30",
+          "close": 123.26,
+          "sma60": 110.47,
+          "sma200": 117.91,
+          "bb_lower": 105.28
+        },
+        {
+          "date": "2026-11-04",
+          "close": 128.91,
+          "sma60": 111.21,
+          "sma200": 118.04,
+          "bb_lower": 108.87
+        },
+        {
+          "date": "2026-11-09",
+          "close": 125.41,
+          "sma60": 111.76,
+          "sma200": 118.17,
+          "bb_lower": 112.18
+        },
+        {
+          "date": "2026-11-12",
+          "close": 125.94,
+          "sma60": 112.33,
+          "sma200": 118.31,
+          "bb_lower": 115.04
+        },
+        {
+          "date": "2026-11-17",
+          "close": 127.27,
+          "sma60": 113.5,
+          "sma200": 118.44,
+          "bb_lower": 116.68
+        },
+        {
+          "date": "2026-11-20",
+          "close": 127.7,
+          "sma60": 114.65,
+          "sma200": 118.45,
+          "bb_lower": 118.85
+        },
+        {
+          "date": "2026-11-25",
+          "close": 131.68,
+          "sma60": 115.98,
+          "sma200": 118.49,
+          "bb_lower": 121.66
+        },
+        {
+          "date": "2026-12-01",
+          "close": 127.1,
+          "sma60": 117.12,
+          "sma200": 118.48,
+          "bb_lower": 122.95
+        },
+        {
+          "date": "2026-12-04",
+          "close": 126.51,
+          "sma60": 118.15,
+          "sma200": 118.48,
+          "bb_lower": 122.93
+        },
+        {
+          "date": "2026-12-09",
+          "close": 125.97,
+          "sma60": 119.05,
+          "sma200": 118.51,
+          "bb_lower": 123.15
+        },
+        {
+          "date": "2026-12-14",
+          "close": 122.6,
+          "sma60": 119.89,
+          "sma200": 118.49,
+          "bb_lower": 121.94
+        },
+        {
+          "date": "2026-12-17",
+          "close": 120.12,
+          "sma60": 120.44,
+          "sma200": 118.39,
+          "bb_lower": 118.6
+        },
+        {
+          "date": "2026-12-22",
+          "close": 122.94,
+          "sma60": 121.15,
+          "sma200": 118.38,
+          "bb_lower": 117.45
+        },
+        {
+          "date": "2026-12-24",
+          "close": 124.71,
+          "sma60": 121.78,
+          "sma200": 118.39,
+          "bb_lower": 118.01
         }
       ]
     },
@@ -36651,23 +36651,23 @@
       "vol_60d_ann_pct": 24.85,
       "vol_20d_peak_60d_pct": 32.62,
       "vol_state": "CALMING_AFTER_PULLBACK",
-      "forward_pe": 26.11,
+      "forward_pe": 26.15,
       "trailing_pe": 34.37,
-      "per_discount_pct": 24.0,
+      "per_discount_pct": 23.9,
       "target_price": 227.83,
       "target_upside_pct": 7.8,
       "score_breakdown": {
         "drawdown_oversold": 4.2,
-        "trend_valuation": 18.9,
+        "trend_valuation": 18.8,
         "volatility_calming": 25.0
       },
       "score_reasons": {
         "drawdown_oversold": "52주 고점 대비 -5.9%, RSI(14) 65.4, 볼린저 %B 0.99",
-        "trend_valuation": "200일선 이격 +9.0% · Forward PER 34.37→26.11 (+24.0% 할인) · 목표주가 여력 +7.8%",
+        "trend_valuation": "200일선 이격 +9.0% · Forward PER 34.37→26.15 (+23.9% 할인) · 목표주가 여력 +7.8%",
         "volatility_calming": "변동성 고점 대비 진정 — 20일 연변동성 19.8% (60일 평균 24.8% · 60일 고점 32.6%)"
       },
       "summary_reason": "고점 대비 -5.9% · 200일선 이격 +9.0% 구간이며, 현재 '변동성 고점 대비 진정' 상태입니다.",
-      "total_score": 48.1,
+      "total_score": 48.0,
       "reason_tags": [
         "52주 고점 대비 -5.9%",
         "Forward PER 24% 할인",
@@ -40154,24 +40154,24 @@
       "vol_20d_peak_60d_pct": 24.04,
       "vol_state": "STABLE",
       "forward_pe": 41.96,
-      "trailing_pe": 47.0,
-      "per_discount_pct": 10.7,
+      "trailing_pe": 47.98,
+      "per_discount_pct": 12.5,
       "target_price": 1119.47,
       "target_upside_pct": 6.4,
       "score_breakdown": {
         "drawdown_oversold": 9.7,
-        "trend_valuation": 15.5,
+        "trend_valuation": 15.9,
         "volatility_calming": 15.0
       },
       "score_reasons": {
         "drawdown_oversold": "52주 고점 대비 -4.8%, RSI(14) 51.5, 볼린저 %B 0.42",
-        "trend_valuation": "200일선 이격 +9.4% · Forward PER 47.0→41.96 (+10.7% 할인) · 목표주가 여력 +6.4%",
+        "trend_valuation": "200일선 이격 +9.4% · Forward PER 47.98→41.96 (+12.5% 할인) · 목표주가 여력 +6.4%",
         "volatility_calming": "변동성 안정 — 20일 연변동성 19.3% (60일 평균 19.8% · 60일 고점 24.0%)"
       },
       "summary_reason": "고점 대비 -4.8% · 200일선 이격 +9.4% 구간이며, 현재 '변동성 안정' 상태입니다.",
-      "total_score": 40.2,
+      "total_score": 40.6,
       "reason_tags": [
-        "Forward PER 11% 할인",
+        "Forward PER 13% 할인",
         "변동성 안정",
         "52주 고점 대비 -4.8%"
       ],
@@ -40412,7 +40412,7 @@
           "close": 1061.16,
           "sma60": 972.38,
           "sma200": 924.51,
-          "bb_lower": 936.59
+          "bb_lower": 936.6
         },
         {
           "date": "2026-05-22",
@@ -40851,9 +40851,9 @@
       "vol_60d_ann_pct": 21.59,
       "vol_20d_peak_60d_pct": 26.87,
       "vol_state": "COOLING",
-      "forward_pe": 18.04,
-      "trailing_pe": 50.28,
-      "per_discount_pct": 64.1,
+      "forward_pe": 18.02,
+      "trailing_pe": 50.71,
+      "per_discount_pct": 64.5,
       "target_price": 318.64,
       "target_upside_pct": 8.9,
       "score_breakdown": {
@@ -40863,7 +40863,7 @@
       },
       "score_reasons": {
         "drawdown_oversold": "52주 고점 대비 -2.6%, RSI(14) 56.9, 볼린저 %B 0.82",
-        "trend_valuation": "200일선 이격 +18.2% · Forward PER 50.28→18.04 (+64.1% 할인) · 목표주가 여력 +8.9%",
+        "trend_valuation": "200일선 이격 +18.2% · Forward PER 50.71→18.02 (+64.5% 할인) · 목표주가 여력 +8.9%",
         "volatility_calming": "단기 변동성 둔화 — 20일 연변동성 16.0% (60일 평균 21.6% · 60일 고점 26.9%)"
       },
       "summary_reason": "고점 대비 -2.6% · 200일선 이격 +18.2% 구간이며, 현재 '단기 변동성 둔화' 상태입니다.",
@@ -42945,7 +42945,7 @@
       "vol_60d_ann_pct": 23.26,
       "vol_20d_peak_60d_pct": 31.57,
       "vol_state": "COOLING",
-      "forward_pe": 29.57,
+      "forward_pe": 29.56,
       "trailing_pe": 35.87,
       "per_discount_pct": 17.6,
       "target_price": 734.78,
@@ -42957,7 +42957,7 @@
       },
       "score_reasons": {
         "drawdown_oversold": "52주 고점 대비 0.0%, RSI(14) 65.2, 볼린저 %B 0.95",
-        "trend_valuation": "200일선 이격 +22.5% · Forward PER 35.87→29.57 (+17.6% 할인) · 목표주가 여력 +7.2%",
+        "trend_valuation": "200일선 이격 +22.5% · Forward PER 35.87→29.56 (+17.6% 할인) · 목표주가 여력 +7.2%",
         "volatility_calming": "단기 변동성 둔화 — 20일 연변동성 18.3% (60일 평균 23.3% · 60일 고점 31.6%)"
       },
       "summary_reason": "고점 대비 0.0% · 200일선 이격 +22.5% 구간이며, 현재 '단기 변동성 둔화' 상태입니다.",
@@ -43643,9 +43643,9 @@
       "vol_60d_ann_pct": 22.82,
       "vol_20d_peak_60d_pct": 30.12,
       "vol_state": "COOLING",
-      "forward_pe": 26.11,
-      "trailing_pe": 36.32,
-      "per_discount_pct": 28.1,
+      "forward_pe": 26.09,
+      "trailing_pe": 35.94,
+      "per_discount_pct": 27.4,
       "target_price": 462.66,
       "target_upside_pct": 3.4,
       "score_breakdown": {
@@ -43655,13 +43655,13 @@
       },
       "score_reasons": {
         "drawdown_oversold": "52주 고점 대비 0.0%, RSI(14) 66.6, 볼린저 %B 1.06",
-        "trend_valuation": "200일선 이격 +24.0% · Forward PER 36.32→26.11 (+28.1% 할인) · 목표주가 여력 +3.4%",
+        "trend_valuation": "200일선 이격 +24.0% · Forward PER 35.94→26.09 (+27.4% 할인) · 목표주가 여력 +3.4%",
         "volatility_calming": "단기 변동성 둔화 — 20일 연변동성 18.7% (60일 평균 22.8% · 60일 고점 30.1%)"
       },
       "summary_reason": "고점 대비 0.0% · 200일선 이격 +24.0% 구간이며, 현재 '단기 변동성 둔화' 상태입니다.",
       "total_score": 30.4,
       "reason_tags": [
-        "Forward PER 28% 할인",
+        "Forward PER 27% 할인",
         "단기 변동성 둔화",
         "52주 고점 대비 0.0%"
       ],
@@ -47270,7 +47270,7 @@
         {
           "date": "2026-02-23",
           "close": 293.36,
-          "sma60": 308.65,
+          "sma60": 308.64,
           "sma200": null,
           "bb_lower": 290.14
         },

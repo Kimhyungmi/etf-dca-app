@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "generated_at_kst": "2026-12-25T23:41:54+09:00",
-  "generated_date": "2026-12-25",
+  "generated_at_kst": "2026-12-26T11:17:40+09:00",
+  "generated_date": "2026-12-26",
   "core_etfs": [
     {
       "ticker": "379800",
@@ -28,7 +28,7 @@
         "low_52w": 20935.0,
         "pos_52w_pct": 24.9,
         "mdd_52w_pct": -14.74,
-        "trading_days_available": 371,
+        "trading_days_available": 370,
         "buy_guide": {
           "atr_14": 316.0,
           "atr_pct": 1.42,
@@ -2140,7 +2140,7 @@
         "low_52w": 22590.0,
         "pos_52w_pct": 24.7,
         "mdd_52w_pct": -20.3,
-        "trading_days_available": 371,
+        "trading_days_available": 370,
         "buy_guide": {
           "atr_14": 487.0,
           "atr_pct": 1.97,
@@ -4253,7 +4253,7 @@
         "low_52w": 12349.0,
         "pos_52w_pct": 71.4,
         "mdd_52w_pct": -6.05,
-        "trading_days_available": 371,
+        "trading_days_available": 370,
         "buy_guide": {
           "atr_14": 168.0,
           "atr_pct": 1.14,
@@ -6365,7 +6365,7 @@
         "low_52w": 21170.0,
         "pos_52w_pct": 4.5,
         "mdd_52w_pct": -42.15,
-        "trading_days_available": 371,
+        "trading_days_available": 370,
         "buy_guide": {
           "atr_14": 440.0,
           "atr_pct": 2.01,
@@ -10076,7 +10076,7 @@
           },
           {
             "date": "2026-07-07",
-            "close": 91.77
+            "close": 91.76
           },
           {
             "date": "2026-07-08",
@@ -10582,7 +10582,7 @@
     "as_of_date": "2026-12-24",
     "krx_as_of_date": "2026-12-24",
     "intl_as_of_date": "2026-12-24",
-    "krw_as_of_date": "2026-12-25",
+    "krw_as_of_date": "2026-12-24",
     "gc_usd_per_oz": 3646.7,
     "krw_per_usd": 1336.25,
     "intl_gold_krw_per_gram": 156667.0,
@@ -10597,7 +10597,7 @@
     "history_1y": [
       {
         "date": "2025-12-15",
-        "close": 0.1
+        "close": 0.09
       },
       {
         "date": "2025-12-16",
@@ -11610,13 +11610,17 @@
       "ticker": "KRW=X",
       "name": "원/달러 환율",
       "unit": "KRW",
-      "as_of_date": "2026-12-25",
-      "value": 1342.14,
-      "change_1d_pct": 0.44,
-      "sma_60": 1334.75,
-      "sma_200": 1422.73,
+      "as_of_date": "2026-12-24",
+      "value": 1336.25,
+      "change_1d_pct": -0.01,
+      "sma_60": 1335.06,
+      "sma_200": 1423.47,
       "below_200d": true,
       "history_1y": [
+        {
+          "date": "2026-01-07",
+          "close": 1444.96
+        },
         {
           "date": "2026-01-08",
           "close": 1446.14
@@ -12620,10 +12624,6 @@
         {
           "date": "2026-12-24",
           "close": 1336.25
-        },
-        {
-          "date": "2026-12-25",
-          "close": 1342.14
         }
       ]
     },
