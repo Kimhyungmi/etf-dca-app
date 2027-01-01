@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "generated_at_kst": "2027-01-01T11:41:50+09:00",
-  "generated_date": "2027-01-01",
+  "generated_at_kst": "2027-01-02T00:46:15+09:00",
+  "generated_date": "2027-01-02",
   "summary": {
     "total_scanned": 70,
     "strong_count": 18,
@@ -729,16 +729,16 @@
       ],
       "ai_briefing": {
         "model": "gemini-flash-lite-latest",
-        "generated_date": "2027-01-01",
+        "generated_date": "2027-01-02",
         "headlines_used": 5,
-        "news_summary": "애널리스트들이 2028 회계연도 성장 스토리에 의문을 제기하며 공정가치를 하향 조정했고, 앤트로픽 관련 프라이버시 이슈 등이 월가의 주목을 받았습니다. 전반적인 AI 및 클라우드 산업 내 경쟁과 성장 지속성에 대한 점검이 이루어지고 있습니다.",
+        "news_summary": "세일즈포스(CRM)는 9월 고점 대비 42% 하락했으나 매출 성장세는 유지되고 있습니다. 다만 애널리스트들은 FY28 성장 스토리에 대한 의구심을 제기하며 목표주가를 하향 조정했습니다.",
         "bull_points": [
-          "52주 고점 대비 -42.1% 하락 및 RSI 25.0의 과매도 구간 진입",
-          "F-Score 만점(6/6)과 함께 Forward PER 할인 및 높은 목표주가 여력 보유"
+          "고점 대비 -42.1% 낙폭 과대 및 Forward PER 30% 이상 할인으로 밸류에이션 매력 부각",
+          "F-Score 만점(6/6)으로 우수한 펀더멘털을 유지하며 목표주가 대비 상승 여력 존재"
         ],
         "bear_points": [
-          "장기 성장 스토리(FY28)에 대한 월가의 일부 회의론 및 목표주가 하향 조정",
-          "AI 관련 프라이버시 문제 및 빅테크 경쟁 심화에 따른 변동성 리스크"
+          "장기 성장 스토리와 향후 실적 가시성에 대한 월가의 의구심 지속",
+          "200일선 이격도 -21.4% 등 기술적 하락 추세 속 변동성 주의 필요"
         ]
       }
     },
@@ -1400,16 +1400,16 @@
       ],
       "ai_briefing": {
         "model": "gemini-flash-lite-latest",
-        "generated_date": "2027-01-01",
+        "generated_date": "2027-01-02",
         "headlines_used": 5,
-        "news_summary": "베트남 증시는 외국인 순매수 유입에도 불구하고 거래대금 감소와 급락 장세가 겹치며 변동성을 겪었습니다. 다만 중장기적으로는 2026년 말 지수 상승 전망 등 긍정적 시각도 공존하고 있습니다.",
+        "news_summary": "최근 베트남 증시는 지수 급락과 하한가 종목 발생 등 격동의 조정을 겪었습니다. 외국인 순매수세가 유입되고 있으나 전체 거래대금이 감소하며 유동성 회복이 주요 과제로 꼽히고 있습니다.",
         "bull_points": [
-          "고점 대비 -28.48% 하락 및 RSI 30.7로 단기 과매도 국면 진입",
-          "200일선 이격도가 -18.08%로 역사적 밸류에이션 매력 구간 위치"
+          "52주 고점 대비 -28.48% 하락 및 RSI 30.7로 단기 과매도 국면 진입",
+          "200일선 이격도가 -18.08%로 역사적 하단권에 위치해 분할매수 매력 부각"
         ],
         "bear_points": [
-          "시장 거래대금 부진 및 제한적인 유동성 회복 속도",
-          "수급 불안정에 따른 단기 하한가 종목 발생 등 높은 변동성 리스크"
+          "거래대금 감소 및 시장 유동성 부족으로 인한 추세 전환 지연 가능성",
+          "지속적인 변동성과 하락 추세 속에서 추가적인 단기 충격 리스크 존재"
         ]
       }
     },
@@ -1492,8 +1492,8 @@
       "vol_20d_peak_60d_pct": 109.73,
       "vol_state": "CALMING_AFTER_PULLBACK",
       "forward_pe": 11.54,
-      "trailing_pe": 23.18,
-      "per_discount_pct": 50.2,
+      "trailing_pe": 22.68,
+      "per_discount_pct": 49.1,
       "target_price": 539.69,
       "target_upside_pct": 88.5,
       "score_breakdown": {
@@ -1503,7 +1503,7 @@
       },
       "score_reasons": {
         "drawdown_oversold": "52주 고점 대비 -60.3%, RSI(14) 39.2, 볼린저 %B 0.13 (하단권 과매도)",
-        "trend_valuation": "200일선 이격 -35.1% · Forward PER 23.18→11.54 (+50.2% 할인) · 목표주가 여력 +88.5%",
+        "trend_valuation": "200일선 이격 -35.1% · Forward PER 22.68→11.54 (+49.1% 할인) · 목표주가 여력 +88.5%",
         "volatility_calming": "변동성 고점 대비 진정 — 20일 연변동성 66.0% (60일 평균 79.3% · 60일 고점 109.7%)"
       },
       "summary_reason": "고점 대비 -60.3% 조정·목표주가 여력 +89% 구간이며, 현재 '변동성 고점 대비 진정' 상태입니다.",
@@ -3597,9 +3597,9 @@
       "vol_60d_ann_pct": 33.87,
       "vol_20d_peak_60d_pct": 48.71,
       "vol_state": "CALMING_AFTER_PULLBACK",
-      "forward_pe": 10.76,
+      "forward_pe": 10.74,
       "trailing_pe": 11.46,
-      "per_discount_pct": 6.1,
+      "per_discount_pct": 6.3,
       "target_price": 1003.38,
       "target_upside_pct": 25.9,
       "score_breakdown": {
@@ -3609,7 +3609,7 @@
       },
       "score_reasons": {
         "drawdown_oversold": "52주 고점 대비 -30.1%, RSI(14) 41.7, 볼린저 %B 0.34",
-        "trend_valuation": "200일선 이격 -14.9% · Forward PER 11.46→10.76 (+6.1% 할인) · 목표주가 여력 +25.9%",
+        "trend_valuation": "200일선 이격 -14.9% · Forward PER 11.46→10.74 (+6.3% 할인) · 목표주가 여력 +25.9%",
         "volatility_calming": "변동성 고점 대비 진정 — 20일 연변동성 24.5% (60일 평균 33.9% · 60일 고점 48.7%)"
       },
       "summary_reason": "고점 대비 -30.1% 조정·목표주가 여력 +26% 구간이며, 현재 '변동성 고점 대비 진정' 상태입니다.",
@@ -3659,7 +3659,7 @@
         {
           "date": "2026-01-23",
           "close": 900.29,
-          "sma60": 842.6,
+          "sma60": 842.61,
           "sma200": null,
           "bb_lower": 860.79
         },
@@ -7259,7 +7259,7 @@
         },
         {
           "date": "2026-05-12",
-          "close": 219.92,
+          "close": 219.93,
           "sma60": 189.07,
           "sma200": 184.46,
           "bb_lower": 189.43
@@ -7723,7 +7723,7 @@
       "vol_60d_ann_pct": 96.96,
       "vol_20d_peak_60d_pct": 134.88,
       "vol_state": "CALMING_AFTER_PULLBACK",
-      "forward_pe": 26.42,
+      "forward_pe": 26.44,
       "trailing_pe": 99.65,
       "per_discount_pct": 73.5,
       "target_price": 644.24,
@@ -7735,7 +7735,7 @@
       },
       "score_reasons": {
         "drawdown_oversold": "52주 고점 대비 -28.2%, RSI(14) 48.9, 볼린저 %B 0.54",
-        "trend_valuation": "200일선 이격 +0.6% · Forward PER 99.65→26.42 (+73.5% 할인) · 목표주가 여력 +38.1%",
+        "trend_valuation": "200일선 이격 +0.6% · Forward PER 99.65→26.44 (+73.5% 할인) · 목표주가 여력 +38.1%",
         "volatility_calming": "변동성 고점 대비 진정 — 20일 연변동성 81.9% (60일 평균 97.0% · 60일 고점 134.9%)"
       },
       "summary_reason": "고점 대비 -28.2% 조정·목표주가 여력 +38% 구간이며, 현재 '변동성 고점 대비 진정' 상태입니다.",
@@ -9788,9 +9788,9 @@
       "vol_60d_ann_pct": 60.41,
       "vol_20d_peak_60d_pct": 84.16,
       "vol_state": "CALMING_AFTER_PULLBACK",
-      "forward_pe": 13.03,
+      "forward_pe": 12.97,
       "trailing_pe": 12.46,
-      "per_discount_pct": -4.6,
+      "per_discount_pct": -4.1,
       "target_price": 188.86,
       "target_upside_pct": 19.3,
       "score_breakdown": {
@@ -9800,7 +9800,7 @@
       },
       "score_reasons": {
         "drawdown_oversold": "52주 고점 대비 -36.0%, RSI(14) 45.8, 볼린저 %B 0.43",
-        "trend_valuation": "200일선 이격 -8.1% · Forward PER 12.46→13.03 (-4.6% 할인) · 목표주가 여력 +19.3%",
+        "trend_valuation": "200일선 이격 -8.1% · Forward PER 12.46→12.97 (-4.1% 할인) · 목표주가 여력 +19.3%",
         "volatility_calming": "변동성 고점 대비 진정 — 20일 연변동성 54.9% (60일 평균 60.4% · 60일 고점 84.2%)"
       },
       "summary_reason": "고점 대비 -36.0% 조정·목표주가 여력 +19% 구간이며, 현재 '변동성 고점 대비 진정' 상태입니다.",
@@ -13118,8 +13118,8 @@
       "vol_20d_peak_60d_pct": 59.16,
       "vol_state": "CALMING_AFTER_PULLBACK",
       "forward_pe": 18.18,
-      "trailing_pe": 14.69,
-      "per_discount_pct": -23.8,
+      "trailing_pe": 14.7,
+      "per_discount_pct": -23.7,
       "target_price": 393.44,
       "target_upside_pct": 39.9,
       "score_breakdown": {
@@ -13129,7 +13129,7 @@
       },
       "score_reasons": {
         "drawdown_oversold": "52주 고점 대비 -30.0%, RSI(14) 46.7, 볼린저 %B 0.49",
-        "trend_valuation": "200일선 이격 -15.6% · Forward PER 14.69→18.18 (-23.8% 할인) · 목표주가 여력 +39.9%",
+        "trend_valuation": "200일선 이격 -15.6% · Forward PER 14.7→18.18 (-23.7% 할인) · 목표주가 여력 +39.9%",
         "volatility_calming": "변동성 고점 대비 진정 — 20일 연변동성 30.2% (60일 평균 43.0% · 60일 고점 59.2%)"
       },
       "summary_reason": "고점 대비 -30.0% 조정·목표주가 여력 +40% 구간이며, 현재 '변동성 고점 대비 진정' 상태입니다.",
@@ -13311,7 +13311,7 @@
         },
         {
           "date": "2026-04-16",
-          "close": 335.35,
+          "close": 335.34,
           "sma60": 311.51,
           "sma200": 270.86,
           "bb_lower": 265.59
@@ -15131,8 +15131,8 @@
       "forward_pe": 21.14,
       "trailing_pe": 33.32,
       "per_discount_pct": 36.6,
-      "target_price": 1937.09,
-      "target_upside_pct": 43.0,
+      "target_price": 1939.33,
+      "target_upside_pct": 43.2,
       "score_breakdown": {
         "drawdown_oversold": 23.8,
         "trend_valuation": 33.8,
@@ -15140,7 +15140,7 @@
       },
       "score_reasons": {
         "drawdown_oversold": "52주 고점 대비 -31.7%, RSI(14) 48.0, 볼린저 %B 0.55",
-        "trend_valuation": "200일선 이격 -14.7% · Forward PER 33.32→21.14 (+36.6% 할인) · 목표주가 여력 +43.0%",
+        "trend_valuation": "200일선 이격 -14.7% · Forward PER 33.32→21.14 (+36.6% 할인) · 목표주가 여력 +43.2%",
         "volatility_calming": "변동성 안정 — 20일 연변동성 50.6% (60일 평균 55.1% · 60일 고점 73.5%)"
       },
       "summary_reason": "고점 대비 -31.7% 조정·목표주가 여력 +43% 구간이며, 현재 '변동성 안정' 상태입니다.",
@@ -15343,7 +15343,7 @@
         },
         {
           "date": "2026-04-29",
-          "close": 1390.44,
+          "close": 1390.45,
           "sma60": 1395.75,
           "sma200": 1102.94,
           "bb_lower": 1292.6
@@ -19107,7 +19107,7 @@
       "vol_60d_ann_pct": 36.26,
       "vol_20d_peak_60d_pct": 51.75,
       "vol_state": "CALMING_AFTER_PULLBACK",
-      "forward_pe": 34.5,
+      "forward_pe": 34.52,
       "trailing_pe": 52.05,
       "per_discount_pct": 33.7,
       "target_price": 488.62,
@@ -19119,7 +19119,7 @@
       },
       "score_reasons": {
         "drawdown_oversold": "52주 고점 대비 -27.4%, RSI(14) 53.7, 볼린저 %B 0.70",
-        "trend_valuation": "200일선 이격 +3.0% · Forward PER 52.05→34.5 (+33.7% 할인) · 목표주가 여력 +13.5%",
+        "trend_valuation": "200일선 이격 +3.0% · Forward PER 52.05→34.52 (+33.7% 할인) · 목표주가 여력 +13.5%",
         "volatility_calming": "변동성 고점 대비 진정 — 20일 연변동성 26.5% (60일 평균 36.3% · 60일 고점 51.7%)"
       },
       "summary_reason": "고점 대비 -27.4% 조정·목표주가 여력 +14% 구간이며, 현재 '변동성 고점 대비 진정' 상태입니다.",
@@ -21517,7 +21517,7 @@
           "close": 1045.92,
           "sma60": 1025.45,
           "sma200": 1037.39,
-          "bb_lower": 922.67
+          "bb_lower": 922.66
         },
         {
           "date": "2026-07-27",
@@ -22067,7 +22067,7 @@
         {
           "date": "2026-04-21",
           "close": 400.07,
-          "sma60": 332.57,
+          "sma60": 332.56,
           "sma200": 331.62,
           "bb_lower": 267.25
         },
@@ -33285,9 +33285,9 @@
       "vol_60d_ann_pct": 32.79,
       "vol_20d_peak_60d_pct": 39.08,
       "vol_state": "ELEVATED",
-      "forward_pe": 18.88,
+      "forward_pe": 18.84,
       "trailing_pe": 23.87,
-      "per_discount_pct": 20.9,
+      "per_discount_pct": 21.1,
       "target_price": 635.32,
       "target_upside_pct": 38.9,
       "score_breakdown": {
@@ -33297,7 +33297,7 @@
       },
       "score_reasons": {
         "drawdown_oversold": "52주 고점 대비 -17.6%, RSI(14) 45.2, 볼린저 %B 0.58",
-        "trend_valuation": "200일선 이격 +1.5% · Forward PER 23.87→18.88 (+20.9% 할인) · 목표주가 여력 +38.9%",
+        "trend_valuation": "200일선 이격 +1.5% · Forward PER 23.87→18.84 (+21.1% 할인) · 목표주가 여력 +38.9%",
         "volatility_calming": "변동성 다소 확대 — 20일 연변동성 37.2% (60일 평균 32.8% · 60일 고점 39.1%)"
       },
       "summary_reason": "고점 대비 -17.6% 조정·목표주가 여력 +39% 구간이며, 현재 '변동성 다소 확대' 상태입니다.",
@@ -35657,7 +35657,7 @@
           "close": 288.89,
           "sma60": 286.48,
           "sma200": 269.22,
-          "bb_lower": 275.5
+          "bb_lower": 275.51
         },
         {
           "date": "2026-07-06",
@@ -38800,22 +38800,22 @@
       "vol_20d_peak_60d_pct": 45.5,
       "vol_state": "STABLE",
       "forward_pe": 36.49,
-      "trailing_pe": 39.51,
-      "per_discount_pct": 7.6,
+      "trailing_pe": 38.97,
+      "per_discount_pct": 6.4,
       "target_price": 379.27,
       "target_upside_pct": 11.2,
       "score_breakdown": {
         "drawdown_oversold": 12.8,
-        "trend_valuation": 19.3,
+        "trend_valuation": 19.0,
         "volatility_calming": 15.0
       },
       "score_reasons": {
         "drawdown_oversold": "52주 고점 대비 -10.3%, RSI(14) 50.8, 볼린저 %B 0.47",
-        "trend_valuation": "200일선 이격 +4.9% · Forward PER 39.51→36.49 (+7.6% 할인) · 목표주가 여력 +11.2%",
+        "trend_valuation": "200일선 이격 +4.9% · Forward PER 38.97→36.49 (+6.4% 할인) · 목표주가 여력 +11.2%",
         "volatility_calming": "변동성 안정 — 20일 연변동성 36.6% (60일 평균 36.3% · 60일 고점 45.5%)"
       },
       "summary_reason": "고점 대비 -10.3% 조정·목표주가 여력 +11% 구간이며, 현재 '변동성 안정' 상태입니다.",
-      "total_score": 47.1,
+      "total_score": 46.8,
       "reason_tags": [
         "52주 고점 대비 -10.3%",
         "변동성 안정",
@@ -39796,7 +39796,7 @@
         },
         {
           "date": "2026-06-22",
-          "close": 562.98,
+          "close": 562.97,
           "sma60": 611.11,
           "sma200": 651.83,
           "bb_lower": 547.49
@@ -40895,24 +40895,24 @@
       "vol_20d_peak_60d_pct": 24.04,
       "vol_state": "COOLING",
       "forward_pe": 41.95,
-      "trailing_pe": 47.96,
-      "per_discount_pct": 12.5,
+      "trailing_pe": 46.98,
+      "per_discount_pct": 10.7,
       "target_price": 1119.47,
       "target_upside_pct": 6.5,
       "score_breakdown": {
         "drawdown_oversold": 8.9,
-        "trend_valuation": 16.0,
+        "trend_valuation": 15.6,
         "volatility_calming": 18.0
       },
       "score_reasons": {
         "drawdown_oversold": "52주 고점 대비 -4.9%, RSI(14) 51.0, 볼린저 %B 0.47",
-        "trend_valuation": "200일선 이격 +9.2% · Forward PER 47.96→41.95 (+12.5% 할인) · 목표주가 여력 +6.5%",
+        "trend_valuation": "200일선 이격 +9.2% · Forward PER 46.98→41.95 (+10.7% 할인) · 목표주가 여력 +6.5%",
         "volatility_calming": "단기 변동성 둔화 — 20일 연변동성 17.4% (60일 평균 19.7% · 60일 고점 24.0%)"
       },
       "summary_reason": "고점 대비 -4.9% · 200일선 이격 +9.2% 구간이며, 현재 '단기 변동성 둔화' 상태입니다.",
-      "total_score": 42.9,
+      "total_score": 42.5,
       "reason_tags": [
-        "Forward PER 13% 할인",
+        "Forward PER 11% 할인",
         "단기 변동성 둔화",
         "52주 고점 대비 -4.9%"
       ],
@@ -41593,8 +41593,8 @@
       "vol_20d_peak_60d_pct": 46.9,
       "vol_state": "COOLING",
       "forward_pe": 24.7,
-      "trailing_pe": 21.83,
-      "per_discount_pct": -13.1,
+      "trailing_pe": 21.81,
+      "per_discount_pct": -13.3,
       "target_price": 327.2,
       "target_upside_pct": 21.2,
       "score_breakdown": {
@@ -41604,7 +41604,7 @@
       },
       "score_reasons": {
         "drawdown_oversold": "52주 고점 대비 -4.9%, RSI(14) 57.9, 볼린저 %B 0.71",
-        "trend_valuation": "200일선 이격 +7.1% · Forward PER 21.83→24.7 (-13.1% 할인) · 목표주가 여력 +21.2%",
+        "trend_valuation": "200일선 이격 +7.1% · Forward PER 21.81→24.7 (-13.3% 할인) · 목표주가 여력 +21.2%",
         "volatility_calming": "단기 변동성 둔화 — 20일 연변동성 23.6% (60일 평균 36.1% · 60일 고점 46.9%)"
       },
       "summary_reason": "고점 대비 -4.9% 조정·목표주가 여력 +21% 구간이며, 현재 '단기 변동성 둔화' 상태입니다.",
@@ -42988,9 +42988,9 @@
       "vol_60d_ann_pct": 23.04,
       "vol_20d_peak_60d_pct": 30.12,
       "vol_state": "COOLING",
-      "forward_pe": 25.32,
-      "trailing_pe": 34.88,
-      "per_discount_pct": 27.4,
+      "forward_pe": 25.35,
+      "trailing_pe": 35.25,
+      "per_discount_pct": 28.1,
       "target_price": 462.66,
       "target_upside_pct": 6.5,
       "score_breakdown": {
@@ -43000,13 +43000,13 @@
       },
       "score_reasons": {
         "drawdown_oversold": "52주 고점 대비 -2.9%, RSI(14) 52.6, 볼린저 %B 0.51",
-        "trend_valuation": "200일선 이격 +19.4% · Forward PER 34.88→25.32 (+27.4% 할인) · 목표주가 여력 +6.5%",
+        "trend_valuation": "200일선 이격 +19.4% · Forward PER 35.25→25.35 (+28.1% 할인) · 목표주가 여력 +6.5%",
         "volatility_calming": "단기 변동성 둔화 — 20일 연변동성 18.8% (60일 평균 23.0% · 60일 고점 30.1%)"
       },
       "summary_reason": "고점 대비 -2.9% · 200일선 이격 +19.4% 구간이며, 현재 '단기 변동성 둔화' 상태입니다.",
       "total_score": 39.3,
       "reason_tags": [
-        "Forward PER 27% 할인",
+        "Forward PER 28% 할인",
         "단기 변동성 둔화",
         "52주 고점 대비 -2.9%"
       ],
@@ -45039,9 +45039,9 @@
       "vol_60d_ann_pct": 28.89,
       "vol_20d_peak_60d_pct": 34.98,
       "vol_state": "COOLING",
-      "forward_pe": 25.92,
+      "forward_pe": 25.93,
       "trailing_pe": 37.99,
-      "per_discount_pct": 31.8,
+      "per_discount_pct": 31.7,
       "target_price": 766.01,
       "target_upside_pct": 6.3,
       "score_breakdown": {
@@ -45051,7 +45051,7 @@
       },
       "score_reasons": {
         "drawdown_oversold": "52주 고점 대비 -1.3%, RSI(14) 57.0, 볼린저 %B 0.68",
-        "trend_valuation": "200일선 이격 +23.4% · Forward PER 37.99→25.92 (+31.8% 할인) · 목표주가 여력 +6.3%",
+        "trend_valuation": "200일선 이격 +23.4% · Forward PER 37.99→25.93 (+31.7% 할인) · 목표주가 여력 +6.3%",
         "volatility_calming": "단기 변동성 둔화 — 20일 연변동성 28.3% (60일 평균 28.9% · 60일 고점 35.0%)"
       },
       "summary_reason": "고점 대비 -1.3% · 200일선 이격 +23.4% 구간이며, 현재 '단기 변동성 둔화' 상태입니다.",
@@ -45085,7 +45085,7 @@
         },
         {
           "date": "2026-01-14",
-          "close": 619.69,
+          "close": 619.68,
           "sma60": 577.25,
           "sma200": null,
           "bb_lower": 548.41

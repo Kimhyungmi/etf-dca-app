@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "generated_at_kst": "2027-01-01T11:41:36+09:00",
-  "generated_date": "2027-01-01",
+  "generated_at_kst": "2027-01-02T00:46:04+09:00",
+  "generated_date": "2027-01-02",
   "core_etfs": [
     {
       "ticker": "379800",
@@ -10584,7 +10584,7 @@
     "as_of_date": "2026-12-30",
     "krx_as_of_date": "2026-12-30",
     "intl_as_of_date": "2026-12-31",
-    "krw_as_of_date": "2026-12-31",
+    "krw_as_of_date": "2027-01-01",
     "gc_usd_per_oz": 3533.6,
     "krw_per_usd": 1330.55,
     "intl_gold_krw_per_gram": 151161.0,
@@ -11612,17 +11612,13 @@
       "ticker": "KRW=X",
       "name": "원/달러 환율",
       "unit": "KRW",
-      "as_of_date": "2026-12-31",
-      "value": 1333.61,
-      "change_1d_pct": 0.23,
-      "sma_60": 1334.19,
-      "sma_200": 1420.26,
+      "as_of_date": "2027-01-01",
+      "value": 1326.8,
+      "change_1d_pct": -0.51,
+      "sma_60": 1333.98,
+      "sma_200": 1419.39,
       "below_200d": true,
       "history_1y": [
-        {
-          "date": "2026-01-13",
-          "close": 1464.93
-        },
         {
           "date": "2026-01-14",
           "close": 1473.01
@@ -12626,6 +12622,10 @@
         {
           "date": "2026-12-31",
           "close": 1333.61
+        },
+        {
+          "date": "2027-01-01",
+          "close": 1326.8
         }
       ]
     },
@@ -18791,11 +18791,11 @@
         "HG=F": "2026-12-31",
         "GC=F": "2026-12-31"
       },
-      "value": 0.001679,
-      "value_x1000": 1.6791,
+      "value": 0.001663,
+      "value_x1000": 1.6631,
       "sma_60": 0.001539,
-      "sma_60_x1000": 1.5388,
-      "disparity_60_pct": 9.12,
+      "sma_60_x1000": 1.5385,
+      "disparity_60_pct": 8.09,
       "regime": "RISK_ON",
       "defensive_tilt": false,
       "status": "NORMAL",
@@ -19807,7 +19807,7 @@
         },
         {
           "date": "2026-12-31",
-          "close": 1.6791
+          "close": 1.6631
         }
       ]
     }
