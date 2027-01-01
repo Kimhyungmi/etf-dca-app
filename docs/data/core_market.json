@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at_kst": "2027-01-01T00:14:20+09:00",
+  "generated_at_kst": "2027-01-01T11:41:36+09:00",
   "generated_date": "2027-01-01",
   "core_etfs": [
     {
@@ -1053,37 +1053,37 @@
       },
       "proxy": {
         "as_of_date": "2026-12-31",
-        "close": 7298.18,
-        "change_1d_pct": -0.45,
+        "close": 7265.61,
+        "change_1d_pct": -0.9,
         "high_52w": 7818.93,
         "low_52w": 6343.72,
-        "pos_52w_pct": 64.7,
-        "mdd_52w_pct": -6.66,
-        "rsi_14": 49.69,
+        "pos_52w_pct": 62.5,
+        "mdd_52w_pct": -7.08,
+        "rsi_14": 48.04,
         "macd": {
-          "macd": 5.428,
-          "signal": -23.949,
-          "histogram": 29.377,
+          "macd": 2.83,
+          "signal": -24.469,
+          "histogram": 27.299,
           "prev_histogram": 38.051,
           "turning_up": false,
           "state": "BULLISH",
           "label": "MACD 상승 우세"
         },
-        "sma_60": 7440.61,
-        "sma_200": 7404.94,
-        "disparity_60_pct": -1.91,
-        "disparity_200_pct": -1.44,
-        "ret_5d_pct": -1.09,
-        "vol_20d_ann_pct": 20.43,
-        "vol_60d_ann_pct": 22.56,
+        "sma_60": 7440.07,
+        "sma_200": 7404.78,
+        "disparity_60_pct": -2.34,
+        "disparity_200_pct": -1.88,
+        "ret_5d_pct": -1.53,
+        "vol_20d_ann_pct": 20.61,
+        "vol_60d_ann_pct": 22.61,
         "momentum_13612w": {
-          "score": -0.3551,
-          "score_pct": -35.51,
+          "score": -0.4384,
+          "score_pct": -43.84,
           "returns_pct": {
-            "1m": -1.43,
-            "3m": -4.8,
-            "6m": -2.47,
-            "12m": 5.83
+            "1m": -1.87,
+            "3m": -5.23,
+            "6m": -2.91,
+            "12m": 5.36
           },
           "positive_trend": false
         },
@@ -1095,7 +1095,7 @@
           "vol_expanding": false,
           "reasons": [
             "200일선 하회 변동성 진정 여부 관찰 구간",
-            "52주 고점 대비 -6.7%"
+            "52주 고점 대비 -7.1%"
           ]
         },
         "history_1y": [
@@ -2105,7 +2105,7 @@
           },
           {
             "date": "2026-12-31",
-            "close": 7298.18
+            "close": 7265.61
           }
         ]
       },
@@ -3166,37 +3166,37 @@
       },
       "proxy": {
         "as_of_date": "2026-12-31",
-        "close": 27408.71,
-        "change_1d_pct": -0.53,
+        "close": 27264.36,
+        "change_1d_pct": -1.06,
         "high_52w": 31224.47,
         "low_52w": 22953.38,
-        "pos_52w_pct": 53.9,
-        "mdd_52w_pct": -12.22,
-        "rsi_14": 50.64,
+        "pos_52w_pct": 52.1,
+        "mdd_52w_pct": -12.68,
+        "rsi_14": 49.23,
         "macd": {
-          "macd": 111.375,
-          "signal": -8.198,
-          "histogram": 119.573,
+          "macd": 99.86,
+          "signal": -10.501,
+          "histogram": 110.36,
           "prev_histogram": 162.949,
           "turning_up": false,
           "state": "BULLISH",
           "label": "MACD 상승 우세"
         },
-        "sma_60": 27954.96,
-        "sma_200": 28360.16,
-        "disparity_60_pct": -1.95,
-        "disparity_200_pct": -3.35,
-        "ret_5d_pct": -1.64,
-        "vol_20d_ann_pct": 27.45,
-        "vol_60d_ann_pct": 33.78,
+        "sma_60": 27952.55,
+        "sma_200": 28359.43,
+        "disparity_60_pct": -2.46,
+        "disparity_200_pct": -3.86,
+        "ret_5d_pct": -2.16,
+        "vol_20d_ann_pct": 27.65,
+        "vol_60d_ann_pct": 33.82,
         "momentum_13612w": {
-          "score": -0.5103,
-          "score_pct": -51.03,
+          "score": -0.6077,
+          "score_pct": -60.77,
           "returns_pct": {
-            "1m": -0.42,
-            "3m": -10.14,
-            "6m": -6.55,
-            "12m": 7.64
+            "1m": -0.94,
+            "3m": -10.61,
+            "6m": -7.04,
+            "12m": 7.08
           },
           "positive_trend": false
         },
@@ -3208,7 +3208,7 @@
           "vol_expanding": false,
           "reasons": [
             "200일선 하회 변동성 진정 여부 관찰 구간",
-            "52주 고점 대비 -12.2%"
+            "52주 고점 대비 -12.7%"
           ]
         },
         "history_1y": [
@@ -4218,7 +4218,7 @@
           },
           {
             "date": "2026-12-31",
-            "close": 27408.71
+            "close": 27264.36
           }
         ]
       },
@@ -5279,37 +5279,37 @@
       },
       "proxy": {
         "as_of_date": "2026-12-31",
-        "close": 34.62,
-        "change_1d_pct": -0.27,
+        "close": 34.52,
+        "change_1d_pct": -0.55,
         "high_52w": 35.92,
         "low_52w": 26.56,
-        "pos_52w_pct": 86.0,
-        "mdd_52w_pct": -3.65,
-        "rsi_14": 50.97,
+        "pos_52w_pct": 85.0,
+        "mdd_52w_pct": -3.91,
+        "rsi_14": 49.63,
         "macd": {
-          "macd": -0.002,
-          "signal": -0.086,
-          "histogram": 0.084,
+          "macd": -0.01,
+          "signal": -0.088,
+          "histogram": 0.078,
           "prev_histogram": 0.098,
           "turning_up": false,
           "state": "BULLISH",
           "label": "MACD 상승 우세"
         },
-        "sma_60": 34.6,
+        "sma_60": 34.59,
         "sma_200": 32.75,
-        "disparity_60_pct": 0.05,
-        "disparity_200_pct": 5.7,
-        "ret_5d_pct": 0.3,
-        "vol_20d_ann_pct": 15.55,
-        "vol_60d_ann_pct": 16.24,
+        "disparity_60_pct": -0.22,
+        "disparity_200_pct": 5.41,
+        "ret_5d_pct": 0.03,
+        "vol_20d_ann_pct": 15.63,
+        "vol_60d_ann_pct": 16.28,
         "momentum_13612w": {
-          "score": 0.5888,
-          "score_pct": 58.88,
+          "score": 0.5351,
+          "score_pct": 53.51,
           "returns_pct": {
-            "1m": -1.25,
-            "3m": 6.83,
-            "6m": 8.58,
-            "12m": 29.38
+            "1m": -1.52,
+            "3m": 6.53,
+            "6m": 8.28,
+            "12m": 29.03
           },
           "positive_trend": true
         },
@@ -6330,7 +6330,7 @@
           },
           {
             "date": "2026-12-31",
-            "close": 34.62
+            "close": 34.52
           }
         ]
       },
@@ -7391,37 +7391,37 @@
       },
       "proxy": {
         "as_of_date": "2026-12-31",
-        "close": 327.94,
-        "change_1d_pct": 1.77,
+        "close": 326.88,
+        "change_1d_pct": 1.44,
         "high_52w": 495.9,
         "low_52w": 322.23,
-        "pos_52w_pct": 3.3,
-        "mdd_52w_pct": -33.87,
-        "rsi_14": 41.81,
+        "pos_52w_pct": 2.7,
+        "mdd_52w_pct": -34.08,
+        "rsi_14": 40.75,
         "macd": {
-          "macd": -5.896,
-          "signal": -5.617,
-          "histogram": -0.279,
+          "macd": -5.981,
+          "signal": -5.634,
+          "histogram": -0.347,
           "prev_histogram": -0.55,
           "turning_up": true,
           "state": "REBOUND_TURN",
           "label": "MACD 반등 전환"
         },
-        "sma_60": 352.76,
+        "sma_60": 352.74,
         "sma_200": 387.86,
-        "disparity_60_pct": -7.04,
-        "disparity_200_pct": -15.45,
-        "ret_5d_pct": -1.02,
-        "vol_20d_ann_pct": 24.86,
-        "vol_60d_ann_pct": 26.67,
+        "disparity_60_pct": -7.33,
+        "disparity_200_pct": -15.72,
+        "ret_5d_pct": -1.34,
+        "vol_20d_ann_pct": 24.56,
+        "vol_60d_ann_pct": 26.57,
         "momentum_13612w": {
-          "score": -1.1135,
-          "score_pct": -111.35,
+          "score": -1.1713,
+          "score_pct": -117.13,
           "returns_pct": {
-            "1m": -0.81,
-            "3m": -14.32,
-            "6m": -13.27,
-            "12m": -17.79
+            "1m": -1.13,
+            "3m": -14.6,
+            "6m": -13.55,
+            "12m": -18.05
           },
           "positive_trend": false
         },
@@ -7433,7 +7433,7 @@
           "vol_expanding": false,
           "reasons": [
             "200일선 하회 변동성 진정 여부 관찰 구간",
-            "52주 고점 대비 -33.9%"
+            "52주 고점 대비 -34.1%"
           ]
         },
         "history_1y": [
@@ -8443,7 +8443,7 @@
           },
           {
             "date": "2026-12-31",
-            "close": 327.94
+            "close": 326.88
           }
         ]
       },
@@ -9505,17 +9505,17 @@
       },
       "proxy": {
         "as_of_date": "2026-12-31",
-        "close": 89.95,
-        "change_1d_pct": -0.65,
+        "close": 89.62,
+        "change_1d_pct": -1.02,
         "high_52w": 94.43,
         "low_52w": 88.0,
-        "pos_52w_pct": 30.3,
-        "mdd_52w_pct": -4.74,
-        "rsi_14": 37.54,
+        "pos_52w_pct": 25.2,
+        "mdd_52w_pct": -5.09,
+        "rsi_14": 33.98,
         "macd": {
-          "macd": -0.035,
-          "signal": 0.096,
-          "histogram": -0.131,
+          "macd": -0.062,
+          "signal": 0.091,
+          "histogram": -0.153,
           "prev_histogram": -0.096,
           "turning_up": false,
           "state": "BEARISH",
@@ -9523,19 +9523,19 @@
         },
         "sma_60": 90.3,
         "sma_200": 91.09,
-        "disparity_60_pct": -0.39,
-        "disparity_200_pct": -1.25,
-        "ret_5d_pct": -0.88,
-        "vol_20d_ann_pct": 5.09,
-        "vol_60d_ann_pct": 6.12,
+        "disparity_60_pct": -0.75,
+        "disparity_200_pct": -1.61,
+        "ret_5d_pct": -1.25,
+        "vol_20d_ann_pct": 5.81,
+        "vol_60d_ann_pct": 6.34,
         "momentum_13612w": {
-          "score": -0.0381,
-          "score_pct": -3.81,
+          "score": -0.1077,
+          "score_pct": -10.77,
           "returns_pct": {
-            "1m": -0.26,
-            "3m": 1.78,
-            "6m": -2.42,
-            "12m": -2.94
+            "1m": -0.63,
+            "3m": 1.41,
+            "6m": -2.77,
+            "12m": -3.29
           },
           "positive_trend": false
         },
@@ -9547,7 +9547,8 @@
           "vol_expanding": false,
           "reasons": [
             "200일선 하회 변동성 진정 여부 관찰 구간",
-            "52주 고점 대비 -4.7%"
+            "52주 고점 대비 -5.1%",
+            "RSI(14) 과매도(34.0)"
           ]
         },
         "history_1y": [
@@ -10557,7 +10558,7 @@
           },
           {
             "date": "2026-12-31",
-            "close": 89.95
+            "close": 89.62
           }
         ]
       },
@@ -11612,10 +11613,10 @@
       "name": "원/달러 환율",
       "unit": "KRW",
       "as_of_date": "2026-12-31",
-      "value": 1327.06,
-      "change_1d_pct": -0.26,
-      "sma_60": 1334.08,
-      "sma_200": 1420.23,
+      "value": 1333.61,
+      "change_1d_pct": 0.23,
+      "sma_60": 1334.19,
+      "sma_200": 1420.26,
       "below_200d": true,
       "history_1y": [
         {
@@ -12624,7 +12625,7 @@
         },
         {
           "date": "2026-12-31",
-          "close": 1327.06
+          "close": 1333.61
         }
       ]
     },
@@ -12633,8 +12634,8 @@
       "name": "미국 10년물 국채금리",
       "unit": "%",
       "as_of_date": "2026-12-31",
-      "value": 5.17,
-      "change_1d_pct": 2.2,
+      "value": 5.2,
+      "change_1d_pct": 2.85,
       "sma_60": 5.02,
       "sma_200": 4.72,
       "below_200d": false,
@@ -13645,7 +13646,7 @@
         },
         {
           "date": "2026-12-31",
-          "close": 5.17
+          "close": 5.2
         }
       ]
     },
@@ -13654,8 +13655,8 @@
       "name": "미국 3개월물 국채금리",
       "unit": "%",
       "as_of_date": "2026-12-31",
-      "value": 4.3,
-      "change_1d_pct": 0.0,
+      "value": 4.31,
+      "change_1d_pct": 0.09,
       "sma_60": 4.15,
       "sma_200": 3.84,
       "below_200d": false,
@@ -14666,7 +14667,7 @@
         },
         {
           "date": "2026-12-31",
-          "close": 4.3
+          "close": 4.31
         }
       ]
     },
@@ -14675,10 +14676,10 @@
       "name": "VIX 공포지수",
       "unit": "pt",
       "as_of_date": "2026-12-31",
-      "value": 17.45,
-      "change_1d_pct": 3.75,
+      "value": 17.69,
+      "change_1d_pct": 5.17,
       "sma_60": 20.46,
-      "sma_200": 18.48,
+      "sma_200": 18.49,
       "below_200d": true,
       "history_1y": [
         {
@@ -15687,7 +15688,7 @@
         },
         {
           "date": "2026-12-31",
-          "close": 17.45
+          "close": 17.69
         }
       ]
     }
@@ -15702,11 +15703,11 @@
         "HYG": "2026-12-31",
         "IEF": "2026-12-31"
       },
-      "value": 0.8438,
+      "value": 0.8433,
       "sma_60": 0.8414,
       "below_60d": false,
-      "ret_20d_pct": 0.13,
-      "zscore_20d": -0.04,
+      "ret_20d_pct": 0.08,
+      "zscore_20d": -0.09,
       "alert": false,
       "status": "NORMAL",
       "badge": "신용 안정",
@@ -16718,7 +16719,7 @@
         },
         {
           "date": "2026-12-31",
-          "close": 0.8438
+          "close": 0.8433
         }
       ]
     },
@@ -16732,10 +16733,10 @@
         "^TNX": "2026-12-31",
         "^IRX": "2026-12-31"
       },
-      "value": 0.864,
-      "tnx_10y": 5.167,
-      "irx_3m": 4.303,
-      "spread_change_60d": -0.368,
+      "value": 0.893,
+      "tnx_10y": 5.2,
+      "irx_3m": 4.307,
+      "spread_change_60d": -0.339,
       "is_inverted": false,
       "was_inverted_recently": false,
       "un_inversion_steepening": false,
@@ -17749,7 +17750,7 @@
         },
         {
           "date": "2026-12-31",
-          "close": 0.864
+          "close": 0.893
         }
       ]
     },
@@ -17765,8 +17766,8 @@
       "value": 0.2949,
       "sma_60": 0.2913,
       "below_60d": false,
-      "spy_ret_60d_pct": -6.43,
-      "breadth_ret_60d_pct": 8.28,
+      "spy_ret_60d_pct": -6.84,
+      "breadth_ret_60d_pct": 8.25,
       "alert": false,
       "status": "NORMAL",
       "badge": "시장 폭 양호",
@@ -18790,11 +18791,11 @@
         "HG=F": "2026-12-31",
         "GC=F": "2026-12-31"
       },
-      "value": 0.001676,
-      "value_x1000": 1.6755,
+      "value": 0.001679,
+      "value_x1000": 1.6791,
       "sma_60": 0.001539,
-      "sma_60_x1000": 1.5387,
-      "disparity_60_pct": 8.89,
+      "sma_60_x1000": 1.5388,
+      "disparity_60_pct": 9.12,
       "regime": "RISK_ON",
       "defensive_tilt": false,
       "status": "NORMAL",
@@ -19806,7 +19807,7 @@
         },
         {
           "date": "2026-12-31",
-          "close": 1.6755
+          "close": 1.6791
         }
       ]
     }
@@ -19816,19 +19817,15 @@
       "id": "BAMLH0A0HYM2",
       "name": "FRED 하이일드 신용스프레드 (ICE BofA)",
       "unit": "%",
-      "as_of_date": "2026-12-29",
-      "value": 3.51,
-      "sma_60": 3.45,
-      "change_20d": -0.09,
+      "as_of_date": "2026-12-30",
+      "value": 3.56,
+      "sma_60": 3.46,
+      "change_20d": 0.05,
       "alert": false,
       "status": "NORMAL",
       "badge": "신용 스프레드 안정",
       "stale": false,
       "history_1y": [
-        {
-          "date": "2026-01-14",
-          "close": 2.76
-        },
         {
           "date": "2026-01-15",
           "close": 2.71
@@ -20832,6 +20829,10 @@
         {
           "date": "2026-12-29",
           "close": 3.51
+        },
+        {
+          "date": "2026-12-30",
+          "close": 3.56
         }
       ]
     },
@@ -20839,19 +20840,15 @@
       "id": "T10Y2Y",
       "name": "FRED 미국 10Y-2Y 장단기 금리차",
       "unit": "%p",
-      "as_of_date": "2026-12-30",
+      "as_of_date": "2026-12-31",
       "value": 0.23,
-      "change_60d": -0.23,
+      "change_60d": -0.22,
       "is_inverted": false,
       "alert": false,
       "status": "NORMAL",
       "badge": "10Y-2Y 정상",
       "stale": false,
       "history_1y": [
-        {
-          "date": "2025-12-29",
-          "close": 0.67
-        },
         {
           "date": "2025-12-30",
           "close": 0.69
@@ -21855,6 +21852,10 @@
         {
           "date": "2026-12-30",
           "close": 0.23
+        },
+        {
+          "date": "2026-12-31",
+          "close": 0.23
         }
       ]
     },
@@ -21862,7 +21863,7 @@
       "code": "BOTH_CALM",
       "status": "NORMAL",
       "badge": "이중 검증 안정",
-      "summary_ko": "HYG/IEF 안정 + FRED 하이일드 3.51% (<4%) 모두 평온"
+      "summary_ko": "HYG/IEF 안정 + FRED 하이일드 3.56% (<4%) 모두 평온"
     }
   },
   "regime_flags": {

@@ -5,17 +5,18 @@
     "CRM",
     "245710",
     "AMAT",
-    "TSM",
     "ETN",
-    "261220",
+    "TSM",
     "GS",
+    "261220",
     "160580",
-    "UNH",
     "ORCL",
+    "UNH",
     "NVDA",
     "AMD",
     "091160",
     "CAT",
+    "QCOM",
     "473490",
     "241180",
     "371160"
@@ -26,5 +27,5 @@
     "krx_gold_overheated": false
   },
   "last_regular_month": "",
-  "last_sent_at_kst": "2026-12-31T00:02:58+09:00"
+  "last_sent_at_kst": "2027-01-01T11:47:21+09:00"
 }
